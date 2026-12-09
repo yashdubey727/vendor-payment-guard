@@ -9,6 +9,7 @@ Rules:
 In the demo, messages go to a test outbox (and optionally a real test inbox), never to real people.
 """
 import hashlib
+import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
@@ -39,14 +40,57 @@ def pick_trusted_contact(contacts, request_addresses=(), now=None):
             "warning": "email matches the requesting address" if c.get("email_matches_request") else None}
 
 
+class TwilioVerify:
+    """Real SMS codes through Twilio Verify (works on a free trial to your verified phone).
+
+    Env: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID, DEMO_PHONE (+1XXXXXXXXXX).
+    The suppliers' saved numbers are fictional (555), so in the demo every code goes to DEMO_PHONE,
+    which plays the role of the supplier's saved phone.
+    """
+
+    def __init__(self):
+        import httpx
+        self.sid, self.token = os.environ["TWILIO_ACCOUNT_SID"], os.environ["TWILIO_AUTH_TOKEN"]
+        self.service, self.phone = os.environ["TWILIO_VERIFY_SID"], os.environ["DEMO_PHONE"]
+        self.http = httpx.Client(timeout=20, auth=(self.sid, self.token))
+        self.base = f"https://verify.twilio.com/v2/Services/{self.service}"
+
+    def send(self):
+        r = self.http.post(f"{self.base}/Verifications", data={"To": self.phone, "Channel": "sms"})
+        if r.status_code >= 300:
+            raise RuntimeError(f"Twilio send failed: {r.text[:200]}")
+        return r.json().get("status")
+
+    def check(self, code):
+        r = self.http.post(f"{self.base}/VerificationCheck", data={"To": self.phone, "Code": code})
+        return r.status_code < 300 and r.json().get("status") == "approved"
+
+
+def twilio_configured():
+    return all(os.getenv(k) for k in ("TWILIO_ACCOUNT_SID", "TWILIO_AUTH_TOKEN", "TWILIO_VERIFY_SID", "DEMO_PHONE"))
+
+
 class Confirmations:
-    """In-memory store of pending codes plus a test outbox the demo screen can show."""
+    """Pending confirmations plus a test outbox the demo screen can show.
+    Uses Twilio Verify when configured; otherwise codes appear only in the on-screen outbox."""
 
     def __init__(self):
         self.pending, self.outbox = {}, []
+        self.twilio = TwilioVerify() if twilio_configured() else None
 
     def send(self, hold_id, target, supplier_name, now=None):
         now = now or datetime.now(timezone.utc)
+        if self.twilio:
+            try:
+                self.twilio.send()
+                self.pending[hold_id] = {"twilio": True, "expires": now + CODE_TTL, "target": target}
+                self.outbox.append({"hold_id": hold_id, "to": f"{target['to']} (demo: sent by SMS to your phone)",
+                                    "channel": "sms", "message": f"Twilio Verify code sent for {supplier_name}.",
+                                    "sent_at": now.isoformat()})
+                return None
+            except Exception as e:  # fall back to the on-screen outbox, and say so
+                self.outbox.append({"hold_id": hold_id, "to": "-", "channel": "error",
+                                    "message": f"SMS failed, using on-screen code instead: {e}", "sent_at": now.isoformat()})
         code = f"{secrets.randbelow(10**6):06d}"
         self.pending[hold_id] = {"hash": hashlib.sha256(code.encode()).hexdigest(),
                                  "expires": now + CODE_TTL, "target": target}
@@ -65,6 +109,11 @@ class Confirmations:
             return "expired"
         if reply.strip().upper() in {"NO", "N", "WE NEVER CHANGED BANKS"}:
             return "denied"
+        if p.get("twilio"):
+            if self.twilio.check(reply.strip()):
+                del self.pending[hold_id]
+                return "confirmed"
+            return "wrong_code"
         if hashlib.sha256(reply.strip().encode()).hexdigest() == p["hash"]:
             del self.pending[hold_id]
             return "confirmed"

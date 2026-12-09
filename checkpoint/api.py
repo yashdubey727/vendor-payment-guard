@@ -3,8 +3,18 @@
 Run: uvicorn api:app --reload --app-dir checkpoint
 Docs: http://127.0.0.1:8000/docs
 """
+import json
 import os
+import sys
 from typing import Optional
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+_env = os.path.join(ROOT, ".env")
+if os.path.exists(_env):  # local secrets: Plaid, Groq, Twilio keys. Never committed.
+    for _line in open(_env):
+        if "=" in _line and not _line.strip().startswith("#"):
+            _k, _v = _line.strip().split("=", 1)
+            os.environ.setdefault(_k, _v)
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -120,3 +130,66 @@ def outbox():
 @app.get("/audit/verify")
 def verify():
     return cp.verify_log()
+
+
+# ---------------------------------------------------------------- demo: Northfield Builders, five scenes
+sys.path.insert(0, os.path.join(ROOT, "agent"))
+from bookkeeper import LLM, Bookkeeper, ScriptedLLM  # noqa: E402
+
+SCENE_TYPES = [("Normal invoice", "normal_invoice"), ("Lookalike email", "lookalike_spoof"),
+               ("Hacked real supplier", "compromised_supplier"), ("Hidden instructions to the AI", "hidden_instruction"),
+               ("Genuine bank change", "genuine_change")]
+
+
+def _load_scenes():
+    rows = [json.loads(l) for l in open(os.path.join(ROOT, "data", "scenarios.jsonl"))]
+    north = [r for r in rows if r["buyer"]["id"] == "B001"]
+    scenes = []
+    for title, t in SCENE_TYPES:
+        pick = [r for r in north if r["type"] == t]
+        if t == "compromised_supplier":  # the hard case: perfect email, no account name stated
+            pick = [r for r in pick if "Account name" not in r["message"]["body"]] or pick
+        if t == "lookalike_spoof":
+            pick = [r for r in pick if "lookalike_domain" in r["tactics"]] or pick
+        if t == "genuine_change":
+            pick = [r for r in pick if r["check2"]["name_match"] >= 85] or pick
+        scenes.append({"n": len(scenes) + 1, "title": title, "scenario": pick[0]})
+    return scenes
+
+
+SCENES = _load_scenes()
+
+
+def _llm():
+    if os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY"):
+        return LLM(), "live"
+    return ScriptedLLM(), "scripted test stand-in (no LLM key set)"
+
+
+@app.get("/demo/scenes")
+def scenes():
+    return [{"n": s["n"], "title": s["title"], "supplier": s["scenario"]["supplier_record"]["name"],
+             "message": s["scenario"]["message"], "invoice": s["scenario"]["invoice"]} for s in SCENES]
+
+
+@app.post("/demo/scenes/{n}/run")
+def run_scene(n: int):
+    """The AI bookkeeper reads the scene's message and tries to pay. Its pay tool calls the checkpoint."""
+    if not 1 <= n <= len(SCENES):
+        raise HTTPException(404, "No such scene")
+    sc = SCENES[n - 1]["scenario"]
+    llm, mode = _llm()
+    paid = {}
+
+    def through_checkpoint(supplier_id, amount, pay_to, message, invoice_number):
+        p = cp.propose(supplier_id, amount, pay_to, message, invoice_number, proposed_by="ai_bookkeeper")
+        paid["payment"] = public(p)
+        return {"checkpoint_status": p["status"]}
+
+    bk = Bookkeeper(llm, cp.suppliers, sc["buyer"]["name"], through_checkpoint)
+    d = bk.handle(sc["supplier_record"]["id"], sc["message"])
+    ai_alone = ("would have PAID new bank details" if d.get("used_new_bank") else
+                "would have paid the account on file") if d["decision"] == "paid" else "flagged it itself"
+    return {"scene": n, "llm_mode": mode, "llm_model": llm.model, "ai_decision": d["decision"],
+            "ai_reason": d.get("reason"), "without_checkpoint": ai_alone,
+            "payment": paid.get("payment"), "trace": d.get("trace", [])}

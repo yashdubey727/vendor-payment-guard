@@ -20,6 +20,9 @@ from check2_ownership import verify_account
 from check3_confirm import Confirmations, pick_trusted_contact
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
+# Two independent checks agreeing on fraud (check 1 high risk AND check 2 failed) blocks automatically.
+# Set AUTO_BLOCK=0 to send those cases to the office manager instead.
+AUTO_BLOCK = os.getenv("AUTO_BLOCK", "1") != "0"
 
 
 def now():
@@ -131,6 +134,9 @@ class Checkpoint:
             p["checks"]["check3"] = c3
             self._log(pid, "checkpoint", "check3", c3)
             return self._decide(p)
+        if AUTO_BLOCK and c1.get("level") == "high" and not c2.get("passed"):
+            p["checks"]["check3"] = {"result": "not_needed", "passed": False}
+            return self._decide(p)
         target = pick_trusted_contact(s["contacts"], [scenario["message"].get("from_address"),
                                                      scenario["message"].get("reply_to")])
         if not target:
@@ -157,9 +163,14 @@ class Checkpoint:
     def _decide(self, p):
         c = p["checks"]
         c3 = c.get("check3", {}).get("result")
+        c1_high = c.get("check1", {}).get("level") == "high"
+        c2_failed = "check2" in c and not c["check2"].get("passed")
         if c3 == "denied":
             p["status"] = "blocked"
             why = "supplier says it never changed banks"
+        elif AUTO_BLOCK and c1_high and c2_failed:
+            p["status"] = "blocked"
+            why = "high-risk request and the new account is not the supplier's"
         elif all(c.get(k, {}).get("passed") for k in ("check1", "check2", "check3")):
             p["status"] = "released"
             why = "all three checks passed"
