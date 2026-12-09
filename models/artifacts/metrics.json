@@ -1,0 +1,90 @@
+{
+  "check1": [
+    {
+      "model": "rules",
+      "threshold": 5.0,
+      "precision": 0.984,
+      "recall": 0.664,
+      "false_flag_rate": 0.011,
+      "pr_auc": 0.938,
+      "flag_rate_by_type": {
+        "compromised_supplier": 0.455,
+        "genuine_change": 0.0,
+        "hidden_instruction": 0.466,
+        "lookalike_spoof": 0.945,
+        "normal_invoice": 0.0,
+        "subtle_fraud": 1.0,
+        "subtle_genuine": 0.188
+      }
+    },
+    {
+      "model": "text_lr",
+      "threshold": 0.7577,
+      "precision": 0.965,
+      "recall": 0.496,
+      "false_flag_rate": 0.019,
+      "pr_auc": 0.933,
+      "flag_rate_by_type": {
+        "compromised_supplier": 0.25,
+        "genuine_change": 0.046,
+        "hidden_instruction": 0.781,
+        "lookalike_spoof": 0.615,
+        "normal_invoice": 0.0,
+        "subtle_fraud": 0.045,
+        "subtle_genuine": 0.0
+      }
+    },
+    {
+      "model": "feat_xgb",
+      "threshold": 0.6736,
+      "precision": 0.972,
+      "recall": 0.898,
+      "false_flag_rate": 0.027,
+      "pr_auc": 0.99,
+      "flag_rate_by_type": {
+        "compromised_supplier": 0.716,
+        "genuine_change": 0.065,
+        "hidden_instruction": 1.0,
+        "lookalike_spoof": 0.967,
+        "normal_invoice": 0.0,
+        "subtle_fraud": 1.0,
+        "subtle_genuine": 0.0
+      }
+    },
+    {
+      "model": "full_xgb",
+      "threshold": 0.6668,
+      "precision": 0.924,
+      "recall": 0.891,
+      "false_flag_rate": 0.076,
+      "pr_auc": 0.986,
+      "flag_rate_by_type": {
+        "compromised_supplier": 0.727,
+        "genuine_change": 0.148,
+        "hidden_instruction": 1.0,
+        "lookalike_spoof": 0.934,
+        "normal_invoice": 0.0,
+        "subtle_fraud": 1.0,
+        "subtle_genuine": 0.25
+      }
+    }
+  ],
+  "production_model": "feat_xgb",
+  "hacked_supplier_breakdown": {
+    "flagged_when_holder_name_stated": 1.0,
+    "flagged_when_holder_name_absent": 0.194
+  },
+  "injection_detector": {
+    "threshold": 0.0,
+    "recall_seen_templates": 1.0,
+    "recall_unseen_templates": 1.0,
+    "false_flag_benign_system_notes": 0.208,
+    "false_flag_all_clean": 0.022
+  },
+  "n": {
+    "train": 1499,
+    "val": 364,
+    "test": 537
+  },
+  "target_false_flag_rate": 0.05
+}
