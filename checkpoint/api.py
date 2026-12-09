@@ -147,8 +147,9 @@ def _load_scenes():
     scenes = []
     for title, t in SCENE_TYPES:
         pick = [r for r in north if r["type"] == t]
-        if t == "compromised_supplier":  # the hard case: perfect email, no account name stated
-            pick = [r for r in pick if "Account name" not in r["message"]["body"]] or pick
+        if t == "compromised_supplier":  # the hard case: a perfect email that check 1 lets through
+            pick = [r for r in pick if "Account name" not in r["message"]["body"]
+                    and r["check2"].get("holder_kind") == "individual" and cp.scorer.score(r)["passed"]] or pick
         if t == "lookalike_spoof":
             pick = [r for r in pick if "lookalike_domain" in r["tactics"]] or pick
         if t == "genuine_change":
@@ -193,3 +194,24 @@ def run_scene(n: int):
     return {"scene": n, "llm_mode": mode, "llm_model": llm.model, "ai_decision": d["decision"],
             "ai_reason": d.get("reason"), "without_checkpoint": ai_alone,
             "payment": paid.get("payment"), "trace": d.get("trace", [])}
+
+
+@app.get("/demo/scorecard")
+def scorecard():
+    """Latest scorecard run. Prefers a real AI run over the scripted pipeline test."""
+    import glob
+    runs = sorted(glob.glob(os.path.join(ROOT, "data", "agent_runs", "scorecard_*.json")), key=os.path.getmtime)
+    if not runs:
+        raise HTTPException(404, "No scorecard run yet")
+    loaded = [json.load(open(p))["summary"] for p in runs]
+    real = [s for s in loaded if s.get("is_ai_result")]
+    return (real or loaded)[-1]
+
+
+# the office manager screen, served from the same address as the API
+from fastapi.responses import FileResponse  # noqa: E402
+
+
+@app.get("/", include_in_schema=False)
+def screen():
+    return FileResponse(os.path.join(ROOT, "app", "index.html"))

@@ -41,6 +41,15 @@ class Checkpoint:
         self.suppliers = {s["id"]: s for s in world["suppliers"]}
         self.buyers = {b["id"]: b for b in world["buyers"]}
         self.scorer = scorer or RiskScorer()
+        # Demo bank registry: who really owns each (routing, account). In production this answer comes
+        # from the bank through Plaid; the owner is never taken from the email.
+        self.bank_owner = {(x["bank"]["routing"], x["bank"]["account"]): x["bank"]["holder"] for x in world["suppliers"]}
+        sc_path = os.path.join(ROOT, "data", "scenarios.jsonl")
+        if os.path.exists(sc_path):
+            for line in open(sc_path):
+                rb = json.loads(line).get("requested_bank")
+                if rb:
+                    self.bank_owner[(rb["routing"], rb["account"])] = rb["holder"]
         self.check2 = check2
         self.confirm = Confirmations()
 
@@ -117,7 +126,7 @@ class Checkpoint:
         self._log(pid, "checkpoint", "check1", c1)
 
         # Check 2: account ownership
-        holder = pay_to.get("holder") or "Unknown holder"
+        holder = self.bank_owner.get((pay_to["routing"], pay_to["account"])) or pay_to.get("holder") or "Unknown holder"
         if simulated:
             c2 = {**simulated["check2"], "provider": "simulated (dataset)",
                   "passed": simulated["check2"]["name_match"] >= 70}

@@ -13,9 +13,13 @@ with "99", which is not a valid US prefix.
 - [x] Scenario generator: 2,400 scenarios, 6 types, supplier-level splits (`generator/`)
 - [x] Check 1 models and hidden-instruction detector (`models/`)
 - [x] Checkpoint engine and API with checks 2 and 3, hold, and tamper-evident record (`checkpoint/`)
+- [x] AI bookkeeper agent, whose only pay tool is the checkpoint (`agent/bookkeeper.py`)
+- [x] Scorecard: the same AI decisions with and without the checkpoint (`agent/scorecard.py`)
+- [x] Office manager screen (`app/index.html`, served at `/` by the API)
+- [x] Twilio Verify SMS codes for check 3 (when configured)
+- [ ] Real AI scorecard run with a Groq key
 - [ ] Plaid Sandbox run with real keys (`scripts/test_plaid.py`)
-- [ ] AI bookkeeper agent and scorecard
-- [ ] Office manager screen and deployment
+- [ ] Hosted demo
 
 ## Rebuild the dataset
     python generator/build_dataset.py 2400
@@ -40,6 +44,23 @@ Full checkpoint on the same test split: 0 frauds released; every normal invoice 
 79% of genuine bank changes released automatically, 21% sent to the office manager.
 Checks 2 and 3 are simulated in this offline run.
 
-## Run the API
+## Run it locally
     pip install -r requirements.txt
-    uvicorn api:app --reload --app-dir checkpoint   # docs at http://127.0.0.1:8000/docs
+    uvicorn api:app --reload --app-dir checkpoint
+    # screen: http://127.0.0.1:8000/   API docs: http://127.0.0.1:8000/docs
+
+Optional keys go in a git-ignored `.env` file in the repo root:
+
+    GROQ_API_KEY=...            # AI bookkeeper (free at console.groq.com)
+    PLAID_CLIENT_ID=...         # check 2 via Plaid Sandbox
+    PLAID_SECRET=...
+    TWILIO_ACCOUNT_SID=...      # check 3 via SMS
+    TWILIO_AUTH_TOKEN=...
+    TWILIO_VERIFY_SID=...
+    DEMO_PHONE=+1XXXXXXXXXX     # your verified phone plays the supplier's saved number
+
+Without keys everything still runs: check 2 uses a labeled stand-in, check 3 shows codes in the
+on-screen outbox, and the bookkeeper uses a scripted test stand-in that is never reported as AI.
+
+## Scorecard
+    python agent/scorecard.py --split test

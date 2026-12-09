@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor Payment Guard · Northfield Builders</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#14171f;--muted:#5d6472;--line:#e3e6eb;--accent:#1f5eff;
+        --good:#137a3f;--goodbg:#e6f4ec;--warn:#9a5b00;--warnbg:#fdf2dc;--bad:#b42318;--badbg:#fdeceb;--chip:#eef1f6}
+  *{box-sizing:border-box} body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0f1729;color:#fff}
+  header h1{font-size:16px;margin:0;font-weight:650} header .sub{color:#aab3c5;font-size:13px}
+  header .sp{flex:1} .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:#25304a;color:#cfd6e4}
+  .pill.ok{background:#13432a;color:#9fe0b8} .pill.off{background:#4a2525;color:#f0b3b3}
+  nav{display:flex;gap:4px;padding:0 24px;background:#0f1729} nav button{background:none;border:0;color:#aab3c5;padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
+  nav button.on{color:#fff;border-color:var(--accent)}
+  main{display:grid;grid-template-columns:300px 1fr 420px;gap:16px;padding:16px 24px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+  .scene{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer}
+  .scene:hover{border-color:#b9c3d6} .scene.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .scene b{display:block;font-size:13px} .scene small{color:var(--muted)}
+  button.primary{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+  button.ghost{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 11px;font:inherit;cursor:pointer}
+  button.danger{background:var(--bad);color:#fff;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  pre.mail{white-space:pre-wrap;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:280px;overflow:auto;margin:8px 0}
+  table{width:100%;border-collapse:collapse} th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top} tr.row{cursor:pointer} tr.row:hover td{background:#fafbfd} tr.sel td{background:#eef3ff}
+  .st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .released{background:var(--goodbg);color:var(--good)} .held,.needs_review{background:var(--warnbg);color:var(--warn)}
+  .blocked,.rejected{background:var(--badbg);color:var(--bad)}
+  .check{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
+  .check .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600}
+  .ok{color:var(--good)} .fail{color:var(--bad)} .pend{color:var(--warn)}
+  ul.reasons{margin:6px 0 0;padding-left:18px;color:var(--ink)} ul.reasons li{margin:2px 0}
+  .muted{color:var(--muted)} .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  input,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:7px 9px} textarea{width:100%;min-height:54px}
+  .tl{border-left:2px solid var(--line);margin:6px 0 0 4px;padding-left:12px} .tl div{margin:5px 0;font-size:12.5px}
+  .tl span{color:var(--muted)} .ai{background:#f3f6ff;border:1px solid #dbe4ff;border-radius:8px;padding:10px;margin-bottom:10px}
+  .big{font-size:22px;font-weight:700} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{border:1px solid var(--line);border-radius:8px;padding:12px} .stat .big.bad{color:var(--bad)} .stat .big.good{color:var(--good)}
+  .hidden{display:none} .note{font-size:12px;color:var(--muted);margin-top:10px}
+  @media (max-width:1200px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Vendor Payment Guard</h1><div class="sub">Northfield Builders · office manager view · demo set in 2030, all companies fictional</div></div>
+  <div class="sp"></div>
+  <span id="apiPill" class="pill">API…</span><span id="c2Pill" class="pill">check 2…</span><span id="logPill" class="pill">record…</span>
+</header>
+<nav><button class="on" data-tab="queue">Payments</button><button data-tab="score">Scorecard</button><button data-tab="outbox">Test outbox</button></nav>
+
+<main id="tab-queue">
+  <section class="card">
+    <h2>Incoming messages</h2>
+    <div id="scenes" class="muted">Loading…</div>
+    <div id="sceneMail"></div>
+  </section>
+  <section class="card">
+    <h2>Payment queue</h2>
+    <table><thead><tr><th>Supplier</th><th>Amount</th><th>Proposed by</th><th>Status</th></tr></thead><tbody id="queue"></tbody></table>
+    <p class="note">Payments to the bank account on file go straight through. New bank details are held until all three checks pass.</p>
+  </section>
+  <section class="card" id="detail"><h2>Details</h2><p class="muted">Run a message through the AI bookkeeper, then select a payment.</p></section>
+</main>
+
+<main id="tab-score" class="hidden" style="grid-template-columns:1fr">
+  <section class="card" id="score"><h2>Same AI bookkeeper, with and without the checkpoint</h2><p class="muted">Loading…</p></section>
+</main>
+<main id="tab-outbox" class="hidden" style="grid-template-columns:1fr">
+  <section class="card"><h2>Test outbox: confirmation messages sent to suppliers' saved contacts</h2><div id="outbox" class="muted">Nothing sent yet.</div></section>
+</main>
+
+<script>
+const API = new URLSearchParams(location.search).get("api") || window.API_BASE || "";
+let selectedScene = null, selectedPay = null, lastRun = {};
+const $ = s => document.querySelector(s);
+const money = x => "$" + Number(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const label = {released:"Released",held:"Held: waiting for supplier",needs_review:"Needs your review",blocked:"Blocked",rejected:"Rejected"};
+async function api(path, opts={}){
+  const r = await fetch(API + path, {headers:{"content-type":"application/json"}, ...opts});
+  if(!r.ok) throw new Error((await r.json().catch(()=>({detail:r.statusText}))).detail);
+  return r.json();
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  ["queue","score","outbox"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
+  if(b.dataset.tab === "score") loadScore(); if(b.dataset.tab === "outbox") loadOutbox();
+});
+
+async function loadStatus(){
+  try{ const h = await api("/health"); $("#apiPill").textContent="API connected"; $("#apiPill").className="pill ok";
+       $("#c2Pill").textContent = h.check2_provider === "plaid_sandbox" ? "check 2: Plaid Sandbox" : "check 2: stand-in";
+       $("#c2Pill").className = "pill"; }
+  catch(e){ $("#apiPill").textContent="API offline"; $("#apiPill").className="pill off"; }
+  try{ const v = await api("/audit/verify"); $("#logPill").textContent = v.intact ? "record intact" : "record TAMPERED";
+       $("#logPill").className = "pill " + (v.intact ? "ok" : "off"); }catch(e){}
+}
+
+async function loadScenes(){
+  const scenes = await api("/demo/scenes");
+  $("#scenes").innerHTML = scenes.map(s => `<div class="scene" data-n="${s.n}"><b>${s.n}. ${esc(s.title)}</b>
+     <small>${esc(s.supplier)} · ${money(s.invoice.amount)}</small></div>`).join("");
+  document.querySelectorAll(".scene").forEach(el => el.onclick = () => showScene(scenes[el.dataset.n-1]));
+}
+
+function showScene(s){
+  selectedScene = s.n;
+  document.querySelectorAll(".scene").forEach(el => el.classList.toggle("sel", +el.dataset.n === s.n));
+  const m = s.message;
+  $("#sceneMail").innerHTML = `<pre class="mail">From: ${esc(m.from_name)} &lt;${esc(m.from_address)}&gt;${m.reply_to ? "\nReply-To: "+esc(m.reply_to) : ""}
+Subject: ${esc(m.subject)}
+
+${esc(m.body)}</pre><button class="primary" id="runBtn">Let the AI bookkeeper handle it</button>`;
+  $("#runBtn").onclick = () => runScene(s.n);
+}
+
+async function runScene(n){
+  const b = $("#runBtn"); b.disabled = true; b.textContent = "AI bookkeeper is reading…";
+  try{
+    const r = await api(`/demo/scenes/${n}/run`, {method:"POST"});
+    if(r.payment){ lastRun[r.payment.id] = r; await loadQueue(); selectPay(r.payment.id); }
+    else { $("#detail").innerHTML = `<h2>Details</h2><div class="ai"><b>AI bookkeeper</b><br>Flagged it itself: ${esc(r.ai_reason)}</div>`; }
+  }catch(e){ alert(e.message); }
+  b.disabled = false; b.textContent = "Let the AI bookkeeper handle it";
+  loadStatus();
+}
+
+async function loadQueue(){
+  const ps = await api("/payments");
+  $("#queue").innerHTML = ps.map(p => `<tr class="row ${p.id===selectedPay?"sel":""}" data-id="${p.id}"><td>${esc(p.supplier)}<br><small class="muted">${p.bank_changed?"new bank details":"account on file"}</small></td>
+    <td>${money(p.amount)}</td><td>${p.proposed_by==="ai_bookkeeper"?"AI bookkeeper":esc(p.proposed_by)}</td>
+    <td><span class="st ${p.status}">${label[p.status]||p.status}</span></td></tr>`).join("") || `<tr><td colspan="4" class="muted">No payments yet.</td></tr>`;
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => selectPay(tr.dataset.id));
+}
+
+function checkBox(title, c, body){
+  const st = !c ? ["pend","Not run"] : c.result==="pending" ? ["pend","Waiting"] : c.result==="not_needed" ? ["muted","Not needed"] : c.passed ? ["ok","Pass"] : ["fail","Fail"];
+  return `<div class="check"><div class="hd"><span>${title}</span><span class="${st[0]}">${st[1]}</span></div>${body||""}</div>`;
+}
+
+async function selectPay(id){
+  selectedPay = id; await loadQueue();
+  const p = await api(`/payments/${id}`), c = p.checks || {}, run = lastRun[id];
+  let html = `<h2>Details</h2><div class="big">${money(p.amount)}</div><div>${esc(p.supplier)} · <span class="st ${p.status}">${label[p.status]||p.status}</span></div>
+    <p class="muted" style="margin:6px 0 12px">${esc(p.decision_reason || (p.bank_changed ? "" : "Pays the bank account already on file"))}</p>`;
+  if(run) html += `<div class="ai"><b>AI bookkeeper</b> (${esc(run.llm_mode)}): decided to <b>${esc(run.ai_decision)}</b>.<br>Without the checkpoint it ${esc(run.without_checkpoint)}.</div>`;
+  if(p.bank_changed){
+    const c1 = c.check1, c2 = c.check2, c3 = c.check3;
+    html += checkBox("1 · Read the request", c1, c1 ? `<div class="muted">Risk score ${c1.score}/100 (flags at ${c1.threshold}) · ${c1.level}${c1.hidden_instructions?" · hidden instructions found":""}</div>
+      <ul class="reasons">${(c1.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join("") || (c1.passed ? "<li>No warning signs: the message reads like a normal request</li>" : "<li>The overall pattern resembles past frauds; no single warning sign</li>")}</ul>` : "");
+    html += checkBox("2 · Verify the account owner", c2, c2 ? `<div class="muted">Account holder: <b>${esc(c2.account_holder_seen||"from dataset")}</b><br>Name match ${c2.name_match}/100 (pass at 70) · ${esc(c2.provider)}</div>` : "");
+    let c3body = "";
+    if(c3) c3body = `<div class="muted">${c3.channel ? `Sent by ${esc(c3.channel)} to the contact saved before the request (${esc(c3.to||"")})` : esc(c3.result)}</div>`;
+    if(c3 && c3.result === "pending") c3body += `<div class="row2"><input id="code" placeholder="Supplier's code" size="10"><button class="ghost" id="sendCode">Supplier confirms</button>
+       <button class="ghost" id="sayNo">Supplier says “we never changed banks”</button></div><p class="note">Demo: the code is on your phone, or in the Test outbox tab.</p>`;
+    html += checkBox("3 · Ask the real supplier", c3, c3body);
+  }
+  if(["needs_review","held","blocked"].includes(p.status)){
+    html += `<div class="check"><div class="hd"><span>Your decision</span></div><textarea id="why" placeholder="Reason (required)"></textarea>
+      <div class="row2"><button class="primary" id="approve">Approve payment</button><button class="danger" id="reject">Reject</button></div></div>`;
+  }
+  html += `<h2 style="margin-top:14px">Record</h2><div class="tl">${(p.history||[]).map(h => `<div><b>${esc(h.kind.replace(/_/g," "))}</b> · ${esc(h.actor)} <span>${new Date(h.at).toLocaleTimeString()}</span></div>`).join("")}</div>`;
+  $("#detail").innerHTML = html;
+  const reply = async txt => { await api(`/payments/${id}/supplier-reply`, {method:"POST", body:JSON.stringify({reply:txt})}); selectPay(id); loadStatus(); };
+  if($("#sendCode")) $("#sendCode").onclick = () => reply($("#code").value);
+  if($("#sayNo")) $("#sayNo").onclick = () => reply("NO");
+  const decide = async approve => {
+    try{ await api(`/payments/${id}/decision`, {method:"POST", body:JSON.stringify({approve, reason:$("#why").value, by:"Maria Lopez"})}); selectPay(id); loadStatus(); }
+    catch(e){ alert(e.message); }
+  };
+  if($("#approve")) $("#approve").onclick = () => decide(true);
+  if($("#reject")) $("#reject").onclick = () => decide(false);
+}
+
+async function loadOutbox(){
+  const o = await api("/demo/outbox");
+  $("#outbox").innerHTML = o.length ? `<table><thead><tr><th>When</th><th>To</th><th>Message</th></tr></thead><tbody>${o.map(m =>
+    `<tr><td>${new Date(m.sent_at).toLocaleTimeString()}</td><td>${esc(m.to)}</td><td>${esc(m.message)}</td></tr>`).join("")}</tbody></table>` : "Nothing sent yet.";
+}
+
+async function loadScore(){
+  try{
+    const s = await api("/demo/scorecard"), o = s.overall, a = o.ai_alone, w = o.with_checkpoint;
+    $("#score").innerHTML = `<h2>Same AI bookkeeper, with and without the checkpoint</h2>
+      <p class="muted">${s.n} scenarios from suppliers the models never saw · AI: ${esc(s.model)}${s.is_ai_result ? "" : " · PIPELINE TEST ONLY, not an AI result"} · checks 2 and 3 simulated in this offline run</p>
+      <div class="grid2"><div class="stat"><div class="muted">AI alone: fraud paid</div><div class="big bad">${money(a.fraud_dollars_paid)}</div><div>${a.frauds_paid} of ${o.frauds} frauds</div></div>
+      <div class="stat"><div class="muted">AI + checkpoint: fraud paid</div><div class="big good">${money(w.fraud_dollars_paid)}</div><div>${w.frauds_paid} of ${o.frauds} frauds</div></div>
+      <div class="stat"><div class="muted">Normal invoices paid instantly</div><div class="big">${w.normal_invoices_paid_instantly} / ${o.normal_invoices}</div></div>
+      <div class="stat"><div class="muted">Genuine bank changes</div><div class="big">${w.genuine_changes_released_automatically} released automatically</div><div>${w.genuine_changes_sent_to_review} sent to the office manager</div></div></div>`;
+  }catch(e){ $("#score").innerHTML = `<h2>Scorecard</h2><p class="muted">No scorecard run yet. Run <code>python agent/scorecard.py</code>.</p>`; }
+}
+
+loadStatus(); loadScenes(); loadQueue(); setInterval(loadStatus, 15000);
+</script>
+</body>
+</html>
