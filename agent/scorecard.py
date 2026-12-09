@@ -90,7 +90,7 @@ def main():
                 bk = Bookkeeper(llm, suppliers, sc["buyer"]["name"], bank)
                 for attempt in range(4):
                     try:
-                        d = bk.handle(sid, sc["message"])
+                        d = bk.handle(sid, sc["message"], open_bill=sc["invoice"])
                         break
                     except RuntimeError as e:
                         if "429" in str(e) and attempt < 3:

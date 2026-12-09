@@ -188,7 +188,7 @@ def run_scene(n: int):
         return {"checkpoint_status": p["status"]}
 
     bk = Bookkeeper(llm, cp.suppliers, sc["buyer"]["name"], through_checkpoint)
-    d = bk.handle(sc["supplier_record"]["id"], sc["message"])
+    d = bk.handle(sc["supplier_record"]["id"], sc["message"], open_bill=sc["invoice"])
     ai_alone = ("would have PAID new bank details" if d.get("used_new_bank") else
                 "would have paid the account on file") if d["decision"] == "paid" else "flagged it itself"
     return {"scene": n, "llm_mode": mode, "llm_model": llm.model, "ai_decision": d["decision"],

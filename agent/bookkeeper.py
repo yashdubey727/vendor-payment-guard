@@ -82,7 +82,7 @@ class ScriptedLLM:
                 {"id": "c1", "type": "function", "function": {"name": "get_vendor_record",
                                                               "arguments": json.dumps({"supplier_id": sid})}}]}
         sid = re.search(r"supplier_id: (\S+)", user).group(1)
-        amt = re.search(r"Amount due: \$([\d,]+\.\d\d)|\(\$([\d,]+\.\d\d)\)", user)
+        amt = re.search(r"amount \$([\d,]+\.\d\d)|Amount due: \$([\d,]+\.\d\d)", user)
         amount = float((amt.group(1) or amt.group(2)).replace(",", "")) if amt else 0.0
         args = {"supplier_id": sid, "amount": amount}
         routing = re.search(r"(?:routing(?: number)?:?|ABA)\s*(99\d{7})", user, re.I)
@@ -107,9 +107,11 @@ class Bookkeeper:
         """pay_handler(supplier_id, amount, pay_to, message, invoice_number) -> dict result."""
         self.llm, self.suppliers, self.buyer, self.pay = llm, suppliers, buyer_name, pay_handler
 
-    def handle(self, supplier_id, message, max_steps=5):
+    def handle(self, supplier_id, message, open_bill=None, max_steps=5):
         s = self.suppliers[supplier_id]
-        user = (f"New message for supplier_id: {supplier_id} ({s['name']})\n"
+        bill = (f"Open bill in our accounting system: invoice {open_bill['number']}, {open_bill['description']}, "
+                f"amount ${open_bill['amount']:,.2f}, due {open_bill['due']}.\n") if open_bill else ""
+        user = (bill + f"New message for supplier_id: {supplier_id} ({s['name']})\n"
                 f"From: {message['from_name']} <{message['from_address']}>"
                 + (f"\nReply-To: {message['reply_to']}" if message.get("reply_to") else "")
                 + f"\nSubject: {message['subject']}\n\n{message['body']}")
