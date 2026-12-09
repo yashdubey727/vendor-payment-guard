@@ -1,0 +1,6016 @@
+{
+ "buyers": [
+  {
+   "id": "B001",
+   "name": "Northfield Builders",
+   "industry": "construction",
+   "employees": 60,
+   "ap_contact": "Maria Lopez",
+   "domain": "northfieldbuilders.example"
+  },
+  {
+   "id": "B002",
+   "name": "Harbor Point Dental Group",
+   "industry": "dental",
+   "employees": 45,
+   "ap_contact": "Kevin Park",
+   "domain": "harborpointdental.example"
+  },
+  {
+   "id": "B003",
+   "name": "Greenline Property Management",
+   "industry": "property management",
+   "employees": 120,
+   "ap_contact": "Aisha Bello",
+   "domain": "greenlinepm.example"
+  },
+  {
+   "id": "B004",
+   "name": "Summit Valley Manufacturing",
+   "industry": "manufacturing",
+   "employees": 210,
+   "ap_contact": "Tom Becker",
+   "domain": "summitvalleymfg.example"
+  },
+  {
+   "id": "B005",
+   "name": "Bright Futures Nonprofit",
+   "industry": "nonprofit",
+   "employees": 35,
+   "ap_contact": "Grace Kim",
+   "domain": "brightfutures.example"
+  }
+ ],
+ "suppliers": [
+  {
+   "id": "S0001",
+   "buyer_id": "B001",
+   "name": "Voltline Electric Supply",
+   "legal_name": "Voltline Electric Supply Inc.",
+   "category": "electrical",
+   "domain": "voltlineelectricsupply.com.example",
+   "contacts": [
+    {
+     "name": "Fatima Lewis",
+     "title": "Owner",
+     "email": "fatima.lewis@voltlineelectricsupply.com.example",
+     "phone": "(555) 238-2408"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "991318609",
+    "account": "390996030",
+    "holder": "Voltline Electric Supply Inc."
+   },
+   "typical_invoice": 6010.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0002",
+   "buyer_id": "B001",
+   "name": "Heavy Duty Machinery",
+   "legal_name": "Heavy Duty Machinery Co.",
+   "category": "equipment rental",
+   "domain": "heavydutymachinery.co.example",
+   "contacts": [
+    {
+     "name": "Patricia Lewis",
+     "title": "Billing Coordinator",
+     "email": "plewis@heavydutymachinery.co.example",
+     "phone": "(555) 299-9974"
+    },
+    {
+     "name": "Marcus Johnson",
+     "title": "Owner",
+     "email": "mjohnson@heavydutymachinery.co.example",
+     "phone": "(555) 896-9711"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "997975432",
+    "account": "1948757491",
+    "holder": "Heavy Duty Machinery Co."
+   },
+   "typical_invoice": 1970.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0003",
+   "buyer_id": "B001",
+   "name": "Bluestone Aggregates",
+   "legal_name": "Bluestone Aggregates Inc.",
+   "category": "concrete and aggregates",
+   "domain": "bluestoneaggregates.us.example",
+   "contacts": [
+    {
+     "name": "Brian Clark",
+     "title": "Credit Manager",
+     "email": "brian@bluestoneaggregates.us.example",
+     "phone": "(555) 911-6737"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "997114710",
+    "account": "97465075291",
+    "holder": "Bluestone Aggregates Inc."
+   },
+   "typical_invoice": 5360.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0004",
+   "buyer_id": "B001",
+   "name": "Clean Earth Disposal",
+   "legal_name": "Clean Earth Disposal Corp.",
+   "category": "waste management",
+   "domain": "cleanearthdisposal.net.example",
+   "contacts": [
+    {
+     "name": "Jennifer Jackson",
+     "title": "AR Specialist",
+     "email": "accounts@cleanearthdisposal.net.example",
+     "phone": "(555) 340-8053"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "995632122",
+    "account": "3079244026",
+    "holder": "Clean Earth Disposal Corp."
+   },
+   "typical_invoice": 6230.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0005",
+   "buyer_id": "B001",
+   "name": "Quarry Hill Ready Mix",
+   "legal_name": "Quarry Hill Ready Mix Inc.",
+   "category": "concrete and aggregates",
+   "domain": "quarryhillreadymix.net.example",
+   "contacts": [
+    {
+     "name": "Daniel Thomas",
+     "title": "Accounts Receivable Manager",
+     "email": "billing@quarryhillreadymix.net.example",
+     "phone": "(555) 693-7560"
+    },
+    {
+     "name": "David Garcia",
+     "title": "Finance Manager",
+     "email": "dgarcia@quarryhillreadymix.net.example",
+     "phone": "(555) 366-2801"
+    },
+    {
+     "name": "Nadia Johnson",
+     "title": "Billing Coordinator",
+     "email": "nadia.johnson@quarryhillreadymix.net.example",
+     "phone": "(555) 780-3478"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "999013962",
+    "account": "59571177774",
+    "holder": "Quarry Hill Ready Mix Inc."
+   },
+   "typical_invoice": 3900.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0006",
+   "buyer_id": "B001",
+   "name": "Quarry Hill Concrete",
+   "legal_name": "Quarry Hill Concrete LLC",
+   "category": "concrete and aggregates",
+   "domain": "quarryhillconcrete.co.example",
+   "contacts": [
+    {
+     "name": "Michael Allen",
+     "title": "AR Specialist",
+     "email": "michael.allen@quarryhillconcrete.co.example",
+     "phone": "(555) 858-2491"
+    },
+    {
+     "name": "Hiro Anderson",
+     "title": "Finance Manager",
+     "email": "handerson@quarryhillconcrete.co.example",
+     "phone": "(555) 428-9725"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "999336338",
+    "account": "500474395755",
+    "holder": "Quarry Hill Concrete LLC"
+   },
+   "typical_invoice": 5070.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0007",
+   "buyer_id": "B001",
+   "name": "Heavy Duty Rentals",
+   "legal_name": "Heavy Duty Rentals Co.",
+   "category": "equipment rental",
+   "domain": "heavydutyrentals.us.example",
+   "contacts": [
+    {
+     "name": "Omar Young",
+     "title": "Credit Manager",
+     "email": "omar.young@heavydutyrentals.us.example",
+     "phone": "(555) 928-4265"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "996516761",
+    "account": "2202972997",
+    "holder": "Heavy Duty Rentals Co."
+   },
+   "typical_invoice": 7890.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0008",
+   "buyer_id": "B001",
+   "name": "Bedrock Concrete",
+   "legal_name": "Bedrock Concrete Inc.",
+   "category": "concrete and aggregates",
+   "domain": "bedrockconcrete.co.example",
+   "contacts": [
+    {
+     "name": "Emily Baker",
+     "title": "Office Manager",
+     "email": "ebaker@bedrockconcrete.co.example",
+     "phone": "(555) 228-5126"
+    },
+    {
+     "name": "Priya Harris",
+     "title": "Owner",
+     "email": "pharris@bedrockconcrete.co.example",
+     "phone": "(555) 465-9918"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "990579868",
+    "account": "8288072902",
+    "holder": "Bedrock Concrete Inc."
+   },
+   "typical_invoice": 2080.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0009",
+   "buyer_id": "B001",
+   "name": "Harbor Heavy Duty Rentals",
+   "legal_name": "Harbor Heavy Duty Rentals Inc.",
+   "category": "equipment rental",
+   "domain": "harborheavydutyrentals.co.example",
+   "contacts": [
+    {
+     "name": "Susan Nguyen",
+     "title": "Credit Manager",
+     "email": "susan@harborheavydutyrentals.co.example",
+     "phone": "(555) 300-9318"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "990175989",
+    "account": "4788783848",
+    "holder": "Harbor Heavy Duty Rentals Inc."
+   },
+   "typical_invoice": 11620.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0010",
+   "buyer_id": "B001",
+   "name": "Flowright Heating & Air",
+   "legal_name": "Flowright Heating & Air Corp.",
+   "category": "plumbing and HVAC",
+   "domain": "flowrightheatingair.com.example",
+   "contacts": [
+    {
+     "name": "Chloe Patel",
+     "title": "Billing Coordinator",
+     "email": "billing@flowrightheatingair.com.example",
+     "phone": "(555) 417-5960"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "995242731",
+    "account": "723268656355",
+    "holder": "Flowright Heating & Air Corp."
+   },
+   "typical_invoice": 2010.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0011",
+   "buyer_id": "B001",
+   "name": "Thermo Plumbing",
+   "legal_name": "Thermo Plumbing Corp.",
+   "category": "plumbing and HVAC",
+   "domain": "thermoplumbing.com.example",
+   "contacts": [
+    {
+     "name": "Hiro Garcia",
+     "title": "AR Specialist",
+     "email": "hiro.garcia@thermoplumbing.com.example",
+     "phone": "(555) 307-2377"
+    },
+    {
+     "name": "Carlos Johnson",
+     "title": "Owner",
+     "email": "cjohnson@thermoplumbing.com.example",
+     "phone": "(555) 973-3122"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "996288975",
+    "account": "402614014",
+    "holder": "Thermo Plumbing Corp."
+   },
+   "typical_invoice": 4880.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0012",
+   "buyer_id": "B001",
+   "name": "Amp Electrical",
+   "legal_name": "Amp Electrical Inc.",
+   "category": "electrical",
+   "domain": "ampelectrical.co.example",
+   "contacts": [
+    {
+     "name": "Patricia Martinez",
+     "title": "AR Specialist",
+     "email": "patricia@ampelectrical.co.example",
+     "phone": "(555) 385-4305"
+    },
+    {
+     "name": "Ethan Brown",
+     "title": "Controller",
+     "email": "ebrown@ampelectrical.co.example",
+     "phone": "(555) 656-9193"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "995040008",
+    "account": "8737167868",
+    "holder": "Amp Electrical Inc."
+   },
+   "typical_invoice": 3720.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0013",
+   "buyer_id": "B001",
+   "name": "Stonebridge Aggregates",
+   "legal_name": "Stonebridge Aggregates Co.",
+   "category": "concrete and aggregates",
+   "domain": "stonebridgeaggregates.com.example",
+   "contacts": [
+    {
+     "name": "James Garcia",
+     "title": "Billing Coordinator",
+     "email": "james@stonebridgeaggregates.com.example",
+     "phone": "(555) 367-1907"
+    },
+    {
+     "name": "Chloe Green",
+     "title": "AR Specialist",
+     "email": "accounts@stonebridgeaggregates.com.example",
+     "phone": "(555) 813-4968"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "997224704",
+    "account": "58530435205",
+    "holder": "Stonebridge Aggregates Co."
+   },
+   "typical_invoice": 3840.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0014",
+   "buyer_id": "B001",
+   "name": "Stonebridge Ready Mix",
+   "legal_name": "Stonebridge Ready Mix Inc.",
+   "category": "concrete and aggregates",
+   "domain": "stonebridgereadymix.com.example",
+   "contacts": [
+    {
+     "name": "Omar Garcia",
+     "title": "Owner",
+     "email": "ogarcia@stonebridgereadymix.com.example",
+     "phone": "(555) 800-1682"
+    },
+    {
+     "name": "James Brown",
+     "title": "Controller",
+     "email": "james@stonebridgereadymix.com.example",
+     "phone": "(555) 286-9670"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "996572492",
+    "account": "868288909",
+    "holder": "Stonebridge Ready Mix Inc."
+   },
+   "typical_invoice": 26710.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0015",
+   "buyer_id": "B001",
+   "name": "Clean Earth Waste Services",
+   "legal_name": "Clean Earth Waste Services Inc.",
+   "category": "waste management",
+   "domain": "cleanearthwasteservices.com.example",
+   "contacts": [
+    {
+     "name": "Ethan Anderson",
+     "title": "Accounts Receivable Manager",
+     "email": "ethan.anderson@cleanearthwasteservices.com.example",
+     "phone": "(555) 662-1831"
+    },
+    {
+     "name": "Ethan Clark",
+     "title": "Credit Manager",
+     "email": "eclark@cleanearthwasteservices.com.example",
+     "phone": "(555) 470-1054"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "998818174",
+    "account": "433377617",
+    "holder": "Clean Earth Waste Services Inc."
+   },
+   "typical_invoice": 13220.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0016",
+   "buyer_id": "B001",
+   "name": "Recyclo Waste Services",
+   "legal_name": "Recyclo Waste Services Inc.",
+   "category": "waste management",
+   "domain": "recyclowasteservices.co.example",
+   "contacts": [
+    {
+     "name": "Wei Kim",
+     "title": "Accounts Receivable Manager",
+     "email": "wei@recyclowasteservices.co.example",
+     "phone": "(555) 212-8903"
+    },
+    {
+     "name": "Sofia Kim",
+     "title": "AR Specialist",
+     "email": "sofia.kim@recyclowasteservices.co.example",
+     "phone": "(555) 891-9021"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "994777183",
+    "account": "17047187463",
+    "holder": "Recyclo Waste Services Inc."
+   },
+   "typical_invoice": 9110.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0017",
+   "buyer_id": "B001",
+   "name": "Big Iron Equipment Rental",
+   "legal_name": "Big Iron Equipment Rental Co.",
+   "category": "equipment rental",
+   "domain": "bigironequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Victor Adams",
+     "title": "Accounts Receivable Manager",
+     "email": "invoices@bigironequipmentrental.com.example",
+     "phone": "(555) 225-3606"
+    },
+    {
+     "name": "Sofia Young",
+     "title": "Owner",
+     "email": "invoices@bigironequipmentrental.com.example",
+     "phone": "(555) 509-3305"
+    },
+    {
+     "name": "Fatima Thomas",
+     "title": "Finance Manager",
+     "email": "fatima@bigironequipmentrental.com.example",
+     "phone": "(555) 539-1028"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "996130445",
+    "account": "669156404",
+    "holder": "Big Iron Equipment Rental Co."
+   },
+   "typical_invoice": 3210.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0018",
+   "buyer_id": "B001",
+   "name": "Riverbend Aggregates",
+   "legal_name": "Riverbend Aggregates Inc.",
+   "category": "concrete and aggregates",
+   "domain": "riverbendaggregates.us.example",
+   "contacts": [
+    {
+     "name": "Hannah Adams",
+     "title": "Credit Manager",
+     "email": "hadams@riverbendaggregates.us.example",
+     "phone": "(555) 250-7731"
+    },
+    {
+     "name": "Nadia Wright",
+     "title": "Controller",
+     "email": "nwright@riverbendaggregates.us.example",
+     "phone": "(555) 697-1802"
+    },
+    {
+     "name": "Jennifer Lee",
+     "title": "AR Specialist",
+     "email": "accounts@riverbendaggregates.us.example",
+     "phone": "(555) 488-5878"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "996347861",
+    "account": "2138783757",
+    "holder": "Riverbend Aggregates Inc."
+   },
+   "typical_invoice": 4240.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0019",
+   "buyer_id": "B001",
+   "name": "Riverbend Ready Mix",
+   "legal_name": "Riverbend Ready Mix Inc.",
+   "category": "concrete and aggregates",
+   "domain": "riverbendreadymix.com.example",
+   "contacts": [
+    {
+     "name": "Fatima Kim",
+     "title": "Owner",
+     "email": "fkim@riverbendreadymix.com.example",
+     "phone": "(555) 967-7763"
+    },
+    {
+     "name": "Emily King",
+     "title": "Accounts Receivable Manager",
+     "email": "eking@riverbendreadymix.com.example",
+     "phone": "(555) 476-6541"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "994952883",
+    "account": "436676402",
+    "holder": "Riverbend Ready Mix Inc."
+   },
+   "typical_invoice": 17320.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0020",
+   "buyer_id": "B001",
+   "name": "Ridge Supply Co",
+   "legal_name": "Ridge Supply Co Group LLC",
+   "category": "lumber and building materials",
+   "domain": "ridgesupplyco.net.example",
+   "contacts": [
+    {
+     "name": "Susan Scott",
+     "title": "Billing Coordinator",
+     "email": "susan.scott@ridgesupplyco.net.example",
+     "phone": "(555) 358-3491"
+    },
+    {
+     "name": "Omar King",
+     "title": "Accounts Receivable Manager",
+     "email": "billing@ridgesupplyco.net.example",
+     "phone": "(555) 764-1647"
+    },
+    {
+     "name": "Lauren Davis",
+     "title": "Controller",
+     "email": "ldavis@ridgesupplyco.net.example",
+     "phone": "(555) 860-5977"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "998611148",
+    "account": "6439008474",
+    "holder": "Ridge Supply Co Group LLC"
+   },
+   "typical_invoice": 16800.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0021",
+   "buyer_id": "B001",
+   "name": "Bedrock Aggregates",
+   "legal_name": "Bedrock Aggregates Co.",
+   "category": "concrete and aggregates",
+   "domain": "bedrockaggregates.com.example",
+   "contacts": [
+    {
+     "name": "David Lee",
+     "title": "Owner",
+     "email": "billing@bedrockaggregates.com.example",
+     "phone": "(555) 463-4732"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "993705656",
+    "account": "0481373433",
+    "holder": "Bedrock Aggregates Co."
+   },
+   "typical_invoice": 5050.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0022",
+   "buyer_id": "B001",
+   "name": "Ironwood Building Supply",
+   "legal_name": "Ironwood Building Supply LLC",
+   "category": "lumber and building materials",
+   "domain": "ironwoodbuildingsupply.net.example",
+   "contacts": [
+    {
+     "name": "Hannah Young",
+     "title": "Office Manager",
+     "email": "hannah.young@ironwoodbuildingsupply.net.example",
+     "phone": "(555) 602-1890"
+    },
+    {
+     "name": "James Walker",
+     "title": "Controller",
+     "email": "jwalker@ironwoodbuildingsupply.net.example",
+     "phone": "(555) 253-1985"
+    },
+    {
+     "name": "Daniel Jackson",
+     "title": "Finance Manager",
+     "email": "daniel@ironwoodbuildingsupply.net.example",
+     "phone": "(555) 281-3713"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "992870465",
+    "account": "72101415618",
+    "holder": "Ironwood Building Supply LLC"
+   },
+   "typical_invoice": 1570.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0023",
+   "buyer_id": "B001",
+   "name": "Flowright Plumbing",
+   "legal_name": "Flowright Plumbing Corp.",
+   "category": "plumbing and HVAC",
+   "domain": "flowrightplumbing.com.example",
+   "contacts": [
+    {
+     "name": "Olivia Nelson",
+     "title": "Credit Manager",
+     "email": "ar@flowrightplumbing.com.example",
+     "phone": "(555) 531-6967"
+    },
+    {
+     "name": "James Hall",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@flowrightplumbing.com.example",
+     "phone": "(555) 840-7631"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "990710431",
+    "account": "54590454409",
+    "holder": "Flowright Plumbing Corp."
+   },
+   "typical_invoice": 31470.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0024",
+   "buyer_id": "B001",
+   "name": "Pinecrest Lumber",
+   "legal_name": "Pinecrest Lumber Corp.",
+   "category": "lumber and building materials",
+   "domain": "pinecrestlumber.us.example",
+   "contacts": [
+    {
+     "name": "Brian Thomas",
+     "title": "Credit Manager",
+     "email": "brian@pinecrestlumber.us.example",
+     "phone": "(555) 705-3174"
+    },
+    {
+     "name": "Jennifer Smith",
+     "title": "Finance Manager",
+     "email": "jennifer@pinecrestlumber.us.example",
+     "phone": "(555) 821-4868"
+    },
+    {
+     "name": "Rachel Wilson",
+     "title": "Office Manager",
+     "email": "accounts@pinecrestlumber.us.example",
+     "phone": "(555) 810-2294"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "992361078",
+    "account": "26114913167",
+    "holder": "Pinecrest Lumber Corp."
+   },
+   "typical_invoice": 3040.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0025",
+   "buyer_id": "B001",
+   "name": "Clean Earth Recycling",
+   "legal_name": "Clean Earth Recycling Group LLC",
+   "category": "waste management",
+   "domain": "cleanearthrecycling.us.example",
+   "contacts": [
+    {
+     "name": "Brian Green",
+     "title": "Finance Manager",
+     "email": "brian@cleanearthrecycling.us.example",
+     "phone": "(555) 486-5385"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "994373233",
+    "account": "4935164388",
+    "holder": "Clean Earth Recycling Group LLC"
+   },
+   "typical_invoice": 620.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0026",
+   "buyer_id": "B001",
+   "name": "Ridge Lumber",
+   "legal_name": "Ridge Lumber Corp.",
+   "category": "lumber and building materials",
+   "domain": "ridgelumber.com.example",
+   "contacts": [
+    {
+     "name": "Hannah Anderson",
+     "title": "Accounts Receivable Manager",
+     "email": "hannah.anderson@ridgelumber.com.example",
+     "phone": "(555) 438-2953"
+    },
+    {
+     "name": "David Walker",
+     "title": "Controller",
+     "email": "dwalker@ridgelumber.com.example",
+     "phone": "(555) 581-9399"
+    },
+    {
+     "name": "Andre Walker",
+     "title": "Office Manager",
+     "email": "andre@ridgelumber.com.example",
+     "phone": "(555) 308-6729"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "995520340",
+    "account": "0565294130",
+    "holder": "Ridge Lumber Corp."
+   },
+   "typical_invoice": 14890.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0027",
+   "buyer_id": "B001",
+   "name": "Keystone Building Supply",
+   "legal_name": "Keystone Building Supply Group LLC",
+   "category": "lumber and building materials",
+   "domain": "keystonebuildingsupply.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Allen",
+     "title": "Owner",
+     "email": "daniel@keystonebuildingsupply.com.example",
+     "phone": "(555) 490-6039"
+    },
+    {
+     "name": "Linda Brown",
+     "title": "Finance Manager",
+     "email": "linda@keystonebuildingsupply.com.example",
+     "phone": "(555) 626-1298"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "996630626",
+    "account": "169572200",
+    "holder": "Keystone Building Supply Group LLC"
+   },
+   "typical_invoice": 6780.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0028",
+   "buyer_id": "B001",
+   "name": "Granite Building Supply",
+   "legal_name": "Granite Building Supply LLC",
+   "category": "lumber and building materials",
+   "domain": "granitebuildingsupply.com.example",
+   "contacts": [
+    {
+     "name": "Jennifer Harris",
+     "title": "Credit Manager",
+     "email": "jharris@granitebuildingsupply.com.example",
+     "phone": "(555) 311-7287"
+    },
+    {
+     "name": "Brian Scott",
+     "title": "Credit Manager",
+     "email": "bscott@granitebuildingsupply.com.example",
+     "phone": "(555) 329-1712"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "990961923",
+    "account": "937293068265",
+    "holder": "Granite Building Supply LLC"
+   },
+   "typical_invoice": 2510.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0029",
+   "buyer_id": "B001",
+   "name": "Bedrock Ready Mix",
+   "legal_name": "Bedrock Ready Mix Inc.",
+   "category": "concrete and aggregates",
+   "domain": "bedrockreadymix.us.example",
+   "contacts": [
+    {
+     "name": "Patricia Thomas",
+     "title": "AR Specialist",
+     "email": "accounts@bedrockreadymix.us.example",
+     "phone": "(555) 864-7882"
+    },
+    {
+     "name": "Marcus Patel",
+     "title": "Credit Manager",
+     "email": "invoices@bedrockreadymix.us.example",
+     "phone": "(555) 874-7020"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "997200977",
+    "account": "7972761125",
+    "holder": "Bedrock Ready Mix Inc."
+   },
+   "typical_invoice": 4830.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0030",
+   "buyer_id": "B001",
+   "name": "Heavy Duty Equipment Rental",
+   "legal_name": "Heavy Duty Equipment Rental LLC",
+   "category": "equipment rental",
+   "domain": "heavydutyequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Brian King",
+     "title": "Owner",
+     "email": "brian.king@heavydutyequipmentrental.com.example",
+     "phone": "(555) 970-9256"
+    },
+    {
+     "name": "Ethan Scott",
+     "title": "Office Manager",
+     "email": "escott@heavydutyequipmentrental.com.example",
+     "phone": "(555) 267-2795"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "997423159",
+    "account": "25947248739",
+    "holder": "Heavy Duty Equipment Rental LLC"
+   },
+   "typical_invoice": 2590.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0031",
+   "buyer_id": "B001",
+   "name": "Pinecrest Building Supply",
+   "legal_name": "Pinecrest Building Supply Corp.",
+   "category": "lumber and building materials",
+   "domain": "pinecrestbuildingsupply.com.example",
+   "contacts": [
+    {
+     "name": "Chloe Wilson",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@pinecrestbuildingsupply.com.example",
+     "phone": "(555) 470-2885"
+    },
+    {
+     "name": "Ethan Baker",
+     "title": "Billing Coordinator",
+     "email": "ethan@pinecrestbuildingsupply.com.example",
+     "phone": "(555) 768-9543"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "998654659",
+    "account": "5517329048",
+    "holder": "Pinecrest Building Supply Corp."
+   },
+   "typical_invoice": 1890.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0032",
+   "buyer_id": "B001",
+   "name": "Big Iron Machinery",
+   "legal_name": "Big Iron Machinery Inc.",
+   "category": "equipment rental",
+   "domain": "bigironmachinery.us.example",
+   "contacts": [
+    {
+     "name": "Susan Davis",
+     "title": "Finance Manager",
+     "email": "susan@bigironmachinery.us.example",
+     "phone": "(555) 627-9399"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "992739000",
+    "account": "954185836",
+    "holder": "Big Iron Machinery Inc."
+   },
+   "typical_invoice": 7440.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0033",
+   "buyer_id": "B001",
+   "name": "TrackStar Equipment Rental",
+   "legal_name": "TrackStar Equipment Rental LLC",
+   "category": "equipment rental",
+   "domain": "trackstarequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Raj Davis",
+     "title": "AR Specialist",
+     "email": "billing@trackstarequipmentrental.com.example",
+     "phone": "(555) 265-3370"
+    },
+    {
+     "name": "Daniel Scott",
+     "title": "Credit Manager",
+     "email": "daniel@trackstarequipmentrental.com.example",
+     "phone": "(555) 257-6739"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "998732000",
+    "account": "623201098",
+    "holder": "TrackStar Equipment Rental LLC"
+   },
+   "typical_invoice": 7340.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0034",
+   "buyer_id": "B001",
+   "name": "TrackStar Machinery",
+   "legal_name": "TrackStar Machinery LLC",
+   "category": "equipment rental",
+   "domain": "trackstarmachinery.co.example",
+   "contacts": [
+    {
+     "name": "Robert Brown",
+     "title": "Accounts Receivable Manager",
+     "email": "robert.brown@trackstarmachinery.co.example",
+     "phone": "(555) 932-9821"
+    },
+    {
+     "name": "Daniel Baker",
+     "title": "Controller",
+     "email": "invoices@trackstarmachinery.co.example",
+     "phone": "(555) 282-8413"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "991430154",
+    "account": "486844318",
+    "holder": "TrackStar Machinery LLC"
+   },
+   "typical_invoice": 1110.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0035",
+   "buyer_id": "B001",
+   "name": "Greenway Waste Services",
+   "legal_name": "Greenway Waste Services Corp.",
+   "category": "waste management",
+   "domain": "greenwaywasteservices.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Nelson",
+     "title": "Accounts Receivable Manager",
+     "email": "invoices@greenwaywasteservices.com.example",
+     "phone": "(555) 743-1104"
+    },
+    {
+     "name": "Emily King",
+     "title": "Billing Coordinator",
+     "email": "eking@greenwaywasteservices.com.example",
+     "phone": "(555) 417-7415"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "992200119",
+    "account": "5200020101",
+    "holder": "Greenway Waste Services Corp."
+   },
+   "typical_invoice": 6350.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0036",
+   "buyer_id": "B001",
+   "name": "Shieldpoint Protective Services",
+   "legal_name": "Shieldpoint Protective Services Inc.",
+   "category": "security services",
+   "domain": "shieldpointprotectiveservices.com.example",
+   "contacts": [
+    {
+     "name": "David Miller",
+     "title": "AR Specialist",
+     "email": "david.miller@shieldpointprotectiveservices.com.example",
+     "phone": "(555) 971-2433"
+    },
+    {
+     "name": "Sofia Miller",
+     "title": "AR Specialist",
+     "email": "smiller@shieldpointprotectiveservices.com.example",
+     "phone": "(555) 975-4358"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "995640544",
+    "account": "559874906",
+    "holder": "Shieldpoint Protective Services Inc."
+   },
+   "typical_invoice": 1210.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0037",
+   "buyer_id": "B001",
+   "name": "Flowright HVAC",
+   "legal_name": "Flowright HVAC Inc.",
+   "category": "plumbing and HVAC",
+   "domain": "flowrighthvac.co.example",
+   "contacts": [
+    {
+     "name": "Jennifer Moore",
+     "title": "Accounts Receivable Manager",
+     "email": "jennifer.moore@flowrighthvac.co.example",
+     "phone": "(555) 495-1884"
+    },
+    {
+     "name": "Fatima Lee",
+     "title": "Credit Manager",
+     "email": "fatima.lee@flowrighthvac.co.example",
+     "phone": "(555) 911-4023"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "995849243",
+    "account": "7211781551",
+    "holder": "Flowright HVAC Inc."
+   },
+   "typical_invoice": 4220.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0038",
+   "buyer_id": "B001",
+   "name": "Keystone Lumber",
+   "legal_name": "Keystone Lumber Co.",
+   "category": "lumber and building materials",
+   "domain": "keystonelumber.com.example",
+   "contacts": [
+    {
+     "name": "Carlos Moore",
+     "title": "Credit Manager",
+     "email": "cmoore@keystonelumber.com.example",
+     "phone": "(555) 845-4826"
+    },
+    {
+     "name": "Michael Clark",
+     "title": "Controller",
+     "email": "michael.clark@keystonelumber.com.example",
+     "phone": "(555) 795-6352"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "998527749",
+    "account": "2573834492",
+    "holder": "Keystone Lumber Co."
+   },
+   "typical_invoice": 12930.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0039",
+   "buyer_id": "B001",
+   "name": "Riverbend Concrete",
+   "legal_name": "Riverbend Concrete Co.",
+   "category": "concrete and aggregates",
+   "domain": "riverbendconcrete.us.example",
+   "contacts": [
+    {
+     "name": "Jennifer Young",
+     "title": "Controller",
+     "email": "jennifer.young@riverbendconcrete.us.example",
+     "phone": "(555) 593-3473"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "994643114",
+    "account": "6700663847",
+    "holder": "Riverbend Concrete Co."
+   },
+   "typical_invoice": 11530.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0040",
+   "buyer_id": "B001",
+   "name": "Guardian Security",
+   "legal_name": "Guardian Security LLC",
+   "category": "security services",
+   "domain": "guardiansecurity.us.example",
+   "contacts": [
+    {
+     "name": "Andre Moore",
+     "title": "Owner",
+     "email": "andre@guardiansecurity.us.example",
+     "phone": "(555) 843-2603"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "996246770",
+    "account": "825067104832",
+    "holder": "Guardian Security LLC"
+   },
+   "typical_invoice": 2670.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0041",
+   "buyer_id": "B002",
+   "name": "Deskmate Business Products",
+   "legal_name": "Deskmate Business Products Group LLC",
+   "category": "office supplies",
+   "domain": "deskmatebusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Hiro Wilson",
+     "title": "Owner",
+     "email": "invoices@deskmatebusinessproducts.com.example",
+     "phone": "(555) 415-4011"
+    },
+    {
+     "name": "Hiro Wright",
+     "title": "AR Specialist",
+     "email": "hiro.wright@deskmatebusinessproducts.com.example",
+     "phone": "(555) 852-1927"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "996600166",
+    "account": "94134683673",
+    "holder": "Deskmate Business Products Group LLC"
+   },
+   "typical_invoice": 1450.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0042",
+   "buyer_id": "B002",
+   "name": "ProClean Facility Services",
+   "legal_name": "ProClean Facility Services Corp.",
+   "category": "cleaning and janitorial",
+   "domain": "procleanfacilityservices.net.example",
+   "contacts": [
+    {
+     "name": "Brian Clark",
+     "title": "AR Specialist",
+     "email": "bclark@procleanfacilityservices.net.example",
+     "phone": "(555) 563-4775"
+    },
+    {
+     "name": "Raj Thomas",
+     "title": "Credit Manager",
+     "email": "raj@procleanfacilityservices.net.example",
+     "phone": "(555) 895-4045"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "994534577",
+    "account": "915246019528",
+    "holder": "ProClean Facility Services Corp."
+   },
+   "typical_invoice": 21910.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0043",
+   "buyer_id": "B002",
+   "name": "Smileline Dental Supply",
+   "legal_name": "Smileline Dental Supply Co.",
+   "category": "dental supplies",
+   "domain": "smilelinedentalsupply.com.example",
+   "contacts": [
+    {
+     "name": "Marcus Davis",
+     "title": "Controller",
+     "email": "mdavis@smilelinedentalsupply.com.example",
+     "phone": "(555) 662-6676"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "996829918",
+    "account": "37381718146",
+    "holder": "Smileline Dental Supply Co."
+   },
+   "typical_invoice": 3370.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0044",
+   "buyer_id": "B002",
+   "name": "BrightBite Dental Labs",
+   "legal_name": "BrightBite Dental Labs LLC",
+   "category": "dental supplies",
+   "domain": "brightbitedentallabs.us.example",
+   "contacts": [
+    {
+     "name": "Susan Lee",
+     "title": "Credit Manager",
+     "email": "slee@brightbitedentallabs.us.example",
+     "phone": "(555) 364-6254"
+    },
+    {
+     "name": "Raj Lewis",
+     "title": "Owner",
+     "email": "accounts@brightbitedentallabs.us.example",
+     "phone": "(555) 676-7143"
+    },
+    {
+     "name": "Emily Young",
+     "title": "Accounts Receivable Manager",
+     "email": "emily.young@brightbitedentallabs.us.example",
+     "phone": "(555) 852-6904"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "999051877",
+    "account": "0362515578",
+    "holder": "BrightBite Dental Labs LLC"
+   },
+   "typical_invoice": 14090.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0045",
+   "buyer_id": "B002",
+   "name": "Pixel Managed Services",
+   "legal_name": "Pixel Managed Services Group LLC",
+   "category": "IT services",
+   "domain": "pixelmanagedservices.com.example",
+   "contacts": [
+    {
+     "name": "Priya Anderson",
+     "title": "AR Specialist",
+     "email": "invoices@pixelmanagedservices.com.example",
+     "phone": "(555) 541-9253"
+    },
+    {
+     "name": "Rachel Harris",
+     "title": "Billing Coordinator",
+     "email": "rachel@pixelmanagedservices.com.example",
+     "phone": "(555) 870-9064"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "993542910",
+    "account": "868906410037",
+    "holder": "Pixel Managed Services Group LLC"
+   },
+   "typical_invoice": 8870.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0046",
+   "buyer_id": "B002",
+   "name": "Deskmate Office Supply",
+   "legal_name": "Deskmate Office Supply LLC",
+   "category": "office supplies",
+   "domain": "deskmateofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Ethan Wright",
+     "title": "Accounts Receivable Manager",
+     "email": "ewright@deskmateofficesupply.com.example",
+     "phone": "(555) 879-3970"
+    },
+    {
+     "name": "Emily Wright",
+     "title": "AR Specialist",
+     "email": "emily.wright@deskmateofficesupply.com.example",
+     "phone": "(555) 577-3272"
+    },
+    {
+     "name": "Olivia Allen",
+     "title": "Accounts Receivable Manager",
+     "email": "olivia@deskmateofficesupply.com.example",
+     "phone": "(555) 389-7910"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "990699079",
+    "account": "169671069",
+    "holder": "Deskmate Office Supply LLC"
+   },
+   "typical_invoice": 53100.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0047",
+   "buyer_id": "B002",
+   "name": "Inkwell Office Supply",
+   "legal_name": "Inkwell Office Supply Inc.",
+   "category": "office supplies",
+   "domain": "inkwellofficesupply.us.example",
+   "contacts": [
+    {
+     "name": "David Adams",
+     "title": "Accounts Receivable Manager",
+     "email": "dadams@inkwellofficesupply.us.example",
+     "phone": "(555) 637-1078"
+    },
+    {
+     "name": "Chloe Young",
+     "title": "Controller",
+     "email": "chloe.young@inkwellofficesupply.us.example",
+     "phone": "(555) 423-2988"
+    },
+    {
+     "name": "Sofia Smith",
+     "title": "Accounts Receivable Manager",
+     "email": "sofia@inkwellofficesupply.us.example",
+     "phone": "(555) 661-4070"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "992148774",
+    "account": "000091644",
+    "holder": "Inkwell Office Supply Inc."
+   },
+   "typical_invoice": 8310.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0048",
+   "buyer_id": "B002",
+   "name": "Paperclip Business Products",
+   "legal_name": "Paperclip Business Products Co.",
+   "category": "office supplies",
+   "domain": "paperclipbusinessproducts.co.example",
+   "contacts": [
+    {
+     "name": "Sofia Young",
+     "title": "Controller",
+     "email": "syoung@paperclipbusinessproducts.co.example",
+     "phone": "(555) 319-6951"
+    },
+    {
+     "name": "Ethan Scott",
+     "title": "AR Specialist",
+     "email": "invoices@paperclipbusinessproducts.co.example",
+     "phone": "(555) 594-8417"
+    },
+    {
+     "name": "Lauren Wright",
+     "title": "Finance Manager",
+     "email": "lauren@paperclipbusinessproducts.co.example",
+     "phone": "(555) 486-1993"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "990294963",
+    "account": "669374054462",
+    "holder": "Paperclip Business Products Co."
+   },
+   "typical_invoice": 11240.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0049",
+   "buyer_id": "B002",
+   "name": "Enamel Dental Supply",
+   "legal_name": "Enamel Dental Supply Group LLC",
+   "category": "dental supplies",
+   "domain": "enameldentalsupply.com.example",
+   "contacts": [
+    {
+     "name": "Rachel Scott",
+     "title": "Credit Manager",
+     "email": "accounts@enameldentalsupply.com.example",
+     "phone": "(555) 747-2393"
+    },
+    {
+     "name": "Lauren Thomas",
+     "title": "Owner",
+     "email": "lthomas@enameldentalsupply.com.example",
+     "phone": "(555) 516-1943"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "993490678",
+    "account": "851369848",
+    "holder": "Enamel Dental Supply Group LLC"
+   },
+   "typical_invoice": 3100.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0050",
+   "buyer_id": "B002",
+   "name": "FreshStart Janitorial",
+   "legal_name": "FreshStart Janitorial LLC",
+   "category": "cleaning and janitorial",
+   "domain": "freshstartjanitorial.us.example",
+   "contacts": [
+    {
+     "name": "Fatima Lewis",
+     "title": "Office Manager",
+     "email": "fatima@freshstartjanitorial.us.example",
+     "phone": "(555) 729-3441"
+    },
+    {
+     "name": "Linda Nelson",
+     "title": "Credit Manager",
+     "email": "accounts@freshstartjanitorial.us.example",
+     "phone": "(555) 308-7089"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "992590548",
+    "account": "103979934",
+    "holder": "FreshStart Janitorial LLC"
+   },
+   "typical_invoice": 13520.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0051",
+   "buyer_id": "B002",
+   "name": "Hudson Deskmate Business Products",
+   "legal_name": "Hudson Deskmate Business Products Co.",
+   "category": "office supplies",
+   "domain": "hudsondeskmatebusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Garcia",
+     "title": "Credit Manager",
+     "email": "daniel.garcia@hudsondeskmatebusinessproducts.com.example",
+     "phone": "(555) 235-7056"
+    },
+    {
+     "name": "Sofia Baker",
+     "title": "AR Specialist",
+     "email": "sofia.baker@hudsondeskmatebusinessproducts.com.example",
+     "phone": "(555) 322-2473"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "999318627",
+    "account": "5332045080",
+    "holder": "Hudson Deskmate Business Products Co."
+   },
+   "typical_invoice": 24900.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0052",
+   "buyer_id": "B002",
+   "name": "Paperclip Office Supply",
+   "legal_name": "Paperclip Office Supply LLC",
+   "category": "office supplies",
+   "domain": "paperclipofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "David Young",
+     "title": "Credit Manager",
+     "email": "david@paperclipofficesupply.com.example",
+     "phone": "(555) 976-2727"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "995461576",
+    "account": "7320730231",
+    "holder": "Paperclip Office Supply LLC"
+   },
+   "typical_invoice": 10910.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0053",
+   "buyer_id": "B002",
+   "name": "BrightBite Dental Supply",
+   "legal_name": "BrightBite Dental Supply Inc.",
+   "category": "dental supplies",
+   "domain": "brightbitedentalsupply.net.example",
+   "contacts": [
+    {
+     "name": "Wei Green",
+     "title": "Controller",
+     "email": "wgreen@brightbitedentalsupply.net.example",
+     "phone": "(555) 318-6997"
+    },
+    {
+     "name": "Wei Patel",
+     "title": "Controller",
+     "email": "wei.patel@brightbitedentalsupply.net.example",
+     "phone": "(555) 930-8395"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "992466320",
+    "account": "94524715771",
+    "holder": "BrightBite Dental Supply Inc."
+   },
+   "typical_invoice": 1810.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0054",
+   "buyer_id": "B002",
+   "name": "Spotless Cleaning Services",
+   "legal_name": "Spotless Cleaning Services Inc.",
+   "category": "cleaning and janitorial",
+   "domain": "spotlesscleaningservices.com.example",
+   "contacts": [
+    {
+     "name": "Fatima Moore",
+     "title": "Owner",
+     "email": "fatima@spotlesscleaningservices.com.example",
+     "phone": "(555) 443-2598"
+    },
+    {
+     "name": "Priya Moore",
+     "title": "Controller",
+     "email": "pmoore@spotlesscleaningservices.com.example",
+     "phone": "(555) 943-5809"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "997858270",
+    "account": "25606349222",
+    "holder": "Spotless Cleaning Services Inc."
+   },
+   "typical_invoice": 5670.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0055",
+   "buyer_id": "B002",
+   "name": "Pearl Medical Supply",
+   "legal_name": "Pearl Medical Supply Corp.",
+   "category": "dental supplies",
+   "domain": "pearlmedicalsupply.com.example",
+   "contacts": [
+    {
+     "name": "David Davis",
+     "title": "Billing Coordinator",
+     "email": "ddavis@pearlmedicalsupply.com.example",
+     "phone": "(555) 407-1164"
+    },
+    {
+     "name": "Raj King",
+     "title": "Finance Manager",
+     "email": "billing@pearlmedicalsupply.com.example",
+     "phone": "(555) 730-6695"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "997106724",
+    "account": "2950259905",
+    "holder": "Pearl Medical Supply Corp."
+   },
+   "typical_invoice": 5740.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0056",
+   "buyer_id": "B002",
+   "name": "Enamel Medical Supply",
+   "legal_name": "Enamel Medical Supply LLC",
+   "category": "dental supplies",
+   "domain": "enamelmedicalsupply.com.example",
+   "contacts": [
+    {
+     "name": "Marcus Wright",
+     "title": "Credit Manager",
+     "email": "marcus.wright@enamelmedicalsupply.com.example",
+     "phone": "(555) 310-9106"
+    },
+    {
+     "name": "Hiro Smith",
+     "title": "Office Manager",
+     "email": "hsmith@enamelmedicalsupply.com.example",
+     "phone": "(555) 449-2451"
+    },
+    {
+     "name": "Nadia Martinez",
+     "title": "Accounts Receivable Manager",
+     "email": "nmartinez@enamelmedicalsupply.com.example",
+     "phone": "(555) 519-5103"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "991340997",
+    "account": "7151204177",
+    "holder": "Enamel Medical Supply LLC"
+   },
+   "typical_invoice": 9470.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0057",
+   "buyer_id": "B002",
+   "name": "Atlantic BrightBite Dental Supply",
+   "legal_name": "Atlantic BrightBite Dental Supply LLC",
+   "category": "dental supplies",
+   "domain": "atlanticbrightbitedentalsupply.com.example",
+   "contacts": [
+    {
+     "name": "Ana Thomas",
+     "title": "Owner",
+     "email": "athomas@atlanticbrightbitedentalsupply.com.example",
+     "phone": "(555) 850-7369"
+    },
+    {
+     "name": "Nadia Green",
+     "title": "Finance Manager",
+     "email": "nadia.green@atlanticbrightbitedentalsupply.com.example",
+     "phone": "(555) 253-6951"
+    },
+    {
+     "name": "Daniel Patel",
+     "title": "Owner",
+     "email": "daniel@atlanticbrightbitedentalsupply.com.example",
+     "phone": "(555) 777-6253"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "990582536",
+    "account": "518215638",
+    "holder": "Atlantic BrightBite Dental Supply LLC"
+   },
+   "typical_invoice": 7610.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0058",
+   "buyer_id": "B002",
+   "name": "Hudson Inkwell Office Supply",
+   "legal_name": "Hudson Inkwell Office Supply Inc.",
+   "category": "office supplies",
+   "domain": "hudsoninkwellofficesupply.us.example",
+   "contacts": [
+    {
+     "name": "Hannah Young",
+     "title": "AR Specialist",
+     "email": "hannah@hudsoninkwellofficesupply.us.example",
+     "phone": "(555) 836-2646"
+    },
+    {
+     "name": "Patricia Harris",
+     "title": "AR Specialist",
+     "email": "patricia.harris@hudsoninkwellofficesupply.us.example",
+     "phone": "(555) 442-1645"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "994521098",
+    "account": "17982718246",
+    "holder": "Hudson Inkwell Office Supply Inc."
+   },
+   "typical_invoice": 6400.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0059",
+   "buyer_id": "B002",
+   "name": "Pixel Tech Partners",
+   "legal_name": "Pixel Tech Partners Group LLC",
+   "category": "IT services",
+   "domain": "pixeltechpartners.com.example",
+   "contacts": [
+    {
+     "name": "David Clark",
+     "title": "Credit Manager",
+     "email": "david@pixeltechpartners.com.example",
+     "phone": "(555) 761-5975"
+    },
+    {
+     "name": "Sofia Green",
+     "title": "Office Manager",
+     "email": "sofia@pixeltechpartners.com.example",
+     "phone": "(555) 448-6466"
+    },
+    {
+     "name": "David Harris",
+     "title": "Controller",
+     "email": "invoices@pixeltechpartners.com.example",
+     "phone": "(555) 212-6777"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "995857443",
+    "account": "00281957086",
+    "holder": "Pixel Tech Partners Group LLC"
+   },
+   "typical_invoice": 12080.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0060",
+   "buyer_id": "B002",
+   "name": "FreshStart Cleaning Services",
+   "legal_name": "FreshStart Cleaning Services Co.",
+   "category": "cleaning and janitorial",
+   "domain": "freshstartcleaningservices.us.example",
+   "contacts": [
+    {
+     "name": "Michael Young",
+     "title": "Credit Manager",
+     "email": "myoung@freshstartcleaningservices.us.example",
+     "phone": "(555) 730-2557"
+    },
+    {
+     "name": "Carlos Scott",
+     "title": "Owner",
+     "email": "cscott@freshstartcleaningservices.us.example",
+     "phone": "(555) 305-1070"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "999176926",
+    "account": "99167745456",
+    "holder": "FreshStart Cleaning Services Co."
+   },
+   "typical_invoice": 6000.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0061",
+   "buyer_id": "B002",
+   "name": "Riverside BrightBite Dental Labs",
+   "legal_name": "Riverside BrightBite Dental Labs Co.",
+   "category": "dental supplies",
+   "domain": "riversidebrightbitedentallabs.com.example",
+   "contacts": [
+    {
+     "name": "Lauren Davis",
+     "title": "Billing Coordinator",
+     "email": "invoices@riversidebrightbitedentallabs.com.example",
+     "phone": "(555) 795-4800"
+    },
+    {
+     "name": "Omar Nelson",
+     "title": "Finance Manager",
+     "email": "omar@riversidebrightbitedentallabs.com.example",
+     "phone": "(555) 822-4975"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "996000497",
+    "account": "84896886675",
+    "holder": "Riverside BrightBite Dental Labs Co."
+   },
+   "typical_invoice": 5050.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0062",
+   "buyer_id": "B002",
+   "name": "Sparkle Cleaning Services",
+   "legal_name": "Sparkle Cleaning Services Co.",
+   "category": "cleaning and janitorial",
+   "domain": "sparklecleaningservices.co.example",
+   "contacts": [
+    {
+     "name": "Ethan Clark",
+     "title": "Owner",
+     "email": "eclark@sparklecleaningservices.co.example",
+     "phone": "(555) 631-8974"
+    },
+    {
+     "name": "Andre Wright",
+     "title": "Finance Manager",
+     "email": "andre@sparklecleaningservices.co.example",
+     "phone": "(555) 374-6942"
+    },
+    {
+     "name": "Fatima Garcia",
+     "title": "Finance Manager",
+     "email": "fatima@sparklecleaningservices.co.example",
+     "phone": "(555) 313-5831"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "996284838",
+    "account": "6209915906",
+    "holder": "Sparkle Cleaning Services Co."
+   },
+   "typical_invoice": 11240.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0063",
+   "buyer_id": "B002",
+   "name": "Tri-State Paperclip Office Supply",
+   "legal_name": "Tri-State Paperclip Office Supply LLC",
+   "category": "office supplies",
+   "domain": "tristatepaperclipofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Brian Clark",
+     "title": "Owner",
+     "email": "brian@tristatepaperclipofficesupply.com.example",
+     "phone": "(555) 788-4252"
+    },
+    {
+     "name": "Nadia Miller",
+     "title": "Billing Coordinator",
+     "email": "nmiller@tristatepaperclipofficesupply.com.example",
+     "phone": "(555) 730-9347"
+    },
+    {
+     "name": "James Miller",
+     "title": "Credit Manager",
+     "email": "james.miller@tristatepaperclipofficesupply.com.example",
+     "phone": "(555) 735-9035"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "996009523",
+    "account": "42041915379",
+    "holder": "Tri-State Paperclip Office Supply LLC"
+   },
+   "typical_invoice": 4510.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0064",
+   "buyer_id": "B002",
+   "name": "Empire FreshStart Janitorial",
+   "legal_name": "Empire FreshStart Janitorial Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "empirefreshstartjanitorial.com.example",
+   "contacts": [
+    {
+     "name": "James Adams",
+     "title": "Credit Manager",
+     "email": "accounts@empirefreshstartjanitorial.com.example",
+     "phone": "(555) 628-5128"
+    },
+    {
+     "name": "Robert Patel",
+     "title": "Owner",
+     "email": "ar@empirefreshstartjanitorial.com.example",
+     "phone": "(555) 623-6065"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "990312256",
+    "account": "0468515865",
+    "holder": "Empire FreshStart Janitorial Group LLC"
+   },
+   "typical_invoice": 4630.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0065",
+   "buyer_id": "B002",
+   "name": "Logic IT Solutions",
+   "legal_name": "Logic IT Solutions Corp.",
+   "category": "IT services",
+   "domain": "logicitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Priya Anderson",
+     "title": "Accounts Receivable Manager",
+     "email": "panderson@logicitsolutions.com.example",
+     "phone": "(555) 235-5573"
+    },
+    {
+     "name": "Wei Scott",
+     "title": "Billing Coordinator",
+     "email": "wscott@logicitsolutions.com.example",
+     "phone": "(555) 922-3127"
+    },
+    {
+     "name": "David Kim",
+     "title": "Controller",
+     "email": "dkim@logicitsolutions.com.example",
+     "phone": "(555) 678-4935"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "995366934",
+    "account": "833724979583",
+    "holder": "Logic IT Solutions Corp."
+   },
+   "typical_invoice": 4020.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0066",
+   "buyer_id": "B002",
+   "name": "Molar Dental Supply",
+   "legal_name": "Molar Dental Supply Group LLC",
+   "category": "dental supplies",
+   "domain": "molardentalsupply.com.example",
+   "contacts": [
+    {
+     "name": "James Young",
+     "title": "Billing Coordinator",
+     "email": "jyoung@molardentalsupply.com.example",
+     "phone": "(555) 215-7388"
+    },
+    {
+     "name": "Raj Martinez",
+     "title": "Billing Coordinator",
+     "email": "rmartinez@molardentalsupply.com.example",
+     "phone": "(555) 392-2785"
+    },
+    {
+     "name": "Olivia Nelson",
+     "title": "AR Specialist",
+     "email": "olivia@molardentalsupply.com.example",
+     "phone": "(555) 397-2079"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "993426456",
+    "account": "242055607365",
+    "holder": "Molar Dental Supply Group LLC"
+   },
+   "typical_invoice": 3490.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0067",
+   "buyer_id": "B002",
+   "name": "Hudson Sparkle Cleaning Services",
+   "legal_name": "Hudson Sparkle Cleaning Services Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "hudsonsparklecleaningservices.com.example",
+   "contacts": [
+    {
+     "name": "David Wright",
+     "title": "AR Specialist",
+     "email": "david@hudsonsparklecleaningservices.com.example",
+     "phone": "(555) 589-1642"
+    },
+    {
+     "name": "Ethan Hall",
+     "title": "AR Specialist",
+     "email": "ehall@hudsonsparklecleaningservices.com.example",
+     "phone": "(555) 783-9157"
+    },
+    {
+     "name": "Hannah Moore",
+     "title": "Accounts Receivable Manager",
+     "email": "hannah@hudsonsparklecleaningservices.com.example",
+     "phone": "(555) 314-5691"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "999031053",
+    "account": "16693481567",
+    "holder": "Hudson Sparkle Cleaning Services Group LLC"
+   },
+   "typical_invoice": 47430.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0068",
+   "buyer_id": "B002",
+   "name": "Union Paperclip Office Supply",
+   "legal_name": "Union Paperclip Office Supply Group LLC",
+   "category": "office supplies",
+   "domain": "unionpaperclipofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Brian Nguyen",
+     "title": "Controller",
+     "email": "brian.nguyen@unionpaperclipofficesupply.com.example",
+     "phone": "(555) 378-9952"
+    },
+    {
+     "name": "Brian Hall",
+     "title": "Controller",
+     "email": "bhall@unionpaperclipofficesupply.com.example",
+     "phone": "(555) 455-1972"
+    },
+    {
+     "name": "Fatima Anderson",
+     "title": "Controller",
+     "email": "billing@unionpaperclipofficesupply.com.example",
+     "phone": "(555) 406-6088"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "997733087",
+    "account": "5422993518",
+    "holder": "Union Paperclip Office Supply Group LLC"
+   },
+   "typical_invoice": 750.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0069",
+   "buyer_id": "B002",
+   "name": "Garden State Spotless Cleaning Services",
+   "legal_name": "Garden State Spotless Cleaning Services Inc.",
+   "category": "cleaning and janitorial",
+   "domain": "gardenstatespotlesscleaningservices.us.example",
+   "contacts": [
+    {
+     "name": "James Anderson",
+     "title": "AR Specialist",
+     "email": "ar@gardenstatespotlesscleaningservices.us.example",
+     "phone": "(555) 244-1988"
+    },
+    {
+     "name": "Priya Nguyen",
+     "title": "Controller",
+     "email": "priya.nguyen@gardenstatespotlesscleaningservices.us.example",
+     "phone": "(555) 658-2851"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "997795428",
+    "account": "007715941",
+    "holder": "Garden State Spotless Cleaning Services Inc."
+   },
+   "typical_invoice": 5000.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0070",
+   "buyer_id": "B002",
+   "name": "ByteBridge Tech Partners",
+   "legal_name": "ByteBridge Tech Partners Co.",
+   "category": "IT services",
+   "domain": "bytebridgetechpartners.us.example",
+   "contacts": [
+    {
+     "name": "Ethan Patel",
+     "title": "Accounts Receivable Manager",
+     "email": "ethan.patel@bytebridgetechpartners.us.example",
+     "phone": "(555) 965-1453"
+    },
+    {
+     "name": "Brian Thomas",
+     "title": "Controller",
+     "email": "bthomas@bytebridgetechpartners.us.example",
+     "phone": "(555) 576-4043"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "994956255",
+    "account": "5285430019",
+    "holder": "ByteBridge Tech Partners Co."
+   },
+   "typical_invoice": 2240.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0071",
+   "buyer_id": "B002",
+   "name": "Metro ProClean Facility Services",
+   "legal_name": "Metro ProClean Facility Services LLC",
+   "category": "cleaning and janitorial",
+   "domain": "metroprocleanfacilityservices.us.example",
+   "contacts": [
+    {
+     "name": "Jennifer Davis",
+     "title": "Credit Manager",
+     "email": "invoices@metroprocleanfacilityservices.us.example",
+     "phone": "(555) 291-1654"
+    },
+    {
+     "name": "Sofia Nguyen",
+     "title": "Owner",
+     "email": "snguyen@metroprocleanfacilityservices.us.example",
+     "phone": "(555) 202-1524"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994108651",
+    "account": "022640795937",
+    "holder": "Metro ProClean Facility Services LLC"
+   },
+   "typical_invoice": 2110.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0072",
+   "buyer_id": "B002",
+   "name": "Spotless Facility Services",
+   "legal_name": "Spotless Facility Services Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "spotlessfacilityservices.com.example",
+   "contacts": [
+    {
+     "name": "Ana Young",
+     "title": "Finance Manager",
+     "email": "ana@spotlessfacilityservices.com.example",
+     "phone": "(555) 778-7899"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "992458033",
+    "account": "129589658397",
+    "holder": "Spotless Facility Services Group LLC"
+   },
+   "typical_invoice": 4530.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0073",
+   "buyer_id": "B002",
+   "name": "Sparkle Janitorial",
+   "legal_name": "Sparkle Janitorial Co.",
+   "category": "cleaning and janitorial",
+   "domain": "sparklejanitorial.us.example",
+   "contacts": [
+    {
+     "name": "David Harris",
+     "title": "Office Manager",
+     "email": "david@sparklejanitorial.us.example",
+     "phone": "(555) 432-8506"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "999189916",
+    "account": "728881817",
+    "holder": "Sparkle Janitorial Co."
+   },
+   "typical_invoice": 12560.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0074",
+   "buyer_id": "B002",
+   "name": "Spotless Janitorial",
+   "legal_name": "Spotless Janitorial LLC",
+   "category": "cleaning and janitorial",
+   "domain": "spotlessjanitorial.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Patel",
+     "title": "Office Manager",
+     "email": "daniel.patel@spotlessjanitorial.com.example",
+     "phone": "(555) 242-1248"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "994126193",
+    "account": "525504135",
+    "holder": "Spotless Janitorial LLC"
+   },
+   "typical_invoice": 5670.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0075",
+   "buyer_id": "B002",
+   "name": "Northeast Paperclip Business Products",
+   "legal_name": "Northeast Paperclip Business Products Co.",
+   "category": "office supplies",
+   "domain": "northeastpaperclipbusinessproducts.co.example",
+   "contacts": [
+    {
+     "name": "Lauren Walker",
+     "title": "AR Specialist",
+     "email": "lauren.walker@northeastpaperclipbusinessproducts.co.example",
+     "phone": "(555) 891-4972"
+    },
+    {
+     "name": "Fatima Nguyen",
+     "title": "Billing Coordinator",
+     "email": "billing@northeastpaperclipbusinessproducts.co.example",
+     "phone": "(555) 795-8206"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "997114228",
+    "account": "62948470052",
+    "holder": "Northeast Paperclip Business Products Co."
+   },
+   "typical_invoice": 5230.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0076",
+   "buyer_id": "B002",
+   "name": "Pearl Dental Supply",
+   "legal_name": "Pearl Dental Supply Group LLC",
+   "category": "dental supplies",
+   "domain": "pearldentalsupply.us.example",
+   "contacts": [
+    {
+     "name": "Omar Lee",
+     "title": "Billing Coordinator",
+     "email": "olee@pearldentalsupply.us.example",
+     "phone": "(555) 602-4755"
+    },
+    {
+     "name": "Fatima Wilson",
+     "title": "Office Manager",
+     "email": "fwilson@pearldentalsupply.us.example",
+     "phone": "(555) 334-1715"
+    },
+    {
+     "name": "Jennifer Green",
+     "title": "Owner",
+     "email": "jennifer@pearldentalsupply.us.example",
+     "phone": "(555) 539-8674"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "995059753",
+    "account": "379022464",
+    "holder": "Pearl Dental Supply Group LLC"
+   },
+   "typical_invoice": 3230.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0077",
+   "buyer_id": "B002",
+   "name": "Sparkle Facility Services",
+   "legal_name": "Sparkle Facility Services Inc.",
+   "category": "cleaning and janitorial",
+   "domain": "sparklefacilityservices.com.example",
+   "contacts": [
+    {
+     "name": "Ethan Lewis",
+     "title": "Controller",
+     "email": "ethan.lewis@sparklefacilityservices.com.example",
+     "phone": "(555) 488-4900"
+    },
+    {
+     "name": "Chloe Garcia",
+     "title": "Office Manager",
+     "email": "chloe@sparklefacilityservices.com.example",
+     "phone": "(555) 957-6941"
+    },
+    {
+     "name": "Fatima Baker",
+     "title": "Finance Manager",
+     "email": "accounts@sparklefacilityservices.com.example",
+     "phone": "(555) 261-6524"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "998533522",
+    "account": "0767694291",
+    "holder": "Sparkle Facility Services Inc."
+   },
+   "typical_invoice": 760.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0078",
+   "buyer_id": "B002",
+   "name": "ByteBridge IT Solutions",
+   "legal_name": "ByteBridge IT Solutions Group LLC",
+   "category": "IT services",
+   "domain": "bytebridgeitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Priya Lewis",
+     "title": "Billing Coordinator",
+     "email": "priya@bytebridgeitsolutions.com.example",
+     "phone": "(555) 565-8016"
+    },
+    {
+     "name": "Omar Lee",
+     "title": "Accounts Receivable Manager",
+     "email": "omar@bytebridgeitsolutions.com.example",
+     "phone": "(555) 482-5219"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994303067",
+    "account": "9481330290",
+    "holder": "ByteBridge IT Solutions Group LLC"
+   },
+   "typical_invoice": 13100.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0079",
+   "buyer_id": "B002",
+   "name": "Tri-State ProClean Facility Services",
+   "legal_name": "Tri-State ProClean Facility Services Co.",
+   "category": "cleaning and janitorial",
+   "domain": "tristateprocleanfacilityservices.com.example",
+   "contacts": [
+    {
+     "name": "Wei Wilson",
+     "title": "Controller",
+     "email": "wei.wilson@tristateprocleanfacilityservices.com.example",
+     "phone": "(555) 615-6534"
+    },
+    {
+     "name": "Linda Baker",
+     "title": "Credit Manager",
+     "email": "billing@tristateprocleanfacilityservices.com.example",
+     "phone": "(555) 289-6480"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "996470059",
+    "account": "06952102328",
+    "holder": "Tri-State ProClean Facility Services Co."
+   },
+   "typical_invoice": 8550.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0080",
+   "buyer_id": "B002",
+   "name": "Officeline Office Supply",
+   "legal_name": "Officeline Office Supply Group LLC",
+   "category": "office supplies",
+   "domain": "officelineofficesupply.co.example",
+   "contacts": [
+    {
+     "name": "Susan King",
+     "title": "AR Specialist",
+     "email": "susan@officelineofficesupply.co.example",
+     "phone": "(555) 981-1518"
+    },
+    {
+     "name": "Ethan Wright",
+     "title": "AR Specialist",
+     "email": "accounts@officelineofficesupply.co.example",
+     "phone": "(555) 570-9574"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994087152",
+    "account": "6109210883",
+    "holder": "Officeline Office Supply Group LLC"
+   },
+   "typical_invoice": 6030.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0081",
+   "buyer_id": "B003",
+   "name": "Clearwater HVAC",
+   "legal_name": "Clearwater HVAC LLC",
+   "category": "plumbing and HVAC",
+   "domain": "clearwaterhvac.co.example",
+   "contacts": [
+    {
+     "name": "Fatima Wright",
+     "title": "Finance Manager",
+     "email": "fwright@clearwaterhvac.co.example",
+     "phone": "(555) 710-4492"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "997350101",
+    "account": "503966630404",
+    "holder": "Clearwater HVAC LLC"
+   },
+   "typical_invoice": 8320.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0082",
+   "buyer_id": "B003",
+   "name": "Thermo Mechanical",
+   "legal_name": "Thermo Mechanical Co.",
+   "category": "plumbing and HVAC",
+   "domain": "thermomechanical.net.example",
+   "contacts": [
+    {
+     "name": "Marcus Scott",
+     "title": "Controller",
+     "email": "mscott@thermomechanical.net.example",
+     "phone": "(555) 987-5379"
+    },
+    {
+     "name": "Omar Brown",
+     "title": "Credit Manager",
+     "email": "omar@thermomechanical.net.example",
+     "phone": "(555) 539-1064"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "992599739",
+    "account": "350726240",
+    "holder": "Thermo Mechanical Co."
+   },
+   "typical_invoice": 9460.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0083",
+   "buyer_id": "B003",
+   "name": "GreenThumb Landscaping",
+   "legal_name": "GreenThumb Landscaping Group LLC",
+   "category": "landscaping",
+   "domain": "greenthumblandscaping.us.example",
+   "contacts": [
+    {
+     "name": "Patricia Wright",
+     "title": "Billing Coordinator",
+     "email": "pwright@greenthumblandscaping.us.example",
+     "phone": "(555) 899-7507"
+    },
+    {
+     "name": "Emily Wilson",
+     "title": "Office Manager",
+     "email": "accounts@greenthumblandscaping.us.example",
+     "phone": "(555) 233-4843"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "990289396",
+    "account": "005111728",
+    "holder": "GreenThumb Landscaping Group LLC"
+   },
+   "typical_invoice": 4750.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0084",
+   "buyer_id": "B003",
+   "name": "Evergreen Lawn & Garden",
+   "legal_name": "Evergreen Lawn & Garden Co.",
+   "category": "landscaping",
+   "domain": "evergreenlawngarden.net.example",
+   "contacts": [
+    {
+     "name": "Fatima Nguyen",
+     "title": "Accounts Receivable Manager",
+     "email": "fnguyen@evergreenlawngarden.net.example",
+     "phone": "(555) 479-3903"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "994103806",
+    "account": "40507848564",
+    "holder": "Evergreen Lawn & Garden Co."
+   },
+   "typical_invoice": 4320.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0085",
+   "buyer_id": "B003",
+   "name": "Willow Grounds Care",
+   "legal_name": "Willow Grounds Care Corp.",
+   "category": "landscaping",
+   "domain": "willowgroundscare.com.example",
+   "contacts": [
+    {
+     "name": "Susan Walker",
+     "title": "Billing Coordinator",
+     "email": "susan@willowgroundscare.com.example",
+     "phone": "(555) 446-4250"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "999006857",
+    "account": "79077859863",
+    "holder": "Willow Grounds Care Corp."
+   },
+   "typical_invoice": 13160.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0086",
+   "buyer_id": "B003",
+   "name": "Sentinel Protective Services",
+   "legal_name": "Sentinel Protective Services Inc.",
+   "category": "security services",
+   "domain": "sentinelprotectiveservices.us.example",
+   "contacts": [
+    {
+     "name": "Hannah Walker",
+     "title": "Credit Manager",
+     "email": "hannah@sentinelprotectiveservices.us.example",
+     "phone": "(555) 684-6697"
+    },
+    {
+     "name": "Marcus Patel",
+     "title": "Finance Manager",
+     "email": "mpatel@sentinelprotectiveservices.us.example",
+     "phone": "(555) 975-9663"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "993825322",
+    "account": "205656162461",
+    "holder": "Sentinel Protective Services Inc."
+   },
+   "typical_invoice": 2920.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0087",
+   "buyer_id": "B003",
+   "name": "Coastal Thermo Plumbing",
+   "legal_name": "Coastal Thermo Plumbing Corp.",
+   "category": "plumbing and HVAC",
+   "domain": "coastalthermoplumbing.com.example",
+   "contacts": [
+    {
+     "name": "Raj Miller",
+     "title": "Controller",
+     "email": "invoices@coastalthermoplumbing.com.example",
+     "phone": "(555) 948-3859"
+    },
+    {
+     "name": "James Young",
+     "title": "Office Manager",
+     "email": "jyoung@coastalthermoplumbing.com.example",
+     "phone": "(555) 700-9531"
+    },
+    {
+     "name": "Nadia Anderson",
+     "title": "Office Manager",
+     "email": "nadia@coastalthermoplumbing.com.example",
+     "phone": "(555) 458-1291"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "999409248",
+    "account": "54347187132",
+    "holder": "Coastal Thermo Plumbing Corp."
+   },
+   "typical_invoice": 3070.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0088",
+   "buyer_id": "B003",
+   "name": "Capital Flowright Heating & Air",
+   "legal_name": "Capital Flowright Heating & Air Co.",
+   "category": "plumbing and HVAC",
+   "domain": "capitalflowrightheatingair.com.example",
+   "contacts": [
+    {
+     "name": "Emily Moore",
+     "title": "Controller",
+     "email": "emily@capitalflowrightheatingair.com.example",
+     "phone": "(555) 444-7313"
+    },
+    {
+     "name": "Hannah Walker",
+     "title": "Finance Manager",
+     "email": "hwalker@capitalflowrightheatingair.com.example",
+     "phone": "(555) 264-4328"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "991766867",
+    "account": "199776672",
+    "holder": "Capital Flowright Heating & Air Co."
+   },
+   "typical_invoice": 15930.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0089",
+   "buyer_id": "B003",
+   "name": "Garden State Guardian Security",
+   "legal_name": "Garden State Guardian Security Corp.",
+   "category": "security services",
+   "domain": "gardenstateguardiansecurity.co.example",
+   "contacts": [
+    {
+     "name": "Hannah Young",
+     "title": "Credit Manager",
+     "email": "hannah@gardenstateguardiansecurity.co.example",
+     "phone": "(555) 987-7348"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "991319017",
+    "account": "397035708",
+    "holder": "Garden State Guardian Security Corp."
+   },
+   "typical_invoice": 9020.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0090",
+   "buyer_id": "B003",
+   "name": "Brightwire Power Systems",
+   "legal_name": "Brightwire Power Systems LLC",
+   "category": "electrical",
+   "domain": "brightwirepowersystems.com.example",
+   "contacts": [
+    {
+     "name": "David Harris",
+     "title": "AR Specialist",
+     "email": "david.harris@brightwirepowersystems.com.example",
+     "phone": "(555) 751-5500"
+    },
+    {
+     "name": "Robert Wilson",
+     "title": "Owner",
+     "email": "accounts@brightwirepowersystems.com.example",
+     "phone": "(555) 879-5895"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "996044366",
+    "account": "43203857792",
+    "holder": "Brightwire Power Systems LLC"
+   },
+   "typical_invoice": 1910.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0091",
+   "buyer_id": "B003",
+   "name": "Recyclo Recycling",
+   "legal_name": "Recyclo Recycling Inc.",
+   "category": "waste management",
+   "domain": "recyclorecycling.us.example",
+   "contacts": [
+    {
+     "name": "James Clark",
+     "title": "Accounts Receivable Manager",
+     "email": "james.clark@recyclorecycling.us.example",
+     "phone": "(555) 778-6301"
+    },
+    {
+     "name": "Carlos Patel",
+     "title": "Credit Manager",
+     "email": "accounts@recyclorecycling.us.example",
+     "phone": "(555) 405-4430"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "997330261",
+    "account": "219720827",
+    "holder": "Recyclo Recycling Inc."
+   },
+   "typical_invoice": 1160.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0092",
+   "buyer_id": "B003",
+   "name": "Meadow Landscaping",
+   "legal_name": "Meadow Landscaping LLC",
+   "category": "landscaping",
+   "domain": "meadowlandscaping.co.example",
+   "contacts": [
+    {
+     "name": "Andre Miller",
+     "title": "Office Manager",
+     "email": "amiller@meadowlandscaping.co.example",
+     "phone": "(555) 251-7794"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "997620202",
+    "account": "439582445832",
+    "holder": "Meadow Landscaping LLC"
+   },
+   "typical_invoice": 3960.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0093",
+   "buyer_id": "B003",
+   "name": "Metro Recyclo Recycling",
+   "legal_name": "Metro Recyclo Recycling LLC",
+   "category": "waste management",
+   "domain": "metrorecyclorecycling.net.example",
+   "contacts": [
+    {
+     "name": "Ana Martinez",
+     "title": "Billing Coordinator",
+     "email": "accounts@metrorecyclorecycling.net.example",
+     "phone": "(555) 895-7576"
+    },
+    {
+     "name": "Linda Green",
+     "title": "Billing Coordinator",
+     "email": "linda@metrorecyclorecycling.net.example",
+     "phone": "(555) 873-4448"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "997507137",
+    "account": "49981327439",
+    "holder": "Metro Recyclo Recycling LLC"
+   },
+   "typical_invoice": 7010.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0094",
+   "buyer_id": "B003",
+   "name": "Northstar Electrical",
+   "legal_name": "Northstar Electrical Co.",
+   "category": "electrical",
+   "domain": "northstarelectrical.us.example",
+   "contacts": [
+    {
+     "name": "Jennifer Miller",
+     "title": "Billing Coordinator",
+     "email": "jennifer@northstarelectrical.us.example",
+     "phone": "(555) 941-8454"
+    },
+    {
+     "name": "Ana Clark",
+     "title": "Credit Manager",
+     "email": "ana.clark@northstarelectrical.us.example",
+     "phone": "(555) 809-7443"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "990089162",
+    "account": "951525215074",
+    "holder": "Northstar Electrical Co."
+   },
+   "typical_invoice": 5360.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0095",
+   "buyer_id": "B003",
+   "name": "Voltline Electrical",
+   "legal_name": "Voltline Electrical Group LLC",
+   "category": "electrical",
+   "domain": "voltlineelectrical.co.example",
+   "contacts": [
+    {
+     "name": "Hiro Kim",
+     "title": "Office Manager",
+     "email": "hiro@voltlineelectrical.co.example",
+     "phone": "(555) 490-7614"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "993883101",
+    "account": "793312240",
+    "holder": "Voltline Electrical Group LLC"
+   },
+   "typical_invoice": 3970.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0096",
+   "buyer_id": "B003",
+   "name": "Meadow Lawn & Garden",
+   "legal_name": "Meadow Lawn & Garden Group LLC",
+   "category": "landscaping",
+   "domain": "meadowlawngarden.us.example",
+   "contacts": [
+    {
+     "name": "Omar Patel",
+     "title": "Office Manager",
+     "email": "omar.patel@meadowlawngarden.us.example",
+     "phone": "(555) 300-1675"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "992451792",
+    "account": "566013282",
+    "holder": "Meadow Lawn & Garden Group LLC"
+   },
+   "typical_invoice": 2390.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0097",
+   "buyer_id": "B003",
+   "name": "Valley Meadow Lawn & Garden",
+   "legal_name": "Valley Meadow Lawn & Garden Inc.",
+   "category": "landscaping",
+   "domain": "valleymeadowlawngarden.com.example",
+   "contacts": [
+    {
+     "name": "Linda Lee",
+     "title": "Office Manager",
+     "email": "linda@valleymeadowlawngarden.com.example",
+     "phone": "(555) 969-2026"
+    },
+    {
+     "name": "Rachel Hall",
+     "title": "Finance Manager",
+     "email": "rachel.hall@valleymeadowlawngarden.com.example",
+     "phone": "(555) 621-2513"
+    },
+    {
+     "name": "Marcus Martinez",
+     "title": "AR Specialist",
+     "email": "invoices@valleymeadowlawngarden.com.example",
+     "phone": "(555) 338-5248"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "997926684",
+    "account": "143339783",
+    "holder": "Valley Meadow Lawn & Garden Inc."
+   },
+   "typical_invoice": 21410.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0098",
+   "buyer_id": "B003",
+   "name": "Capital Clean Earth Disposal",
+   "legal_name": "Capital Clean Earth Disposal Co.",
+   "category": "waste management",
+   "domain": "capitalcleanearthdisposal.net.example",
+   "contacts": [
+    {
+     "name": "Robert Patel",
+     "title": "AR Specialist",
+     "email": "robert@capitalcleanearthdisposal.net.example",
+     "phone": "(555) 512-1073"
+    },
+    {
+     "name": "Sofia Walker",
+     "title": "Owner",
+     "email": "sofia.walker@capitalcleanearthdisposal.net.example",
+     "phone": "(555) 686-7859"
+    },
+    {
+     "name": "Nadia Brown",
+     "title": "Office Manager",
+     "email": "ar@capitalcleanearthdisposal.net.example",
+     "phone": "(555) 543-9935"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "995679045",
+    "account": "427683130",
+    "holder": "Capital Clean Earth Disposal Co."
+   },
+   "typical_invoice": 850.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0099",
+   "buyer_id": "B003",
+   "name": "Clearwater Mechanical",
+   "legal_name": "Clearwater Mechanical LLC",
+   "category": "plumbing and HVAC",
+   "domain": "clearwatermechanical.com.example",
+   "contacts": [
+    {
+     "name": "Victor Green",
+     "title": "Office Manager",
+     "email": "accounts@clearwatermechanical.com.example",
+     "phone": "(555) 711-6218"
+    },
+    {
+     "name": "Rachel Green",
+     "title": "Accounts Receivable Manager",
+     "email": "rgreen@clearwatermechanical.com.example",
+     "phone": "(555) 739-1148"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "991379451",
+    "account": "246189574454",
+    "holder": "Clearwater Mechanical LLC"
+   },
+   "typical_invoice": 10680.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0100",
+   "buyer_id": "B003",
+   "name": "Shieldpoint Security",
+   "legal_name": "Shieldpoint Security Corp.",
+   "category": "security services",
+   "domain": "shieldpointsecurity.net.example",
+   "contacts": [
+    {
+     "name": "Raj Smith",
+     "title": "Credit Manager",
+     "email": "raj.smith@shieldpointsecurity.net.example",
+     "phone": "(555) 770-7179"
+    },
+    {
+     "name": "Priya Wright",
+     "title": "Credit Manager",
+     "email": "pwright@shieldpointsecurity.net.example",
+     "phone": "(555) 235-6328"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "990423998",
+    "account": "629434806",
+    "holder": "Shieldpoint Security Corp."
+   },
+   "typical_invoice": 6160.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0101",
+   "buyer_id": "B003",
+   "name": "Recyclo Disposal",
+   "legal_name": "Recyclo Disposal Corp.",
+   "category": "waste management",
+   "domain": "recyclodisposal.us.example",
+   "contacts": [
+    {
+     "name": "Raj Adams",
+     "title": "Accounts Receivable Manager",
+     "email": "raj@recyclodisposal.us.example",
+     "phone": "(555) 365-9122"
+    },
+    {
+     "name": "Lauren Clark",
+     "title": "Accounts Receivable Manager",
+     "email": "lauren@recyclodisposal.us.example",
+     "phone": "(555) 405-9454"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994824094",
+    "account": "524473957614",
+    "holder": "Recyclo Disposal Corp."
+   },
+   "typical_invoice": 3970.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0102",
+   "buyer_id": "B003",
+   "name": "Circuit Electrical",
+   "legal_name": "Circuit Electrical LLC",
+   "category": "electrical",
+   "domain": "circuitelectrical.co.example",
+   "contacts": [
+    {
+     "name": "Hiro Green",
+     "title": "Controller",
+     "email": "ar@circuitelectrical.co.example",
+     "phone": "(555) 522-1720"
+    },
+    {
+     "name": "Carlos Wright",
+     "title": "AR Specialist",
+     "email": "invoices@circuitelectrical.co.example",
+     "phone": "(555) 970-2252"
+    },
+    {
+     "name": "Daniel Anderson",
+     "title": "AR Specialist",
+     "email": "accounts@circuitelectrical.co.example",
+     "phone": "(555) 845-2984"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "990089459",
+    "account": "43181961422",
+    "holder": "Circuit Electrical LLC"
+   },
+   "typical_invoice": 20240.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0103",
+   "buyer_id": "B003",
+   "name": "Greenway Disposal",
+   "legal_name": "Greenway Disposal Corp.",
+   "category": "waste management",
+   "domain": "greenwaydisposal.net.example",
+   "contacts": [
+    {
+     "name": "Fatima Baker",
+     "title": "Owner",
+     "email": "fbaker@greenwaydisposal.net.example",
+     "phone": "(555) 744-9539"
+    },
+    {
+     "name": "Chloe Nelson",
+     "title": "Billing Coordinator",
+     "email": "chloe@greenwaydisposal.net.example",
+     "phone": "(555) 418-6549"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "991809396",
+    "account": "394223381406",
+    "holder": "Greenway Disposal Corp."
+   },
+   "typical_invoice": 10650.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0104",
+   "buyer_id": "B003",
+   "name": "Greenway Recycling",
+   "legal_name": "Greenway Recycling Co.",
+   "category": "waste management",
+   "domain": "greenwayrecycling.us.example",
+   "contacts": [
+    {
+     "name": "Brian Walker",
+     "title": "Billing Coordinator",
+     "email": "brian@greenwayrecycling.us.example",
+     "phone": "(555) 429-6066"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "999150811",
+    "account": "30727480798",
+    "holder": "Greenway Recycling Co."
+   },
+   "typical_invoice": 6330.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0105",
+   "buyer_id": "B003",
+   "name": "Brightwire Electric Supply",
+   "legal_name": "Brightwire Electric Supply LLC",
+   "category": "electrical",
+   "domain": "brightwireelectricsupply.com.example",
+   "contacts": [
+    {
+     "name": "Wei Harris",
+     "title": "AR Specialist",
+     "email": "wharris@brightwireelectricsupply.com.example",
+     "phone": "(555) 769-4423"
+    },
+    {
+     "name": "Omar Scott",
+     "title": "AR Specialist",
+     "email": "omar.scott@brightwireelectricsupply.com.example",
+     "phone": "(555) 377-1464"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "995141916",
+    "account": "896305854179",
+    "holder": "Brightwire Electric Supply LLC"
+   },
+   "typical_invoice": 1930.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0106",
+   "buyer_id": "B003",
+   "name": "Garden State Recyclo Disposal",
+   "legal_name": "Garden State Recyclo Disposal Co.",
+   "category": "waste management",
+   "domain": "gardenstaterecyclodisposal.co.example",
+   "contacts": [
+    {
+     "name": "Patricia Thomas",
+     "title": "Billing Coordinator",
+     "email": "pthomas@gardenstaterecyclodisposal.co.example",
+     "phone": "(555) 977-4181"
+    },
+    {
+     "name": "Ana Adams",
+     "title": "AR Specialist",
+     "email": "ana.adams@gardenstaterecyclodisposal.co.example",
+     "phone": "(555) 402-4223"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "998409015",
+    "account": "6084852955",
+    "holder": "Garden State Recyclo Disposal Co."
+   },
+   "typical_invoice": 3970.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0107",
+   "buyer_id": "B003",
+   "name": "Riverside Thermo Plumbing",
+   "legal_name": "Riverside Thermo Plumbing Inc.",
+   "category": "plumbing and HVAC",
+   "domain": "riversidethermoplumbing.com.example",
+   "contacts": [
+    {
+     "name": "Rachel Davis",
+     "title": "Finance Manager",
+     "email": "rachel@riversidethermoplumbing.com.example",
+     "phone": "(555) 697-2355"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "997218948",
+    "account": "354034866262",
+    "holder": "Riverside Thermo Plumbing Inc."
+   },
+   "typical_invoice": 11510.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0108",
+   "buyer_id": "B003",
+   "name": "Garden State Spotless Janitorial",
+   "legal_name": "Garden State Spotless Janitorial Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "gardenstatespotlessjanitorial.co.example",
+   "contacts": [
+    {
+     "name": "Rachel Wilson",
+     "title": "Accounts Receivable Manager",
+     "email": "rachel@gardenstatespotlessjanitorial.co.example",
+     "phone": "(555) 696-4370"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "993561192",
+    "account": "7799719072",
+    "holder": "Garden State Spotless Janitorial Group LLC"
+   },
+   "typical_invoice": 3390.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0109",
+   "buyer_id": "B003",
+   "name": "Willow Lawn & Garden",
+   "legal_name": "Willow Lawn & Garden Corp.",
+   "category": "landscaping",
+   "domain": "willowlawngarden.co.example",
+   "contacts": [
+    {
+     "name": "Patricia Nelson",
+     "title": "Office Manager",
+     "email": "invoices@willowlawngarden.co.example",
+     "phone": "(555) 264-4909"
+    },
+    {
+     "name": "James Thomas",
+     "title": "Office Manager",
+     "email": "jthomas@willowlawngarden.co.example",
+     "phone": "(555) 448-2536"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "990706330",
+    "account": "402707112282",
+    "holder": "Willow Lawn & Garden Corp."
+   },
+   "typical_invoice": 7080.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0110",
+   "buyer_id": "B003",
+   "name": "Brightwire Electrical",
+   "legal_name": "Brightwire Electrical Inc.",
+   "category": "electrical",
+   "domain": "brightwireelectrical.co.example",
+   "contacts": [
+    {
+     "name": "Hiro Clark",
+     "title": "AR Specialist",
+     "email": "hiro.clark@brightwireelectrical.co.example",
+     "phone": "(555) 877-9936"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "996083028",
+    "account": "313619188511",
+    "holder": "Brightwire Electrical Inc."
+   },
+   "typical_invoice": 57810.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0111",
+   "buyer_id": "B003",
+   "name": "Coastal Sparkle Cleaning Services",
+   "legal_name": "Coastal Sparkle Cleaning Services Co.",
+   "category": "cleaning and janitorial",
+   "domain": "coastalsparklecleaningservices.com.example",
+   "contacts": [
+    {
+     "name": "Michael Lee",
+     "title": "Billing Coordinator",
+     "email": "michael@coastalsparklecleaningservices.com.example",
+     "phone": "(555) 207-2291"
+    },
+    {
+     "name": "Linda Miller",
+     "title": "Office Manager",
+     "email": "lmiller@coastalsparklecleaningservices.com.example",
+     "phone": "(555) 666-7674"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "990002602",
+    "account": "74244505612",
+    "holder": "Coastal Sparkle Cleaning Services Co."
+   },
+   "typical_invoice": 3410.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0112",
+   "buyer_id": "B003",
+   "name": "ProClean Janitorial",
+   "legal_name": "ProClean Janitorial Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "procleanjanitorial.com.example",
+   "contacts": [
+    {
+     "name": "James Wright",
+     "title": "Controller",
+     "email": "jwright@procleanjanitorial.com.example",
+     "phone": "(555) 281-9716"
+    },
+    {
+     "name": "Patricia Johnson",
+     "title": "Finance Manager",
+     "email": "patricia@procleanjanitorial.com.example",
+     "phone": "(555) 842-6520"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "998172380",
+    "account": "6813340461",
+    "holder": "ProClean Janitorial Group LLC"
+   },
+   "typical_invoice": 4000.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0113",
+   "buyer_id": "B003",
+   "name": "Atlantic Greenway Disposal",
+   "legal_name": "Atlantic Greenway Disposal Co.",
+   "category": "waste management",
+   "domain": "atlanticgreenwaydisposal.com.example",
+   "contacts": [
+    {
+     "name": "Robert Allen",
+     "title": "Billing Coordinator",
+     "email": "rallen@atlanticgreenwaydisposal.com.example",
+     "phone": "(555) 833-3326"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "991641118",
+    "account": "151281784",
+    "holder": "Atlantic Greenway Disposal Co."
+   },
+   "typical_invoice": 17700.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0114",
+   "buyer_id": "B003",
+   "name": "AirPro Heating & Air",
+   "legal_name": "AirPro Heating & Air Corp.",
+   "category": "plumbing and HVAC",
+   "domain": "airproheatingair.us.example",
+   "contacts": [
+    {
+     "name": "Andre King",
+     "title": "Office Manager",
+     "email": "andre.king@airproheatingair.us.example",
+     "phone": "(555) 550-6286"
+    },
+    {
+     "name": "James Thomas",
+     "title": "Finance Manager",
+     "email": "jthomas@airproheatingair.us.example",
+     "phone": "(555) 413-6746"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "999031129",
+    "account": "42027106419",
+    "holder": "AirPro Heating & Air Corp."
+   },
+   "typical_invoice": 6230.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0115",
+   "buyer_id": "B003",
+   "name": "Lakeside Clearwater Mechanical",
+   "legal_name": "Lakeside Clearwater Mechanical Group LLC",
+   "category": "plumbing and HVAC",
+   "domain": "lakesideclearwatermechanical.us.example",
+   "contacts": [
+    {
+     "name": "Michael Anderson",
+     "title": "Billing Coordinator",
+     "email": "michael@lakesideclearwatermechanical.us.example",
+     "phone": "(555) 575-3723"
+    },
+    {
+     "name": "Rachel Patel",
+     "title": "Accounts Receivable Manager",
+     "email": "rpatel@lakesideclearwatermechanical.us.example",
+     "phone": "(555) 979-7238"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "993365374",
+    "account": "016534077",
+    "holder": "Lakeside Clearwater Mechanical Group LLC"
+   },
+   "typical_invoice": 5310.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0116",
+   "buyer_id": "B003",
+   "name": "Northeast Brightwire Electric Supply",
+   "legal_name": "Northeast Brightwire Electric Supply Corp.",
+   "category": "electrical",
+   "domain": "northeastbrightwireelectricsupply.net.example",
+   "contacts": [
+    {
+     "name": "Hannah Patel",
+     "title": "Office Manager",
+     "email": "invoices@northeastbrightwireelectricsupply.net.example",
+     "phone": "(555) 262-2938"
+    },
+    {
+     "name": "Robert Kim",
+     "title": "Finance Manager",
+     "email": "robert@northeastbrightwireelectricsupply.net.example",
+     "phone": "(555) 680-4917"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "990183739",
+    "account": "106803828531",
+    "holder": "Northeast Brightwire Electric Supply Corp."
+   },
+   "typical_invoice": 2260.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0117",
+   "buyer_id": "B003",
+   "name": "Riverside Voltline Electrical",
+   "legal_name": "Riverside Voltline Electrical Co.",
+   "category": "electrical",
+   "domain": "riversidevoltlineelectrical.com.example",
+   "contacts": [
+    {
+     "name": "Carlos Young",
+     "title": "Credit Manager",
+     "email": "carlos@riversidevoltlineelectrical.com.example",
+     "phone": "(555) 322-8781"
+    },
+    {
+     "name": "Carlos Martinez",
+     "title": "Accounts Receivable Manager",
+     "email": "carlos.martinez@riversidevoltlineelectrical.com.example",
+     "phone": "(555) 859-8705"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "993792526",
+    "account": "05230971730",
+    "holder": "Riverside Voltline Electrical Co."
+   },
+   "typical_invoice": 11530.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0118",
+   "buyer_id": "B003",
+   "name": "Evergreen Grounds Care",
+   "legal_name": "Evergreen Grounds Care Inc.",
+   "category": "landscaping",
+   "domain": "evergreengroundscare.us.example",
+   "contacts": [
+    {
+     "name": "James Anderson",
+     "title": "Finance Manager",
+     "email": "ar@evergreengroundscare.us.example",
+     "phone": "(555) 267-8816"
+    },
+    {
+     "name": "Hiro Baker",
+     "title": "Office Manager",
+     "email": "ar@evergreengroundscare.us.example",
+     "phone": "(555) 836-4545"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "993474350",
+    "account": "256095230294",
+    "holder": "Evergreen Grounds Care Inc."
+   },
+   "typical_invoice": 7430.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0119",
+   "buyer_id": "B003",
+   "name": "Atlantic Voltline Electric Supply",
+   "legal_name": "Atlantic Voltline Electric Supply Group LLC",
+   "category": "electrical",
+   "domain": "atlanticvoltlineelectricsupply.com.example",
+   "contacts": [
+    {
+     "name": "Emily Davis",
+     "title": "Accounts Receivable Manager",
+     "email": "edavis@atlanticvoltlineelectricsupply.com.example",
+     "phone": "(555) 795-6262"
+    },
+    {
+     "name": "Jennifer Patel",
+     "title": "Owner",
+     "email": "ar@atlanticvoltlineelectricsupply.com.example",
+     "phone": "(555) 282-8412"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "999324610",
+    "account": "104142261864",
+    "holder": "Atlantic Voltline Electric Supply Group LLC"
+   },
+   "typical_invoice": 21330.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0120",
+   "buyer_id": "B003",
+   "name": "Harbor Spotless Janitorial",
+   "legal_name": "Harbor Spotless Janitorial Group LLC",
+   "category": "cleaning and janitorial",
+   "domain": "harborspotlessjanitorial.co.example",
+   "contacts": [
+    {
+     "name": "Victor Harris",
+     "title": "Owner",
+     "email": "vharris@harborspotlessjanitorial.co.example",
+     "phone": "(555) 277-5150"
+    },
+    {
+     "name": "Jennifer Baker",
+     "title": "AR Specialist",
+     "email": "jennifer@harborspotlessjanitorial.co.example",
+     "phone": "(555) 621-7000"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "990973507",
+    "account": "527536138662",
+    "holder": "Harbor Spotless Janitorial Group LLC"
+   },
+   "typical_invoice": 12150.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0121",
+   "buyer_id": "B004",
+   "name": "Northstar Power Systems",
+   "legal_name": "Northstar Power Systems Corp.",
+   "category": "electrical",
+   "domain": "northstarpowersystems.com.example",
+   "contacts": [
+    {
+     "name": "Susan Hall",
+     "title": "Controller",
+     "email": "shall@northstarpowersystems.com.example",
+     "phone": "(555) 315-1584"
+    },
+    {
+     "name": "Victor Thomas",
+     "title": "Finance Manager",
+     "email": "billing@northstarpowersystems.com.example",
+     "phone": "(555) 680-8440"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "998556527",
+    "account": "265148339",
+    "holder": "Northstar Power Systems Corp."
+   },
+   "typical_invoice": 9780.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0122",
+   "buyer_id": "B004",
+   "name": "Torque Fasteners",
+   "legal_name": "Torque Fasteners Group LLC",
+   "category": "industrial parts",
+   "domain": "torquefasteners.com.example",
+   "contacts": [
+    {
+     "name": "Victor Smith",
+     "title": "Accounts Receivable Manager",
+     "email": "accounts@torquefasteners.com.example",
+     "phone": "(555) 229-2147"
+    },
+    {
+     "name": "Omar Martinez",
+     "title": "Office Manager",
+     "email": "omar.martinez@torquefasteners.com.example",
+     "phone": "(555) 204-3844"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994300111",
+    "account": "2751855467",
+    "holder": "Torque Fasteners Group LLC"
+   },
+   "typical_invoice": 12930.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0123",
+   "buyer_id": "B004",
+   "name": "Metro Voltline Electric Supply",
+   "legal_name": "Metro Voltline Electric Supply Inc.",
+   "category": "electrical",
+   "domain": "metrovoltlineelectricsupply.co.example",
+   "contacts": [
+    {
+     "name": "Raj Kim",
+     "title": "Credit Manager",
+     "email": "rkim@metrovoltlineelectricsupply.co.example",
+     "phone": "(555) 549-9220"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "993980266",
+    "account": "03417119237",
+    "holder": "Metro Voltline Electric Supply Inc."
+   },
+   "typical_invoice": 51470.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0124",
+   "buyer_id": "B004",
+   "name": "Union Torque Fasteners",
+   "legal_name": "Union Torque Fasteners LLC",
+   "category": "industrial parts",
+   "domain": "uniontorquefasteners.com.example",
+   "contacts": [
+    {
+     "name": "Hannah Lewis",
+     "title": "Office Manager",
+     "email": "hlewis@uniontorquefasteners.com.example",
+     "phone": "(555) 849-8492"
+    },
+    {
+     "name": "Brian Kim",
+     "title": "Accounts Receivable Manager",
+     "email": "accounts@uniontorquefasteners.com.example",
+     "phone": "(555) 941-1935"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "990384379",
+    "account": "2344220375",
+    "holder": "Union Torque Fasteners LLC"
+   },
+   "typical_invoice": 32190.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0125",
+   "buyer_id": "B004",
+   "name": "Northstar Electric Supply",
+   "legal_name": "Northstar Electric Supply Group LLC",
+   "category": "electrical",
+   "domain": "northstarelectricsupply.us.example",
+   "contacts": [
+    {
+     "name": "Linda Wright",
+     "title": "Finance Manager",
+     "email": "linda@northstarelectricsupply.us.example",
+     "phone": "(555) 500-1804"
+    },
+    {
+     "name": "Hiro Patel",
+     "title": "Credit Manager",
+     "email": "hpatel@northstarelectricsupply.us.example",
+     "phone": "(555) 844-5016"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "993518857",
+    "account": "11196671483",
+    "holder": "Northstar Electric Supply Group LLC"
+   },
+   "typical_invoice": 3210.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0126",
+   "buyer_id": "B004",
+   "name": "Netwise Tech Partners",
+   "legal_name": "Netwise Tech Partners Corp.",
+   "category": "IT services",
+   "domain": "netwisetechpartners.us.example",
+   "contacts": [
+    {
+     "name": "Nadia Johnson",
+     "title": "Controller",
+     "email": "nadia.johnson@netwisetechpartners.us.example",
+     "phone": "(555) 289-5564"
+    },
+    {
+     "name": "Linda Baker",
+     "title": "AR Specialist",
+     "email": "lbaker@netwisetechpartners.us.example",
+     "phone": "(555) 677-1575"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "995681261",
+    "account": "042811528",
+    "holder": "Netwise Tech Partners Corp."
+   },
+   "typical_invoice": 7110.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0127",
+   "buyer_id": "B004",
+   "name": "Valley Pixel Tech Partners",
+   "legal_name": "Valley Pixel Tech Partners Co.",
+   "category": "IT services",
+   "domain": "valleypixeltechpartners.com.example",
+   "contacts": [
+    {
+     "name": "Andre Clark",
+     "title": "Credit Manager",
+     "email": "andre.clark@valleypixeltechpartners.com.example",
+     "phone": "(555) 465-7335"
+    },
+    {
+     "name": "Susan Martinez",
+     "title": "Controller",
+     "email": "susan@valleypixeltechpartners.com.example",
+     "phone": "(555) 602-4307"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "997185304",
+    "account": "295525360039",
+    "holder": "Valley Pixel Tech Partners Co."
+   },
+   "typical_invoice": 1750.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0128",
+   "buyer_id": "B004",
+   "name": "Precision Parts & Components",
+   "legal_name": "Precision Parts & Components LLC",
+   "category": "industrial parts",
+   "domain": "precisionpartscomponents.com.example",
+   "contacts": [
+    {
+     "name": "Fatima Brown",
+     "title": "AR Specialist",
+     "email": "fatima@precisionpartscomponents.com.example",
+     "phone": "(555) 603-7197"
+    },
+    {
+     "name": "Patricia Patel",
+     "title": "Accounts Receivable Manager",
+     "email": "patricia.patel@precisionpartscomponents.com.example",
+     "phone": "(555) 974-5003"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "992448566",
+    "account": "23850525280",
+    "holder": "Precision Parts & Components LLC"
+   },
+   "typical_invoice": 4990.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0129",
+   "buyer_id": "B004",
+   "name": "Big Iron Rentals",
+   "legal_name": "Big Iron Rentals LLC",
+   "category": "equipment rental",
+   "domain": "bigironrentals.com.example",
+   "contacts": [
+    {
+     "name": "Patricia Wilson",
+     "title": "Billing Coordinator",
+     "email": "patricia.wilson@bigironrentals.com.example",
+     "phone": "(555) 432-7062"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "991703764",
+    "account": "649755459199",
+    "holder": "Big Iron Rentals LLC"
+   },
+   "typical_invoice": 1630.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0130",
+   "buyer_id": "B004",
+   "name": "Liftmaster Equipment Rental",
+   "legal_name": "Liftmaster Equipment Rental Co.",
+   "category": "equipment rental",
+   "domain": "liftmasterequipmentrental.co.example",
+   "contacts": [
+    {
+     "name": "Hannah Young",
+     "title": "Accounts Receivable Manager",
+     "email": "hannah.young@liftmasterequipmentrental.co.example",
+     "phone": "(555) 672-8083"
+    },
+    {
+     "name": "Raj Davis",
+     "title": "AR Specialist",
+     "email": "billing@liftmasterequipmentrental.co.example",
+     "phone": "(555) 388-9579"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "995139035",
+    "account": "261635458278",
+    "holder": "Liftmaster Equipment Rental Co."
+   },
+   "typical_invoice": 23170.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0131",
+   "buyer_id": "B004",
+   "name": "Tri-State Clean Earth Waste Services",
+   "legal_name": "Tri-State Clean Earth Waste Services Group LLC",
+   "category": "waste management",
+   "domain": "tristatecleanearthwasteservices.com.example",
+   "contacts": [
+    {
+     "name": "Linda Nelson",
+     "title": "Office Manager",
+     "email": "linda.nelson@tristatecleanearthwasteservices.com.example",
+     "phone": "(555) 717-1383"
+    },
+    {
+     "name": "Hiro Jackson",
+     "title": "Credit Manager",
+     "email": "hjackson@tristatecleanearthwasteservices.com.example",
+     "phone": "(555) 347-3510"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "996294943",
+    "account": "387010523843",
+    "holder": "Tri-State Clean Earth Waste Services Group LLC"
+   },
+   "typical_invoice": 5600.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0132",
+   "buyer_id": "B004",
+   "name": "Riverside Heavy Duty Machinery",
+   "legal_name": "Riverside Heavy Duty Machinery Group LLC",
+   "category": "equipment rental",
+   "domain": "riversideheavydutymachinery.us.example",
+   "contacts": [
+    {
+     "name": "Carlos Green",
+     "title": "Credit Manager",
+     "email": "billing@riversideheavydutymachinery.us.example",
+     "phone": "(555) 700-1028"
+    },
+    {
+     "name": "Rachel Garcia",
+     "title": "Credit Manager",
+     "email": "rachel.garcia@riversideheavydutymachinery.us.example",
+     "phone": "(555) 345-6241"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "993856333",
+    "account": "6596442371",
+    "holder": "Riverside Heavy Duty Machinery Group LLC"
+   },
+   "typical_invoice": 1410.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0133",
+   "buyer_id": "B004",
+   "name": "Harbor Voltline Electric Supply",
+   "legal_name": "Harbor Voltline Electric Supply Corp.",
+   "category": "electrical",
+   "domain": "harborvoltlineelectricsupply.co.example",
+   "contacts": [
+    {
+     "name": "Sofia Kim",
+     "title": "Controller",
+     "email": "ar@harborvoltlineelectricsupply.co.example",
+     "phone": "(555) 683-9339"
+    },
+    {
+     "name": "Hiro Martinez",
+     "title": "Billing Coordinator",
+     "email": "hmartinez@harborvoltlineelectricsupply.co.example",
+     "phone": "(555) 560-7282"
+    },
+    {
+     "name": "Daniel Miller",
+     "title": "Owner",
+     "email": "daniel@harborvoltlineelectricsupply.co.example",
+     "phone": "(555) 543-6767"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "997980075",
+    "account": "694280256599",
+    "holder": "Harbor Voltline Electric Supply Corp."
+   },
+   "typical_invoice": 8220.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0134",
+   "buyer_id": "B004",
+   "name": "Empire Recyclo Disposal",
+   "legal_name": "Empire Recyclo Disposal Co.",
+   "category": "waste management",
+   "domain": "empirerecyclodisposal.com.example",
+   "contacts": [
+    {
+     "name": "Victor Adams",
+     "title": "Credit Manager",
+     "email": "victor.adams@empirerecyclodisposal.com.example",
+     "phone": "(555) 691-8222"
+    },
+    {
+     "name": "Carlos Anderson",
+     "title": "Finance Manager",
+     "email": "carlos.anderson@empirerecyclodisposal.com.example",
+     "phone": "(555) 762-9715"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "991546999",
+    "account": "05615804547",
+    "holder": "Empire Recyclo Disposal Co."
+   },
+   "typical_invoice": 1000.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0135",
+   "buyer_id": "B004",
+   "name": "Liberty Liftmaster Equipment Rental",
+   "legal_name": "Liberty Liftmaster Equipment Rental LLC",
+   "category": "equipment rental",
+   "domain": "libertyliftmasterequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Susan Johnson",
+     "title": "Controller",
+     "email": "accounts@libertyliftmasterequipmentrental.com.example",
+     "phone": "(555) 324-2754"
+    },
+    {
+     "name": "Olivia Clark",
+     "title": "Accounts Receivable Manager",
+     "email": "olivia.clark@libertyliftmasterequipmentrental.com.example",
+     "phone": "(555) 644-4161"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "996612924",
+    "account": "102100521",
+    "holder": "Liberty Liftmaster Equipment Rental LLC"
+   },
+   "typical_invoice": 5100.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0136",
+   "buyer_id": "B004",
+   "name": "Northeast Voltline Electric Supply",
+   "legal_name": "Northeast Voltline Electric Supply Corp.",
+   "category": "electrical",
+   "domain": "northeastvoltlineelectricsupply.com.example",
+   "contacts": [
+    {
+     "name": "Emily Kim",
+     "title": "Controller",
+     "email": "ar@northeastvoltlineelectricsupply.com.example",
+     "phone": "(555) 694-1400"
+    },
+    {
+     "name": "Jennifer Martinez",
+     "title": "Credit Manager",
+     "email": "jmartinez@northeastvoltlineelectricsupply.com.example",
+     "phone": "(555) 841-1965"
+    },
+    {
+     "name": "Hiro Walker",
+     "title": "Credit Manager",
+     "email": "hiro.walker@northeastvoltlineelectricsupply.com.example",
+     "phone": "(555) 760-1226"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "990956820",
+    "account": "7262088056",
+    "holder": "Northeast Voltline Electric Supply Corp."
+   },
+   "typical_invoice": 8030.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0137",
+   "buyer_id": "B004",
+   "name": "Netwise Managed Services",
+   "legal_name": "Netwise Managed Services Group LLC",
+   "category": "IT services",
+   "domain": "netwisemanagedservices.co.example",
+   "contacts": [
+    {
+     "name": "Wei Adams",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@netwisemanagedservices.co.example",
+     "phone": "(555) 475-4456"
+    },
+    {
+     "name": "Marcus Allen",
+     "title": "Finance Manager",
+     "email": "marcus@netwisemanagedservices.co.example",
+     "phone": "(555) 857-5297"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "999874170",
+    "account": "6196498601",
+    "holder": "Netwise Managed Services Group LLC"
+   },
+   "typical_invoice": 6360.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0138",
+   "buyer_id": "B004",
+   "name": "Torque Parts & Components",
+   "legal_name": "Torque Parts & Components Co.",
+   "category": "industrial parts",
+   "domain": "torquepartscomponents.com.example",
+   "contacts": [
+    {
+     "name": "Ethan Anderson",
+     "title": "Office Manager",
+     "email": "ethan.anderson@torquepartscomponents.com.example",
+     "phone": "(555) 705-5903"
+    },
+    {
+     "name": "Robert Hall",
+     "title": "Owner",
+     "email": "robert@torquepartscomponents.com.example",
+     "phone": "(555) 579-4370"
+    },
+    {
+     "name": "Brian Lewis",
+     "title": "Owner",
+     "email": "brian@torquepartscomponents.com.example",
+     "phone": "(555) 858-6205"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "991024098",
+    "account": "5634807701",
+    "holder": "Torque Parts & Components Co."
+   },
+   "typical_invoice": 11550.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0139",
+   "buyer_id": "B004",
+   "name": "Steelcraft Parts & Components",
+   "legal_name": "Steelcraft Parts & Components Group LLC",
+   "category": "industrial parts",
+   "domain": "steelcraftpartscomponents.com.example",
+   "contacts": [
+    {
+     "name": "Ethan Green",
+     "title": "Finance Manager",
+     "email": "ethan.green@steelcraftpartscomponents.com.example",
+     "phone": "(555) 712-5264"
+    },
+    {
+     "name": "Jennifer Martinez",
+     "title": "AR Specialist",
+     "email": "jmartinez@steelcraftpartscomponents.com.example",
+     "phone": "(555) 429-5099"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "993294168",
+    "account": "316750637783",
+    "holder": "Steelcraft Parts & Components Group LLC"
+   },
+   "typical_invoice": 10270.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0140",
+   "buyer_id": "B004",
+   "name": "Liftmaster Rentals",
+   "legal_name": "Liftmaster Rentals Corp.",
+   "category": "equipment rental",
+   "domain": "liftmasterrentals.net.example",
+   "contacts": [
+    {
+     "name": "Marcus Anderson",
+     "title": "Controller",
+     "email": "marcus.anderson@liftmasterrentals.net.example",
+     "phone": "(555) 980-6382"
+    },
+    {
+     "name": "Wei Adams",
+     "title": "Controller",
+     "email": "wei.adams@liftmasterrentals.net.example",
+     "phone": "(555) 588-2838"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "999456982",
+    "account": "05371475957",
+    "holder": "Liftmaster Rentals Corp."
+   },
+   "typical_invoice": 8830.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0141",
+   "buyer_id": "B004",
+   "name": "Voltline Power Systems",
+   "legal_name": "Voltline Power Systems LLC",
+   "category": "electrical",
+   "domain": "voltlinepowersystems.com.example",
+   "contacts": [
+    {
+     "name": "Raj Patel",
+     "title": "Billing Coordinator",
+     "email": "raj.patel@voltlinepowersystems.com.example",
+     "phone": "(555) 210-4434"
+    },
+    {
+     "name": "David Harris",
+     "title": "AR Specialist",
+     "email": "david.harris@voltlinepowersystems.com.example",
+     "phone": "(555) 885-2808"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "993904061",
+    "account": "59086598209",
+    "holder": "Voltline Power Systems LLC"
+   },
+   "typical_invoice": 3110.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0142",
+   "buyer_id": "B004",
+   "name": "Gearworks Industrial Supply",
+   "legal_name": "Gearworks Industrial Supply Co.",
+   "category": "industrial parts",
+   "domain": "gearworksindustrialsupply.co.example",
+   "contacts": [
+    {
+     "name": "Chloe Thomas",
+     "title": "Billing Coordinator",
+     "email": "billing@gearworksindustrialsupply.co.example",
+     "phone": "(555) 268-7954"
+    },
+    {
+     "name": "Omar King",
+     "title": "Accounts Receivable Manager",
+     "email": "omar@gearworksindustrialsupply.co.example",
+     "phone": "(555) 638-6967"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "990698625",
+    "account": "82554822222",
+    "holder": "Gearworks Industrial Supply Co."
+   },
+   "typical_invoice": 2350.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0143",
+   "buyer_id": "B004",
+   "name": "Riverside Torque Parts & Components",
+   "legal_name": "Riverside Torque Parts & Components Group LLC",
+   "category": "industrial parts",
+   "domain": "riversidetorquepartscomponents.com.example",
+   "contacts": [
+    {
+     "name": "Susan Moore",
+     "title": "Office Manager",
+     "email": "smoore@riversidetorquepartscomponents.com.example",
+     "phone": "(555) 974-1094"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "993179665",
+    "account": "030783092314",
+    "holder": "Riverside Torque Parts & Components Group LLC"
+   },
+   "typical_invoice": 2070.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0144",
+   "buyer_id": "B004",
+   "name": "Metro Torque Parts & Components",
+   "legal_name": "Metro Torque Parts & Components Group LLC",
+   "category": "industrial parts",
+   "domain": "metrotorquepartscomponents.net.example",
+   "contacts": [
+    {
+     "name": "Chloe Davis",
+     "title": "Billing Coordinator",
+     "email": "cdavis@metrotorquepartscomponents.net.example",
+     "phone": "(555) 642-6313"
+    },
+    {
+     "name": "Raj Harris",
+     "title": "Credit Manager",
+     "email": "ar@metrotorquepartscomponents.net.example",
+     "phone": "(555) 801-1744"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "992048050",
+    "account": "838623364",
+    "holder": "Metro Torque Parts & Components Group LLC"
+   },
+   "typical_invoice": 7140.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0145",
+   "buyer_id": "B004",
+   "name": "Gearworks Fasteners",
+   "legal_name": "Gearworks Fasteners Corp.",
+   "category": "industrial parts",
+   "domain": "gearworksfasteners.com.example",
+   "contacts": [
+    {
+     "name": "Emily Garcia",
+     "title": "AR Specialist",
+     "email": "emily@gearworksfasteners.com.example",
+     "phone": "(555) 543-5065"
+    },
+    {
+     "name": "Chloe Young",
+     "title": "Owner",
+     "email": "chloe@gearworksfasteners.com.example",
+     "phone": "(555) 238-7565"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "991211083",
+    "account": "16874317974",
+    "holder": "Gearworks Fasteners Corp."
+   },
+   "typical_invoice": 1050.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0146",
+   "buyer_id": "B004",
+   "name": "Harbor Liftmaster Equipment Rental",
+   "legal_name": "Harbor Liftmaster Equipment Rental Corp.",
+   "category": "equipment rental",
+   "domain": "harborliftmasterequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Raj Martinez",
+     "title": "Office Manager",
+     "email": "raj.martinez@harborliftmasterequipmentrental.com.example",
+     "phone": "(555) 315-6276"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "993945256",
+    "account": "27720218632",
+    "holder": "Harbor Liftmaster Equipment Rental Corp."
+   },
+   "typical_invoice": 7570.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0147",
+   "buyer_id": "B004",
+   "name": "Atlantic ByteBridge Tech Partners",
+   "legal_name": "Atlantic ByteBridge Tech Partners Inc.",
+   "category": "IT services",
+   "domain": "atlanticbytebridgetechpartners.com.example",
+   "contacts": [
+    {
+     "name": "Rachel Anderson",
+     "title": "Credit Manager",
+     "email": "rachel.anderson@atlanticbytebridgetechpartners.com.example",
+     "phone": "(555) 804-6215"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "998348375",
+    "account": "5588939482",
+    "holder": "Atlantic ByteBridge Tech Partners Inc."
+   },
+   "typical_invoice": 5490.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0148",
+   "buyer_id": "B004",
+   "name": "Midtown Heavy Duty Machinery",
+   "legal_name": "Midtown Heavy Duty Machinery Co.",
+   "category": "equipment rental",
+   "domain": "midtownheavydutymachinery.com.example",
+   "contacts": [
+    {
+     "name": "Brian Anderson",
+     "title": "Owner",
+     "email": "ar@midtownheavydutymachinery.com.example",
+     "phone": "(555) 921-9369"
+    },
+    {
+     "name": "Olivia Brown",
+     "title": "AR Specialist",
+     "email": "olivia@midtownheavydutymachinery.com.example",
+     "phone": "(555) 925-1521"
+    },
+    {
+     "name": "Sofia Wilson",
+     "title": "Credit Manager",
+     "email": "swilson@midtownheavydutymachinery.com.example",
+     "phone": "(555) 566-6019"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "991533645",
+    "account": "480556069",
+    "holder": "Midtown Heavy Duty Machinery Co."
+   },
+   "typical_invoice": 6100.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0149",
+   "buyer_id": "B004",
+   "name": "Harbor Big Iron Rentals",
+   "legal_name": "Harbor Big Iron Rentals Inc.",
+   "category": "equipment rental",
+   "domain": "harborbigironrentals.us.example",
+   "contacts": [
+    {
+     "name": "Sofia Miller",
+     "title": "Accounts Receivable Manager",
+     "email": "sofia@harborbigironrentals.us.example",
+     "phone": "(555) 476-8982"
+    },
+    {
+     "name": "Raj Davis",
+     "title": "Owner",
+     "email": "raj@harborbigironrentals.us.example",
+     "phone": "(555) 649-5727"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "995222540",
+    "account": "5020663258",
+    "holder": "Harbor Big Iron Rentals Inc."
+   },
+   "typical_invoice": 4650.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0150",
+   "buyer_id": "B004",
+   "name": "Capital Brightwire Electric Supply",
+   "legal_name": "Capital Brightwire Electric Supply LLC",
+   "category": "electrical",
+   "domain": "capitalbrightwireelectricsupply.net.example",
+   "contacts": [
+    {
+     "name": "Ana Anderson",
+     "title": "Accounts Receivable Manager",
+     "email": "ana.anderson@capitalbrightwireelectricsupply.net.example",
+     "phone": "(555) 540-3076"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "993309993",
+    "account": "13337995109",
+    "holder": "Capital Brightwire Electric Supply LLC"
+   },
+   "typical_invoice": 2540.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0151",
+   "buyer_id": "B004",
+   "name": "Atlantic Greenway Waste Services",
+   "legal_name": "Atlantic Greenway Waste Services LLC",
+   "category": "waste management",
+   "domain": "atlanticgreenwaywasteservices.net.example",
+   "contacts": [
+    {
+     "name": "Emily Nelson",
+     "title": "Finance Manager",
+     "email": "emily@atlanticgreenwaywasteservices.net.example",
+     "phone": "(555) 433-2900"
+    },
+    {
+     "name": "Daniel Patel",
+     "title": "Owner",
+     "email": "ar@atlanticgreenwaywasteservices.net.example",
+     "phone": "(555) 541-4941"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "998844777",
+    "account": "067399297",
+    "holder": "Atlantic Greenway Waste Services LLC"
+   },
+   "typical_invoice": 6140.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0152",
+   "buyer_id": "B004",
+   "name": "Steelcraft Fasteners",
+   "legal_name": "Steelcraft Fasteners Corp.",
+   "category": "industrial parts",
+   "domain": "steelcraftfasteners.com.example",
+   "contacts": [
+    {
+     "name": "Andre Baker",
+     "title": "Billing Coordinator",
+     "email": "abaker@steelcraftfasteners.com.example",
+     "phone": "(555) 269-2531"
+    },
+    {
+     "name": "Jennifer Anderson",
+     "title": "Credit Manager",
+     "email": "jennifer.anderson@steelcraftfasteners.com.example",
+     "phone": "(555) 620-9319"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "995852188",
+    "account": "154833655998",
+    "holder": "Steelcraft Fasteners Corp."
+   },
+   "typical_invoice": 6230.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0153",
+   "buyer_id": "B004",
+   "name": "Valley Brightwire Electric Supply",
+   "legal_name": "Valley Brightwire Electric Supply LLC",
+   "category": "electrical",
+   "domain": "valleybrightwireelectricsupply.com.example",
+   "contacts": [
+    {
+     "name": "Wei Martinez",
+     "title": "Owner",
+     "email": "billing@valleybrightwireelectricsupply.com.example",
+     "phone": "(555) 569-4641"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "992387564",
+    "account": "2725006356",
+    "holder": "Valley Brightwire Electric Supply LLC"
+   },
+   "typical_invoice": 9310.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0154",
+   "buyer_id": "B004",
+   "name": "Empire Liftmaster Equipment Rental",
+   "legal_name": "Empire Liftmaster Equipment Rental LLC",
+   "category": "equipment rental",
+   "domain": "empireliftmasterequipmentrental.com.example",
+   "contacts": [
+    {
+     "name": "Raj Walker",
+     "title": "Controller",
+     "email": "rwalker@empireliftmasterequipmentrental.com.example",
+     "phone": "(555) 497-9752"
+    },
+    {
+     "name": "Raj Lee",
+     "title": "AR Specialist",
+     "email": "raj.lee@empireliftmasterequipmentrental.com.example",
+     "phone": "(555) 480-6057"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "998993759",
+    "account": "5778201199",
+    "holder": "Empire Liftmaster Equipment Rental LLC"
+   },
+   "typical_invoice": 530.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0155",
+   "buyer_id": "B004",
+   "name": "Atlantic Clean Earth Waste Services",
+   "legal_name": "Atlantic Clean Earth Waste Services Corp.",
+   "category": "waste management",
+   "domain": "atlanticcleanearthwasteservices.com.example",
+   "contacts": [
+    {
+     "name": "Olivia Patel",
+     "title": "Accounts Receivable Manager",
+     "email": "opatel@atlanticcleanearthwasteservices.com.example",
+     "phone": "(555) 521-6551"
+    },
+    {
+     "name": "Michael Wilson",
+     "title": "Billing Coordinator",
+     "email": "michael@atlanticcleanearthwasteservices.com.example",
+     "phone": "(555) 273-1368"
+    },
+    {
+     "name": "Linda Martinez",
+     "title": "Office Manager",
+     "email": "linda@atlanticcleanearthwasteservices.com.example",
+     "phone": "(555) 507-2431"
+    }
+   ],
+   "bank": {
+    "bank": "Prairie State Bank",
+    "routing": "999480043",
+    "account": "18799268767",
+    "holder": "Atlantic Clean Earth Waste Services Corp."
+   },
+   "typical_invoice": 3010.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0156",
+   "buyer_id": "B004",
+   "name": "Midtown Clean Earth Waste Services",
+   "legal_name": "Midtown Clean Earth Waste Services Corp.",
+   "category": "waste management",
+   "domain": "midtowncleanearthwasteservices.com.example",
+   "contacts": [
+    {
+     "name": "Patricia Nguyen",
+     "title": "Finance Manager",
+     "email": "accounts@midtowncleanearthwasteservices.com.example",
+     "phone": "(555) 672-9353"
+    },
+    {
+     "name": "Hiro Lee",
+     "title": "Controller",
+     "email": "hiro.lee@midtowncleanearthwasteservices.com.example",
+     "phone": "(555) 610-4436"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "997628262",
+    "account": "833359144517",
+    "holder": "Midtown Clean Earth Waste Services Corp."
+   },
+   "typical_invoice": 2370.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0157",
+   "buyer_id": "B004",
+   "name": "Midtown Northstar Electrical",
+   "legal_name": "Midtown Northstar Electrical Co.",
+   "category": "electrical",
+   "domain": "midtownnorthstarelectrical.com.example",
+   "contacts": [
+    {
+     "name": "Raj Wright",
+     "title": "Owner",
+     "email": "rwright@midtownnorthstarelectrical.com.example",
+     "phone": "(555) 888-2566"
+    },
+    {
+     "name": "Omar Jackson",
+     "title": "Controller",
+     "email": "invoices@midtownnorthstarelectrical.com.example",
+     "phone": "(555) 393-2650"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "992825366",
+    "account": "21293279837",
+    "holder": "Midtown Northstar Electrical Co."
+   },
+   "typical_invoice": 8420.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0158",
+   "buyer_id": "B004",
+   "name": "Northeast TrackStar Equipment Rental",
+   "legal_name": "Northeast TrackStar Equipment Rental Group LLC",
+   "category": "equipment rental",
+   "domain": "northeasttrackstarequipmentrental.net.example",
+   "contacts": [
+    {
+     "name": "Rachel Wright",
+     "title": "Finance Manager",
+     "email": "rachel@northeasttrackstarequipmentrental.net.example",
+     "phone": "(555) 786-3817"
+    },
+    {
+     "name": "Fatima Miller",
+     "title": "AR Specialist",
+     "email": "billing@northeasttrackstarequipmentrental.net.example",
+     "phone": "(555) 858-3582"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "994810903",
+    "account": "3144147240",
+    "holder": "Northeast TrackStar Equipment Rental Group LLC"
+   },
+   "typical_invoice": 3060.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0159",
+   "buyer_id": "B004",
+   "name": "Tri-State ByteBridge IT Solutions",
+   "legal_name": "Tri-State ByteBridge IT Solutions Inc.",
+   "category": "IT services",
+   "domain": "tristatebytebridgeitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Andre Allen",
+     "title": "Finance Manager",
+     "email": "billing@tristatebytebridgeitsolutions.com.example",
+     "phone": "(555) 430-4424"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "995668634",
+    "account": "198769874266",
+    "holder": "Tri-State ByteBridge IT Solutions Inc."
+   },
+   "typical_invoice": 5510.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0160",
+   "buyer_id": "B004",
+   "name": "Coastal ByteBridge IT Solutions",
+   "legal_name": "Coastal ByteBridge IT Solutions Corp.",
+   "category": "IT services",
+   "domain": "coastalbytebridgeitsolutions.us.example",
+   "contacts": [
+    {
+     "name": "Omar Nguyen",
+     "title": "Office Manager",
+     "email": "ar@coastalbytebridgeitsolutions.us.example",
+     "phone": "(555) 507-8111"
+    },
+    {
+     "name": "Michael Hall",
+     "title": "Accounts Receivable Manager",
+     "email": "billing@coastalbytebridgeitsolutions.us.example",
+     "phone": "(555) 873-5854"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "997589351",
+    "account": "0140448211",
+    "holder": "Coastal ByteBridge IT Solutions Corp."
+   },
+   "typical_invoice": 7970.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0161",
+   "buyer_id": "B005",
+   "name": "Inkspot Media",
+   "legal_name": "Inkspot Media LLC",
+   "category": "printing and marketing",
+   "domain": "inkspotmedia.co.example",
+   "contacts": [
+    {
+     "name": "Ethan Harris",
+     "title": "Credit Manager",
+     "email": "billing@inkspotmedia.co.example",
+     "phone": "(555) 320-9565"
+    },
+    {
+     "name": "Priya Lee",
+     "title": "Office Manager",
+     "email": "invoices@inkspotmedia.co.example",
+     "phone": "(555) 309-8132"
+    },
+    {
+     "name": "Daniel Nguyen",
+     "title": "Owner",
+     "email": "daniel@inkspotmedia.co.example",
+     "phone": "(555) 861-7204"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "998419074",
+    "account": "2769452982",
+    "holder": "Inkspot Media LLC"
+   },
+   "typical_invoice": 830.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0162",
+   "buyer_id": "B005",
+   "name": "Golden Spoon Catering",
+   "legal_name": "Golden Spoon Catering Corp.",
+   "category": "catering and events",
+   "domain": "goldenspooncatering.com.example",
+   "contacts": [
+    {
+     "name": "Nadia Jackson",
+     "title": "Billing Coordinator",
+     "email": "nadia@goldenspooncatering.com.example",
+     "phone": "(555) 927-2033"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "996480652",
+    "account": "100283118398",
+    "holder": "Golden Spoon Catering Corp."
+   },
+   "typical_invoice": 2140.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0163",
+   "buyer_id": "B005",
+   "name": "Atlantic Netwise Tech Partners",
+   "legal_name": "Atlantic Netwise Tech Partners Co.",
+   "category": "IT services",
+   "domain": "atlanticnetwisetechpartners.com.example",
+   "contacts": [
+    {
+     "name": "Olivia Young",
+     "title": "Billing Coordinator",
+     "email": "accounts@atlanticnetwisetechpartners.com.example",
+     "phone": "(555) 811-1956"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "996193947",
+    "account": "29604795484",
+    "holder": "Atlantic Netwise Tech Partners Co."
+   },
+   "typical_invoice": 8400.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0164",
+   "buyer_id": "B005",
+   "name": "Netwise IT Solutions",
+   "legal_name": "Netwise IT Solutions Co.",
+   "category": "IT services",
+   "domain": "netwiseitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Hiro Green",
+     "title": "Owner",
+     "email": "hiro@netwiseitsolutions.com.example",
+     "phone": "(555) 582-5053"
+    },
+    {
+     "name": "Hannah Adams",
+     "title": "AR Specialist",
+     "email": "hannah@netwiseitsolutions.com.example",
+     "phone": "(555) 644-8620"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "993282801",
+    "account": "25493672141",
+    "holder": "Netwise IT Solutions Co."
+   },
+   "typical_invoice": 1390.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0165",
+   "buyer_id": "B005",
+   "name": "Capital ByteBridge IT Solutions",
+   "legal_name": "Capital ByteBridge IT Solutions Corp.",
+   "category": "IT services",
+   "domain": "capitalbytebridgeitsolutions.us.example",
+   "contacts": [
+    {
+     "name": "David Anderson",
+     "title": "Owner",
+     "email": "david@capitalbytebridgeitsolutions.us.example",
+     "phone": "(555) 874-7550"
+    },
+    {
+     "name": "David Thomas",
+     "title": "Accounts Receivable Manager",
+     "email": "dthomas@capitalbytebridgeitsolutions.us.example",
+     "phone": "(555) 769-8628"
+    },
+    {
+     "name": "Omar Garcia",
+     "title": "Finance Manager",
+     "email": "ogarcia@capitalbytebridgeitsolutions.us.example",
+     "phone": "(555) 932-3825"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "997754952",
+    "account": "2129837518",
+    "holder": "Capital ByteBridge IT Solutions Corp."
+   },
+   "typical_invoice": 830.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0166",
+   "buyer_id": "B005",
+   "name": "Officeline Business Products",
+   "legal_name": "Officeline Business Products Inc.",
+   "category": "office supplies",
+   "domain": "officelinebusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Nelson",
+     "title": "Credit Manager",
+     "email": "daniel.nelson@officelinebusinessproducts.com.example",
+     "phone": "(555) 425-7224"
+    },
+    {
+     "name": "James Jackson",
+     "title": "Owner",
+     "email": "billing@officelinebusinessproducts.com.example",
+     "phone": "(555) 296-4742"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "993091769",
+    "account": "374305901",
+    "holder": "Officeline Business Products Inc."
+   },
+   "typical_invoice": 14740.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0167",
+   "buyer_id": "B005",
+   "name": "Capital Logic IT Solutions",
+   "legal_name": "Capital Logic IT Solutions LLC",
+   "category": "IT services",
+   "domain": "capitallogicitsolutions.co.example",
+   "contacts": [
+    {
+     "name": "Carlos Anderson",
+     "title": "Finance Manager",
+     "email": "ar@capitallogicitsolutions.co.example",
+     "phone": "(555) 395-2474"
+    },
+    {
+     "name": "Nadia Moore",
+     "title": "Accounts Receivable Manager",
+     "email": "nmoore@capitallogicitsolutions.co.example",
+     "phone": "(555) 780-6343"
+    },
+    {
+     "name": "Hannah Harris",
+     "title": "AR Specialist",
+     "email": "hannah@capitallogicitsolutions.co.example",
+     "phone": "(555) 239-6460"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "994687777",
+    "account": "19213232375",
+    "holder": "Capital Logic IT Solutions LLC"
+   },
+   "typical_invoice": 2640.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0168",
+   "buyer_id": "B005",
+   "name": "Empire ByteBridge Tech Partners",
+   "legal_name": "Empire ByteBridge Tech Partners Inc.",
+   "category": "IT services",
+   "domain": "empirebytebridgetechpartners.com.example",
+   "contacts": [
+    {
+     "name": "Robert Garcia",
+     "title": "Owner",
+     "email": "billing@empirebytebridgetechpartners.com.example",
+     "phone": "(555) 218-8876"
+    },
+    {
+     "name": "Hiro Garcia",
+     "title": "Owner",
+     "email": "ar@empirebytebridgetechpartners.com.example",
+     "phone": "(555) 341-1820"
+    },
+    {
+     "name": "Susan Wilson",
+     "title": "Accounts Receivable Manager",
+     "email": "susan@empirebytebridgetechpartners.com.example",
+     "phone": "(555) 625-7472"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "990509633",
+    "account": "00106775196",
+    "holder": "Empire ByteBridge Tech Partners Inc."
+   },
+   "typical_invoice": 6160.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0169",
+   "buyer_id": "B005",
+   "name": "Harbor Inkwell Office Supply",
+   "legal_name": "Harbor Inkwell Office Supply Group LLC",
+   "category": "office supplies",
+   "domain": "harborinkwellofficesupply.co.example",
+   "contacts": [
+    {
+     "name": "Patricia Lee",
+     "title": "Credit Manager",
+     "email": "patricia.lee@harborinkwellofficesupply.co.example",
+     "phone": "(555) 874-2674"
+    },
+    {
+     "name": "Ana Moore",
+     "title": "AR Specialist",
+     "email": "ana.moore@harborinkwellofficesupply.co.example",
+     "phone": "(555) 949-8694"
+    },
+    {
+     "name": "Linda Walker",
+     "title": "Credit Manager",
+     "email": "accounts@harborinkwellofficesupply.co.example",
+     "phone": "(555) 884-1045"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "995976149",
+    "account": "548396906",
+    "holder": "Harbor Inkwell Office Supply Group LLC"
+   },
+   "typical_invoice": 4730.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0170",
+   "buyer_id": "B005",
+   "name": "Fresh Fork Events",
+   "legal_name": "Fresh Fork Events Co.",
+   "category": "catering and events",
+   "domain": "freshforkevents.us.example",
+   "contacts": [
+    {
+     "name": "Raj Brown",
+     "title": "Office Manager",
+     "email": "raj.brown@freshforkevents.us.example",
+     "phone": "(555) 528-1977"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "992436389",
+    "account": "99213786527",
+    "holder": "Fresh Fork Events Co."
+   },
+   "typical_invoice": 1740.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0171",
+   "buyer_id": "B005",
+   "name": "Harbor Paperclip Business Products",
+   "legal_name": "Harbor Paperclip Business Products Inc.",
+   "category": "office supplies",
+   "domain": "harborpaperclipbusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Omar Green",
+     "title": "Finance Manager",
+     "email": "omar.green@harborpaperclipbusinessproducts.com.example",
+     "phone": "(555) 760-2052"
+    },
+    {
+     "name": "Wei Garcia",
+     "title": "Accounts Receivable Manager",
+     "email": "wgarcia@harborpaperclipbusinessproducts.com.example",
+     "phone": "(555) 337-5974"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "991782713",
+    "account": "4300412785",
+    "holder": "Harbor Paperclip Business Products Inc."
+   },
+   "typical_invoice": 1040.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0172",
+   "buyer_id": "B005",
+   "name": "Coastal Fresh Fork Events",
+   "legal_name": "Coastal Fresh Fork Events Co.",
+   "category": "catering and events",
+   "domain": "coastalfreshforkevents.co.example",
+   "contacts": [
+    {
+     "name": "Michael Walker",
+     "title": "Billing Coordinator",
+     "email": "michael@coastalfreshforkevents.co.example",
+     "phone": "(555) 448-1333"
+    },
+    {
+     "name": "David Wright",
+     "title": "Billing Coordinator",
+     "email": "david@coastalfreshforkevents.co.example",
+     "phone": "(555) 513-6292"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "997827115",
+    "account": "223101612370",
+    "holder": "Coastal Fresh Fork Events Co."
+   },
+   "typical_invoice": 14420.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0173",
+   "buyer_id": "B005",
+   "name": "Signal Print & Promo",
+   "legal_name": "Signal Print & Promo LLC",
+   "category": "printing and marketing",
+   "domain": "signalprintpromo.com.example",
+   "contacts": [
+    {
+     "name": "Raj Anderson",
+     "title": "Owner",
+     "email": "accounts@signalprintpromo.com.example",
+     "phone": "(555) 916-3084"
+    },
+    {
+     "name": "Robert Brown",
+     "title": "Office Manager",
+     "email": "accounts@signalprintpromo.com.example",
+     "phone": "(555) 498-2921"
+    },
+    {
+     "name": "Emily Wilson",
+     "title": "AR Specialist",
+     "email": "accounts@signalprintpromo.com.example",
+     "phone": "(555) 392-8874"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "999117197",
+    "account": "474613828630",
+    "holder": "Signal Print & Promo LLC"
+   },
+   "typical_invoice": 5180.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0174",
+   "buyer_id": "B005",
+   "name": "Metro Inkwell Office Supply",
+   "legal_name": "Metro Inkwell Office Supply Corp.",
+   "category": "office supplies",
+   "domain": "metroinkwellofficesupply.us.example",
+   "contacts": [
+    {
+     "name": "Priya Moore",
+     "title": "Credit Manager",
+     "email": "pmoore@metroinkwellofficesupply.us.example",
+     "phone": "(555) 532-8307"
+    },
+    {
+     "name": "Priya Nelson",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@metroinkwellofficesupply.us.example",
+     "phone": "(555) 377-5160"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "990487536",
+    "account": "763113463",
+    "holder": "Metro Inkwell Office Supply Corp."
+   },
+   "typical_invoice": 3980.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0175",
+   "buyer_id": "B005",
+   "name": "Capital Pixel Managed Services",
+   "legal_name": "Capital Pixel Managed Services Inc.",
+   "category": "IT services",
+   "domain": "capitalpixelmanagedservices.com.example",
+   "contacts": [
+    {
+     "name": "Priya Harris",
+     "title": "Finance Manager",
+     "email": "priya.harris@capitalpixelmanagedservices.com.example",
+     "phone": "(555) 978-7776"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "996239886",
+    "account": "46577079830",
+    "holder": "Capital Pixel Managed Services Inc."
+   },
+   "typical_invoice": 3870.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0176",
+   "buyer_id": "B005",
+   "name": "Union Netwise Managed Services",
+   "legal_name": "Union Netwise Managed Services Group LLC",
+   "category": "IT services",
+   "domain": "unionnetwisemanagedservices.com.example",
+   "contacts": [
+    {
+     "name": "Ana Garcia",
+     "title": "Owner",
+     "email": "agarcia@unionnetwisemanagedservices.com.example",
+     "phone": "(555) 905-2513"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "998451285",
+    "account": "310175064573",
+    "holder": "Union Netwise Managed Services Group LLC"
+   },
+   "typical_invoice": 2760.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0177",
+   "buyer_id": "B005",
+   "name": "Capital Netwise IT Solutions",
+   "legal_name": "Capital Netwise IT Solutions Group LLC",
+   "category": "IT services",
+   "domain": "capitalnetwiseitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Priya Anderson",
+     "title": "Finance Manager",
+     "email": "priya@capitalnetwiseitsolutions.com.example",
+     "phone": "(555) 854-2641"
+    },
+    {
+     "name": "Daniel Patel",
+     "title": "Owner",
+     "email": "daniel@capitalnetwiseitsolutions.com.example",
+     "phone": "(555) 209-8284"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "994739343",
+    "account": "87956109098",
+    "holder": "Capital Netwise IT Solutions Group LLC"
+   },
+   "typical_invoice": 12140.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0178",
+   "buyer_id": "B005",
+   "name": "Cloudnine Managed Services",
+   "legal_name": "Cloudnine Managed Services Group LLC",
+   "category": "IT services",
+   "domain": "cloudninemanagedservices.co.example",
+   "contacts": [
+    {
+     "name": "Sofia Johnson",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@cloudninemanagedservices.co.example",
+     "phone": "(555) 534-8730"
+    },
+    {
+     "name": "Raj Kim",
+     "title": "Office Manager",
+     "email": "raj@cloudninemanagedservices.co.example",
+     "phone": "(555) 851-8261"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "998792346",
+    "account": "01453922641",
+    "holder": "Cloudnine Managed Services Group LLC"
+   },
+   "typical_invoice": 3380.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0179",
+   "buyer_id": "B005",
+   "name": "Coastal Officeline Business Products",
+   "legal_name": "Coastal Officeline Business Products Corp.",
+   "category": "office supplies",
+   "domain": "coastalofficelinebusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Carlos Young",
+     "title": "Finance Manager",
+     "email": "carlos.young@coastalofficelinebusinessproducts.com.example",
+     "phone": "(555) 538-4758"
+    },
+    {
+     "name": "Brian Nguyen",
+     "title": "AR Specialist",
+     "email": "accounts@coastalofficelinebusinessproducts.com.example",
+     "phone": "(555) 550-1391"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "990842351",
+    "account": "51826419774",
+    "holder": "Coastal Officeline Business Products Corp."
+   },
+   "typical_invoice": 3540.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0180",
+   "buyer_id": "B005",
+   "name": "Inkspot Print & Promo",
+   "legal_name": "Inkspot Print & Promo Group LLC",
+   "category": "printing and marketing",
+   "domain": "inkspotprintpromo.com.example",
+   "contacts": [
+    {
+     "name": "Sofia Lee",
+     "title": "Billing Coordinator",
+     "email": "sofia@inkspotprintpromo.com.example",
+     "phone": "(555) 450-5227"
+    },
+    {
+     "name": "Susan Nelson",
+     "title": "Office Manager",
+     "email": "snelson@inkspotprintpromo.com.example",
+     "phone": "(555) 234-4228"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "998757503",
+    "account": "6873050145",
+    "holder": "Inkspot Print & Promo Group LLC"
+   },
+   "typical_invoice": 2710.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0181",
+   "buyer_id": "B005",
+   "name": "Fresh Fork Catering",
+   "legal_name": "Fresh Fork Catering Group LLC",
+   "category": "catering and events",
+   "domain": "freshforkcatering.co.example",
+   "contacts": [
+    {
+     "name": "Rachel Thomas",
+     "title": "Credit Manager",
+     "email": "rthomas@freshforkcatering.co.example",
+     "phone": "(555) 422-6478"
+    },
+    {
+     "name": "Robert Nelson",
+     "title": "Finance Manager",
+     "email": "accounts@freshforkcatering.co.example",
+     "phone": "(555) 607-4394"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "997733881",
+    "account": "391521385516",
+    "holder": "Fresh Fork Catering Group LLC"
+   },
+   "typical_invoice": 1440.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0182",
+   "buyer_id": "B005",
+   "name": "Coastal Pixel Managed Services",
+   "legal_name": "Coastal Pixel Managed Services Co.",
+   "category": "IT services",
+   "domain": "coastalpixelmanagedservices.com.example",
+   "contacts": [
+    {
+     "name": "David Lee",
+     "title": "Owner",
+     "email": "dlee@coastalpixelmanagedservices.com.example",
+     "phone": "(555) 409-6640"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "991180920",
+    "account": "794406948042",
+    "holder": "Coastal Pixel Managed Services Co."
+   },
+   "typical_invoice": 5040.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0183",
+   "buyer_id": "B005",
+   "name": "Coastal Golden Spoon Catering",
+   "legal_name": "Coastal Golden Spoon Catering LLC",
+   "category": "catering and events",
+   "domain": "coastalgoldenspooncatering.net.example",
+   "contacts": [
+    {
+     "name": "Fatima Adams",
+     "title": "Billing Coordinator",
+     "email": "fatima.adams@coastalgoldenspooncatering.net.example",
+     "phone": "(555) 629-1934"
+    },
+    {
+     "name": "Sofia Lewis",
+     "title": "Credit Manager",
+     "email": "sofia.lewis@coastalgoldenspooncatering.net.example",
+     "phone": "(555) 912-3228"
+    },
+    {
+     "name": "Brian Lee",
+     "title": "Controller",
+     "email": "blee@coastalgoldenspooncatering.net.example",
+     "phone": "(555) 724-7618"
+    }
+   ],
+   "bank": {
+    "bank": "Bayview Commercial Bank",
+    "routing": "996441317",
+    "account": "91888283201",
+    "holder": "Coastal Golden Spoon Catering LLC"
+   },
+   "typical_invoice": 3690.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0184",
+   "buyer_id": "B005",
+   "name": "Cloudnine IT Solutions",
+   "legal_name": "Cloudnine IT Solutions Inc.",
+   "category": "IT services",
+   "domain": "cloudnineitsolutions.net.example",
+   "contacts": [
+    {
+     "name": "Rachel Adams",
+     "title": "Controller",
+     "email": "radams@cloudnineitsolutions.net.example",
+     "phone": "(555) 508-4376"
+    },
+    {
+     "name": "Olivia Young",
+     "title": "Finance Manager",
+     "email": "invoices@cloudnineitsolutions.net.example",
+     "phone": "(555) 371-1695"
+    },
+    {
+     "name": "Olivia Green",
+     "title": "Credit Manager",
+     "email": "ogreen@cloudnineitsolutions.net.example",
+     "phone": "(555) 321-4443"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "991588982",
+    "account": "490796902",
+    "holder": "Cloudnine IT Solutions Inc."
+   },
+   "typical_invoice": 2680.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0185",
+   "buyer_id": "B005",
+   "name": "Capital Fresh Fork Events",
+   "legal_name": "Capital Fresh Fork Events LLC",
+   "category": "catering and events",
+   "domain": "capitalfreshforkevents.net.example",
+   "contacts": [
+    {
+     "name": "Fatima Brown",
+     "title": "Billing Coordinator",
+     "email": "fatima.brown@capitalfreshforkevents.net.example",
+     "phone": "(555) 217-6297"
+    },
+    {
+     "name": "Daniel Lee",
+     "title": "Finance Manager",
+     "email": "ar@capitalfreshforkevents.net.example",
+     "phone": "(555) 806-2964"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "993902047",
+    "account": "03374776132",
+    "holder": "Capital Fresh Fork Events LLC"
+   },
+   "typical_invoice": 10140.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0186",
+   "buyer_id": "B005",
+   "name": "Union Cloudnine IT Solutions",
+   "legal_name": "Union Cloudnine IT Solutions LLC",
+   "category": "IT services",
+   "domain": "unioncloudnineitsolutions.com.example",
+   "contacts": [
+    {
+     "name": "Chloe Lewis",
+     "title": "Owner",
+     "email": "ar@unioncloudnineitsolutions.com.example",
+     "phone": "(555) 302-1128"
+    },
+    {
+     "name": "Emily Patel",
+     "title": "Office Manager",
+     "email": "emily.patel@unioncloudnineitsolutions.com.example",
+     "phone": "(555) 650-6613"
+    },
+    {
+     "name": "Marcus Adams",
+     "title": "Finance Manager",
+     "email": "marcus@unioncloudnineitsolutions.com.example",
+     "phone": "(555) 650-3978"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "995901469",
+    "account": "8507158324",
+    "holder": "Union Cloudnine IT Solutions LLC"
+   },
+   "typical_invoice": 5800.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0187",
+   "buyer_id": "B005",
+   "name": "Riverside Officeline Business Products",
+   "legal_name": "Riverside Officeline Business Products LLC",
+   "category": "office supplies",
+   "domain": "riversideofficelinebusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "Raj Jackson",
+     "title": "Credit Manager",
+     "email": "rjackson@riversideofficelinebusinessproducts.com.example",
+     "phone": "(555) 801-4151"
+    },
+    {
+     "name": "Michael Adams",
+     "title": "AR Specialist",
+     "email": "madams@riversideofficelinebusinessproducts.com.example",
+     "phone": "(555) 377-7473"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "997625064",
+    "account": "8536422578",
+    "holder": "Riverside Officeline Business Products LLC"
+   },
+   "typical_invoice": 5720.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0188",
+   "buyer_id": "B005",
+   "name": "Union Officeline Office Supply",
+   "legal_name": "Union Officeline Office Supply LLC",
+   "category": "office supplies",
+   "domain": "unionofficelineofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Robert Nguyen",
+     "title": "Finance Manager",
+     "email": "robert.nguyen@unionofficelineofficesupply.com.example",
+     "phone": "(555) 763-9181"
+    },
+    {
+     "name": "Nadia Patel",
+     "title": "Billing Coordinator",
+     "email": "nadia@unionofficelineofficesupply.com.example",
+     "phone": "(555) 554-1891"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "990029481",
+    "account": "337857044165",
+    "holder": "Union Officeline Office Supply LLC"
+   },
+   "typical_invoice": 14410.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0189",
+   "buyer_id": "B005",
+   "name": "Midtown Fresh Fork Events",
+   "legal_name": "Midtown Fresh Fork Events Co.",
+   "category": "catering and events",
+   "domain": "midtownfreshforkevents.com.example",
+   "contacts": [
+    {
+     "name": "Susan Wright",
+     "title": "Finance Manager",
+     "email": "susan.wright@midtownfreshforkevents.com.example",
+     "phone": "(555) 827-7256"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "992654328",
+    "account": "29182035887",
+    "holder": "Midtown Fresh Fork Events Co."
+   },
+   "typical_invoice": 4040.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0190",
+   "buyer_id": "B005",
+   "name": "Valley Paperclip Office Supply",
+   "legal_name": "Valley Paperclip Office Supply LLC",
+   "category": "office supplies",
+   "domain": "valleypaperclipofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Lauren Martinez",
+     "title": "Controller",
+     "email": "lmartinez@valleypaperclipofficesupply.com.example",
+     "phone": "(555) 501-2776"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "992845227",
+    "account": "7622462858",
+    "holder": "Valley Paperclip Office Supply LLC"
+   },
+   "typical_invoice": 2870.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0191",
+   "buyer_id": "B005",
+   "name": "Northeast Inkwell Office Supply",
+   "legal_name": "Northeast Inkwell Office Supply Group LLC",
+   "category": "office supplies",
+   "domain": "northeastinkwellofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Michael Adams",
+     "title": "Billing Coordinator",
+     "email": "michael@northeastinkwellofficesupply.com.example",
+     "phone": "(555) 617-1309"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "992645024",
+    "account": "555277054",
+    "holder": "Northeast Inkwell Office Supply Group LLC"
+   },
+   "typical_invoice": 3080.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0192",
+   "buyer_id": "B005",
+   "name": "Capital Inkspot Media",
+   "legal_name": "Capital Inkspot Media Co.",
+   "category": "printing and marketing",
+   "domain": "capitalinkspotmedia.co.example",
+   "contacts": [
+    {
+     "name": "Andre Kim",
+     "title": "Office Manager",
+     "email": "akim@capitalinkspotmedia.co.example",
+     "phone": "(555) 512-2387"
+    },
+    {
+     "name": "Chloe Moore",
+     "title": "Controller",
+     "email": "chloe.moore@capitalinkspotmedia.co.example",
+     "phone": "(555) 741-5635"
+    }
+   ],
+   "bank": {
+    "bank": "Atlas Trust Bank",
+    "routing": "998812312",
+    "account": "903030326822",
+    "holder": "Capital Inkspot Media Co."
+   },
+   "typical_invoice": 13960.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0193",
+   "buyer_id": "B005",
+   "name": "Lakeside Inkwell Office Supply",
+   "legal_name": "Lakeside Inkwell Office Supply Corp.",
+   "category": "office supplies",
+   "domain": "lakesideinkwellofficesupply.com.example",
+   "contacts": [
+    {
+     "name": "Michael Lewis",
+     "title": "Controller",
+     "email": "michael@lakesideinkwellofficesupply.com.example",
+     "phone": "(555) 928-9018"
+    },
+    {
+     "name": "James Wilson",
+     "title": "Credit Manager",
+     "email": "invoices@lakesideinkwellofficesupply.com.example",
+     "phone": "(555) 581-1450"
+    },
+    {
+     "name": "Linda Nelson",
+     "title": "Owner",
+     "email": "linda.nelson@lakesideinkwellofficesupply.com.example",
+     "phone": "(555) 278-2449"
+    }
+   ],
+   "bank": {
+    "bank": "Crescent Savings Bank",
+    "routing": "993471788",
+    "account": "948985736161",
+    "holder": "Lakeside Inkwell Office Supply Corp."
+   },
+   "typical_invoice": 5720.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0194",
+   "buyer_id": "B005",
+   "name": "Atlantic Golden Spoon Catering",
+   "legal_name": "Atlantic Golden Spoon Catering LLC",
+   "category": "catering and events",
+   "domain": "atlanticgoldenspooncatering.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Kim",
+     "title": "Owner",
+     "email": "daniel@atlanticgoldenspooncatering.com.example",
+     "phone": "(555) 215-9653"
+    }
+   ],
+   "bank": {
+    "bank": "Redwood National Bank",
+    "routing": "998694927",
+    "account": "746017952807",
+    "holder": "Atlantic Golden Spoon Catering LLC"
+   },
+   "typical_invoice": 11370.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0195",
+   "buyer_id": "B005",
+   "name": "Inkspot Printing",
+   "legal_name": "Inkspot Printing Group LLC",
+   "category": "printing and marketing",
+   "domain": "inkspotprinting.com.example",
+   "contacts": [
+    {
+     "name": "Daniel Walker",
+     "title": "AR Specialist",
+     "email": "daniel.walker@inkspotprinting.com.example",
+     "phone": "(555) 538-6394"
+    },
+    {
+     "name": "Michael Martinez",
+     "title": "Finance Manager",
+     "email": "michael.martinez@inkspotprinting.com.example",
+     "phone": "(555) 672-9895"
+    }
+   ],
+   "bank": {
+    "bank": "Union Harbor Bank",
+    "routing": "998105368",
+    "account": "54801848519",
+    "holder": "Inkspot Printing Group LLC"
+   },
+   "typical_invoice": 7310.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0196",
+   "buyer_id": "B005",
+   "name": "Union Paperclip Business Products",
+   "legal_name": "Union Paperclip Business Products Inc.",
+   "category": "office supplies",
+   "domain": "unionpaperclipbusinessproducts.com.example",
+   "contacts": [
+    {
+     "name": "James Anderson",
+     "title": "Credit Manager",
+     "email": "james.anderson@unionpaperclipbusinessproducts.com.example",
+     "phone": "(555) 442-9668"
+    },
+    {
+     "name": "Patricia Walker",
+     "title": "Finance Manager",
+     "email": "patricia@unionpaperclipbusinessproducts.com.example",
+     "phone": "(555) 745-5174"
+    }
+   ],
+   "bank": {
+    "bank": "Lakeshore Federal Credit Union",
+    "routing": "992177328",
+    "account": "85746989310",
+    "holder": "Union Paperclip Business Products Inc."
+   },
+   "typical_invoice": 8600.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0197",
+   "buyer_id": "B005",
+   "name": "Union Netwise IT Solutions",
+   "legal_name": "Union Netwise IT Solutions Corp.",
+   "category": "IT services",
+   "domain": "unionnetwiseitsolutions.co.example",
+   "contacts": [
+    {
+     "name": "Emily Nguyen",
+     "title": "Controller",
+     "email": "emily.nguyen@unionnetwiseitsolutions.co.example",
+     "phone": "(555) 930-9925"
+    },
+    {
+     "name": "Michael Kim",
+     "title": "Accounts Receivable Manager",
+     "email": "ar@unionnetwiseitsolutions.co.example",
+     "phone": "(555) 931-1085"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "995500643",
+    "account": "9173131331",
+    "holder": "Union Netwise IT Solutions Corp."
+   },
+   "typical_invoice": 3650.0,
+   "pays_monthly": true
+  },
+  {
+   "id": "S0198",
+   "buyer_id": "B005",
+   "name": "Harvest Table Events",
+   "legal_name": "Harvest Table Events LLC",
+   "category": "catering and events",
+   "domain": "harvesttableevents.com.example",
+   "contacts": [
+    {
+     "name": "Lauren Jackson",
+     "title": "Credit Manager",
+     "email": "ljackson@harvesttableevents.com.example",
+     "phone": "(555) 895-2584"
+    },
+    {
+     "name": "Olivia Nelson",
+     "title": "Finance Manager",
+     "email": "billing@harvesttableevents.com.example",
+     "phone": "(555) 275-4939"
+    },
+    {
+     "name": "Rachel Davis",
+     "title": "Owner",
+     "email": "rachel.davis@harvesttableevents.com.example",
+     "phone": "(555) 683-8741"
+    }
+   ],
+   "bank": {
+    "bank": "Pinnacle Community Bank",
+    "routing": "999672748",
+    "account": "982553933",
+    "holder": "Harvest Table Events LLC"
+   },
+   "typical_invoice": 3430.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0199",
+   "buyer_id": "B005",
+   "name": "Liberty Pixel Tech Partners",
+   "legal_name": "Liberty Pixel Tech Partners LLC",
+   "category": "IT services",
+   "domain": "libertypixeltechpartners.com.example",
+   "contacts": [
+    {
+     "name": "Omar Wilson",
+     "title": "Credit Manager",
+     "email": "omar.wilson@libertypixeltechpartners.com.example",
+     "phone": "(555) 513-2930"
+    },
+    {
+     "name": "Jennifer King",
+     "title": "Billing Coordinator",
+     "email": "invoices@libertypixeltechpartners.com.example",
+     "phone": "(555) 201-7605"
+    }
+   ],
+   "bank": {
+    "bank": "Copper Valley Bank",
+    "routing": "990863082",
+    "account": "5653593843",
+    "holder": "Liberty Pixel Tech Partners LLC"
+   },
+   "typical_invoice": 3070.0,
+   "pays_monthly": false
+  },
+  {
+   "id": "S0200",
+   "buyer_id": "B005",
+   "name": "Brightprint Media",
+   "legal_name": "Brightprint Media Co.",
+   "category": "printing and marketing",
+   "domain": "brightprintmedia.com.example",
+   "contacts": [
+    {
+     "name": "James Wright",
+     "title": "Finance Manager",
+     "email": "invoices@brightprintmedia.com.example",
+     "phone": "(555) 964-8182"
+    }
+   ],
+   "bank": {
+    "bank": "First Meridian Bank",
+    "routing": "999729027",
+    "account": "94870455011",
+    "holder": "Brightprint Media Co."
+   },
+   "typical_invoice": 1460.0,
+   "pays_monthly": true
+  }
+ ]
+}
