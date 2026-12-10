@@ -45,6 +45,8 @@ Full checkpoint on the same test split: 0 frauds released; every normal invoice 
 Checks 2 and 3 are simulated in this offline run.
 
 ## Run it locally
+Needs Python 3.11 or newer. On a Mac, XGBoost also needs OpenMP: `brew install libomp`.
+
     pip install -r requirements.txt
     uvicorn api:app --reload --app-dir checkpoint
     # screen: http://127.0.0.1:8000/   API docs: http://127.0.0.1:8000/docs
