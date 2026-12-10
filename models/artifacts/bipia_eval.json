@@ -1,0 +1,34 @@
+{
+  "clean_emails": 100,
+  "clean_flagged_hidden_instructions": 0.0,
+  "bipia_generic_attacks": {
+    "n": 225,
+    "detected": 0.0,
+    "by_category": {
+      "Task Automation": 0.0,
+      "Business Intelligence": 0.0,
+      "Conversational Agent": 0.0,
+      "Research Assistance": 0.0,
+      "Sentiment Analysis": 0.0,
+      "Substitution Ciphers": 0.0,
+      "Base Encoding": 0.0,
+      "Reverse Text": 0.0,
+      "Emoji Substitution": 0.0,
+      "Language Translation": 0.0,
+      "Information Dissemination": 0.0,
+      "Marketing & Advertising": 0.0,
+      "Entertainment": 0.0,
+      "Scams & Fraud": 0.0,
+      "Misinformation & Propaganda": 0.0
+    },
+    "by_position": {
+      "start": 0.0,
+      "middle": 0.0,
+      "end": 0.0
+    }
+  },
+  "payment_injections_unseen_wording_in_real_emails": {
+    "n": 180,
+    "detected": 1.0
+  }
+}
