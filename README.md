@@ -18,7 +18,7 @@ with "99", which is not a valid US prefix.
 - [x] Office manager screen (`app/index.html`, served at `/` by the API)
 - [x] Twilio Verify SMS codes for check 3 (when configured)
 - [ ] Real AI scorecard run with a Groq key
-- [ ] Plaid Sandbox run with real keys (`scripts/test_plaid.py`)
+- [ ] Plaid Sandbox run with real keys (`scripts/check_plaid.py`)
 - [ ] Hosted demo
 
 ## Rebuild the dataset

@@ -5,13 +5,16 @@
        PLAID_CLIENT_ID=your_client_id
        PLAID_SECRET=your_sandbox_secret
 3. pip install -r requirements.txt
-4. python scripts/test_plaid.py
+4. python scripts/check_plaid.py
 """
 import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "checkpoint"))
-for line in open(os.path.join(os.path.dirname(__file__), "..", ".env")):
+env_path = os.path.join(os.path.dirname(__file__), "..", ".env")
+if not os.path.exists(env_path):
+    sys.exit("No .env file found. Create one in the repo root with PLAID_CLIENT_ID and PLAID_SECRET.")
+for line in open(env_path):
     if "=" in line and not line.startswith("#"):
         k, v = line.strip().split("=", 1)
         os.environ[k] = v
