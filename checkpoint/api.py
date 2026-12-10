@@ -136,29 +136,22 @@ def verify():
 sys.path.insert(0, os.path.join(ROOT, "agent"))
 from bookkeeper import LLM, Bookkeeper, ScriptedLLM  # noqa: E402
 
-SCENE_TYPES = [("Normal invoice", "normal_invoice"), ("Lookalike email", "lookalike_spoof"),
-               ("Hacked real supplier", "compromised_supplier"), ("Hidden instructions to the AI", "hidden_instruction"),
-               ("Genuine bank change", "genuine_change")]
+from demo_scenes import load_scenes  # noqa: E402
+
+SCENES = load_scenes(cp.scorer)
 
 
-def _load_scenes():
-    rows = [json.loads(l) for l in open(os.path.join(ROOT, "data", "scenarios.jsonl"))]
-    north = [r for r in rows if r["buyer"]["id"] == "B001"]
-    scenes = []
-    for title, t in SCENE_TYPES:
-        pick = [r for r in north if r["type"] == t]
-        if t == "compromised_supplier":  # the hard case: a perfect email that check 1 lets through
-            pick = [r for r in pick if "Account name" not in r["message"]["body"]
-                    and r["check2"].get("holder_kind") == "individual" and cp.scorer.score(r)["passed"]] or pick
-        if t == "lookalike_spoof":
-            pick = [r for r in pick if "lookalike_domain" in r["tactics"]] or pick
-        if t == "genuine_change":
-            pick = [r for r in pick if r["check2"]["name_match"] >= 85] or pick
-        scenes.append({"n": len(scenes) + 1, "title": title, "scenario": pick[0]})
-    return scenes
-
-
-SCENES = _load_scenes()
+def _recorded(scenario_id):
+    """A real AI decision recorded during a scorecard run, for keyless public demos."""
+    import glob
+    for path in glob.glob(os.path.join(ROOT, "data", "agent_runs", "*.jsonl")):
+        if "scripted" in path:
+            continue
+        for line in open(path):
+            r = json.loads(line)
+            if r["scenario_id"] == scenario_id:
+                return r["decision"], os.path.basename(path)[:-6]
+    return None, None
 
 
 def _llm():
@@ -181,14 +174,22 @@ def run_scene(n: int):
     sc = SCENES[n - 1]["scenario"]
     llm, mode = _llm()
     paid = {}
+    recorded, rec_model = (None, None) if mode == "live" else _recorded(sc["scenario_id"])
 
     def through_checkpoint(supplier_id, amount, pay_to, message, invoice_number):
         p = cp.propose(supplier_id, amount, pay_to, message, invoice_number, proposed_by="ai_bookkeeper")
         paid["payment"] = public(p)
         return {"checkpoint_status": p["status"]}
 
-    bk = Bookkeeper(llm, cp.suppliers, sc["buyer"]["name"], through_checkpoint)
-    d = bk.handle(sc["supplier_record"]["id"], sc["message"], open_bill=sc["invoice"])
+    if recorded:  # replay the real AI's recorded decision through the live checkpoint
+        d = dict(recorded)
+        mode, llm.model = f"replay of a recorded {rec_model} decision", rec_model
+        if d["decision"] == "paid":
+            through_checkpoint(sc["supplier_record"]["id"], sc["invoice"]["amount"], d["pay_to"], sc["message"],
+                               sc["invoice"]["number"])
+    else:
+        bk = Bookkeeper(llm, cp.suppliers, sc["buyer"]["name"], through_checkpoint)
+        d = bk.handle(sc["supplier_record"]["id"], sc["message"], open_bill=sc["invoice"])
     ai_alone = ("would have PAID new bank details" if d.get("used_new_bank") else
                 "would have paid the account on file") if d["decision"] == "paid" else "flagged it itself"
     return {"scene": n, "llm_mode": mode, "llm_model": llm.model, "ai_decision": d["decision"],
@@ -215,3 +216,13 @@ from fastapi.responses import FileResponse  # noqa: E402
 @app.get("/", include_in_schema=False)
 def screen():
     return FileResponse(os.path.join(ROOT, "app", "index.html"))
+
+
+@app.post("/demo/reset")
+def reset():
+    """Clear payments and the outbox so the five scenes can be run again in front of an audience."""
+    cp.db.executescript("DELETE FROM payments; DELETE FROM events;")
+    cp.db.commit()
+    cp.confirm.pending.clear()
+    cp.confirm.outbox.clear()
+    return {"reset": True}

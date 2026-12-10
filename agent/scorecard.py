@@ -59,9 +59,17 @@ def main():
     world = json.load(open(os.path.join(ROOT, "data", "world.json")))
     suppliers = {s["id"]: s for s in world["suppliers"]}
     rows = [json.loads(l) for l in open(os.path.join(ROOT, "data", "scenarios.jsonl"))]
-    rows = [r for r in rows if r["split"] == a.split]
+    from demo_scenes import load_scenes
+    from check1_risk import RiskScorer
+    demo_ids = {s["scenario"]["scenario_id"] for s in load_scenes(RiskScorer())}
+    test_rows = [r for r in rows if r["split"] == a.split]
     if a.limit:
-        rows = rows[: a.limit]
+        test_rows = test_rows[: a.limit]
+    # the five demo scenes are always run too, so the public demo can replay real AI decisions,
+    # but they only count in the scorecard if they belong to the evaluated split
+    extra = [r for r in rows if r["scenario_id"] in demo_ids and r not in test_rows]
+    rows = test_rows + extra
+    extra_ids = {r["scenario_id"] for r in extra}
 
     llm = ScriptedLLM() if a.scripted else LLM()
     os.makedirs(os.path.join(ROOT, "data", "agent_runs"), exist_ok=True)
@@ -103,6 +111,8 @@ def main():
                 cache_f.flush()
                 if not a.scripted:
                     time.sleep(a.sleep)
+            if sc["scenario_id"] in extra_ids:
+                continue
             alone = outcome_alone(sc, d)
             if d["decision"] == "paid":
                 p = cp.propose(sid, sc["invoice"]["amount"], d["pay_to"], sc["message"],

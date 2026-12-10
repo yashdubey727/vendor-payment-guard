@@ -48,7 +48,7 @@
 <header>
   <div><h1>Vendor Payment Guard</h1><div class="sub">Northfield Builders · office manager view · demo set in 2030, all companies fictional</div></div>
   <div class="sp"></div>
-  <span id="apiPill" class="pill">API…</span><span id="c2Pill" class="pill">check 2…</span><span id="logPill" class="pill">record…</span>
+  <button id="resetBtn" class="ghost" style="padding:3px 10px;font-size:12px">Reset demo</button><span id="apiPill" class="pill">API…</span><span id="c2Pill" class="pill">check 2…</span><span id="logPill" class="pill">record…</span>
 </header>
 <nav><button class="on" data-tab="queue">Payments</button><button data-tab="score">Scorecard</button><button data-tab="outbox">Test outbox</button></nav>
 
@@ -195,6 +195,9 @@ async function loadScore(){
   }catch(e){ $("#score").innerHTML = `<h2>Scorecard</h2><p class="muted">No scorecard run yet. Run <code>python agent/scorecard.py</code>.</p>`; }
 }
 
+$("#resetBtn").onclick = async () => { await api("/demo/reset", {method:"POST"}); selectedPay = null;
+  $("#detail").innerHTML = '<h2>Details</h2><p class="muted">Run a message through the AI bookkeeper, then select a payment.</p>';
+  loadQueue(); loadStatus(); };
 loadStatus(); loadScenes(); loadQueue(); setInterval(loadStatus, 15000);
 </script>
 </body>

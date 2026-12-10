@@ -1,0 +1,12 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: vendor-payment-guard
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: AUTO_BLOCK
+        value: "1"
+      # Optional secrets, set in the Render dashboard (never commit them):
+      # PLAID_CLIENT_ID, PLAID_SECRET, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_VERIFY_SID, DEMO_PHONE
