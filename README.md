@@ -64,3 +64,16 @@ on-screen outbox, and the bookkeeper uses a scripted test stand-in that is never
 
 ## Scorecard
     python agent/scorecard.py --split test
+
+No Groq account? Run a local model with [Ollama](https://ollama.com) instead:
+
+    ollama pull llama3.1
+    LLM_BASE_URL=http://localhost:11434/v1 LLM_API_KEY=ollama LLM_MODEL=llama3.1 python agent/scorecard.py
+
+## Tests
+    pytest -q
+
+## More
+- [Model card](docs/MODEL_CARD.md): models compared, thresholds, results by fraud type, limitations
+- [Dataset card](docs/DATASET_CARD.md): how the scenarios were built and what they can and cannot show
+- Outside-data tests: `eval/bipia_eval.py` (Microsoft BIPIA), `eval/enron_eval.py` (real business email)
