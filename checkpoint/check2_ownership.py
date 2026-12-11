@@ -44,6 +44,7 @@ class PlaidSandbox:
         self.http = httpx.Client(timeout=30)
         self.auth = {"client_id": client_id, "secret": secret}
         self.institution_id = institution_id
+        self._cache = {}  # (owner, supplier name) -> Plaid's answer; creating a Sandbox item takes ~2.5 s
 
     def _post(self, path, body):
         r = self.http.post(self.BASE + path, json={**self.auth, **body})
@@ -53,6 +54,9 @@ class PlaidSandbox:
         return data
 
     def verify(self, account_holder, supplier_legal_name, supplier_trade_name=None):
+        key = (account_holder, supplier_legal_name)
+        if key in self._cache:  # same names, same Plaid answer: reuse it (errors are never cached)
+            return dict(self._cache[key])
         # 1. A test bank account owned by `account_holder` (what the supplier's bank would report).
         config = {"override_accounts": [{
             "type": "depository", "subtype": "checking", "starting_balance": 10000,
@@ -69,15 +73,23 @@ class PlaidSandbox:
         score = (acct.get("legal_name") or {}).get("score")
         if score is None:
             raise RuntimeError("Plaid returned no legal_name score")
-        return {"provider": self.name, "name_match": int(score), "account_open": True,
-                "passed": score >= PASS_SCORE, "account_holder_seen": account_holder,
-                "plaid_flags": {k: v for k, v in (acct.get("legal_name") or {}).items() if k != "score"}}
+        out = {"provider": self.name, "name_match": int(score), "account_open": True,
+               "passed": score >= PASS_SCORE, "account_holder_seen": account_holder,
+               "plaid_flags": {k: v for k, v in (acct.get("legal_name") or {}).items() if k != "score"}}
+        self._cache[key] = out
+        return dict(out)
+
+
+_PLAID = {}
 
 
 def get_provider():
+    """One Plaid client per set of keys, so the connection and the answer cache are reused."""
     cid, secret = os.getenv("PLAID_CLIENT_ID"), os.getenv("PLAID_SECRET")
     if cid and secret:
-        return PlaidSandbox(cid, secret)
+        if (cid, secret) not in _PLAID:
+            _PLAID[(cid, secret)] = PlaidSandbox(cid, secret)
+        return _PLAID[(cid, secret)]
     return StandIn()
 
 

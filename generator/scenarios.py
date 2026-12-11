@@ -10,7 +10,6 @@ phrase banks. Warning signs (urgency, secrecy, "don't call") appear in both clas
 different rates, so a model cannot win by memorising wording alone.
 """
 import random
-import string
 from datetime import date, timedelta
 
 from world import BANKS, FIRST, LAST, fake_account, fake_routing, slug

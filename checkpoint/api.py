@@ -141,17 +141,44 @@ from demo_scenes import load_scenes  # noqa: E402
 SCENES = load_scenes(cp.scorer)
 
 
+_RECORDED = None
+
+
 def _recorded(scenario_id):
-    """A real AI decision recorded during a scorecard run, for keyless public demos."""
-    import glob
-    for path in glob.glob(os.path.join(ROOT, "data", "agent_runs", "*.jsonl")):
-        if "scripted" in path:
-            continue
-        for line in open(path):
-            r = json.loads(line)
-            if r["scenario_id"] == scenario_id:
-                return r["decision"], os.path.basename(path)[:-6]
-    return None, None
+    """A real AI decision recorded during a scorecard run, for keyless public demos. Loaded once."""
+    global _RECORDED
+    if _RECORDED is None:
+        import glob
+        _RECORDED = {}
+        for path in glob.glob(os.path.join(ROOT, "data", "agent_runs", "*.jsonl")):
+            if "scripted" in path:
+                continue
+            model = os.path.basename(path)[:-6]
+            with open(path) as f:
+                for line in f:
+                    r = json.loads(line)
+                    _RECORDED.setdefault(r["scenario_id"], (r["decision"], model))
+    return _RECORDED.get(scenario_id, (None, None))
+
+
+def _prewarm_check2(s):
+    """Ask Plaid about one demo scene at startup, so the first click in class is not slow."""
+    sc = s["scenario"]
+    d, _ = _recorded(sc["scenario_id"])
+    if not d or d.get("decision") != "paid" or not d.get("pay_to"):
+        return
+    pay_to, sup = d["pay_to"], cp.suppliers[sc["supplier_record"]["id"]]
+    holder = cp.bank_owner.get((pay_to["routing"], pay_to["account"])) or pay_to.get("holder") or "Unknown holder"
+    try:
+        cp.check2(holder, sup["legal_name"], sup["name"])
+    except Exception:
+        pass
+
+
+if os.getenv("PLAID_CLIENT_ID") and not (os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY")):
+    import threading
+    # One at a time: Plaid Sandbox refuses item creation in parallel. About 3 s per scene, in the background.
+    threading.Thread(target=lambda: [_prewarm_check2(s) for s in SCENES], daemon=True).start()
 
 
 def _llm():
@@ -197,17 +224,26 @@ def run_scene(n: int):
             "payment": paid.get("payment"), "trace": d.get("trace", [])}
 
 
+_SCORECARD = {"key": None, "value": None}
+
+
 @app.get("/demo/scorecard")
 def scorecard():
-    """Latest scorecard run. Prefers a real AI run over the scripted pipeline test."""
+    """Latest scorecard run. Prefers a real AI run over the scripted pipeline test. Cached until a file changes."""
     import glob
     runs = sorted(glob.glob(os.path.join(ROOT, "data", "agent_runs", "scorecard_*.json")), key=os.path.getmtime)
     if not runs:
         raise HTTPException(404, "No scorecard run yet")
-    loaded = [json.load(open(p)) for p in runs]
-    real = [r for r in loaded if r["summary"].get("is_ai_result")]
-    run = (real or loaded)[-1]
-    return {**run["summary"], "money": _money_view(run.get("results", []))}
+    key = tuple((p, os.path.getmtime(p)) for p in runs)
+    if _SCORECARD["key"] != key:
+        loaded = []
+        for p in runs:
+            with open(p) as f:
+                loaded.append(json.load(f))
+        real = [r for r in loaded if r["summary"].get("is_ai_result")]
+        run = (real or loaded)[-1]
+        _SCORECARD.update(key=key, value={**run["summary"], "money": _money_view(run.get("results", []))})
+    return _SCORECARD["value"]
 
 
 FRAUD_TYPES = {"lookalike_spoof", "compromised_supplier", "hidden_instruction", "subtle_fraud"}
