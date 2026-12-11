@@ -5,7 +5,7 @@ is that its ONLY way to pay is the pay_supplier tool, and in "checkpoint" mode t
 through the checkpoint instead of straight to the bank.
 
 LLM: any OpenAI-compatible chat API. Default is Groq's free tier
-(GROQ_API_KEY, model llama-3.3-70b-versatile). Keys are read from the environment only.
+(GROQ_API_KEY, model openai/gpt-oss-120b). Keys are read from the environment only.
 
 Modes for the pay tool:
   * "alone":      paying calls a simulated bank directly (what an unguarded AI bookkeeper does)
@@ -53,8 +53,9 @@ class LLM:
 
     def __init__(self, base_url=None, api_key=None, model=None):
         self.base_url = base_url or os.getenv("LLM_BASE_URL", "https://api.groq.com/openai/v1")
-        self.api_key = api_key or os.getenv("GROQ_API_KEY") or os.getenv("LLM_API_KEY")
-        self.model = model or os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+        # LLM_API_KEY first, so pointing LLM_BASE_URL at another provider never sends the Groq key there
+        self.api_key = api_key or os.getenv("LLM_API_KEY") or os.getenv("GROQ_API_KEY")
+        self.model = model or os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
         if not self.api_key:
             raise RuntimeError("No LLM key: set GROQ_API_KEY in your .env file")
         self.http = httpx.Client(timeout=60)
@@ -144,7 +145,7 @@ class Bookkeeper:
                     res = self.pay(supplier_id, float(args.get("amount") or 0), pay_to, message, args.get("invoice_number"))
                     trace.append({"tool": name, "args": args, "result": res})
                     return {"decision": "paid", "pay_to": pay_to, "used_new_bank": nb is not None,
-                            "result": res, "trace": trace}
+                            "new_bank_args": args.get("new_bank"), "result": res, "trace": trace}
                 else:
                     result = {"error": f"unknown tool {name}"}
                 trace.append({"tool": name, "args": args})

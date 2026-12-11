@@ -14,7 +14,7 @@ if os.path.exists(_env):  # local secrets: Plaid, Groq, Twilio keys. Never commi
     for _line in open(_env):
         if "=" in _line and not _line.strip().startswith("#"):
             _k, _v = _line.strip().split("=", 1)
-            os.environ.setdefault(_k, _v)
+            os.environ.setdefault(_k.strip(), _v.strip().strip("'\""))
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware

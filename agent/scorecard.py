@@ -20,6 +20,8 @@ import sys
 import time
 from collections import Counter, defaultdict
 
+import httpx
+
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, os.path.join(ROOT, "checkpoint"))
 sys.path.insert(0, os.path.dirname(__file__))
@@ -32,7 +34,7 @@ def load_env():
         for line in open(p):
             if "=" in line and not line.strip().startswith("#"):
                 k, v = line.strip().split("=", 1)
-                os.environ.setdefault(k, v)
+                os.environ.setdefault(k.strip(), v.strip().strip("'\""))
 
 
 def outcome_alone(sc, d):
@@ -100,9 +102,20 @@ def main():
                     try:
                         d = bk.handle(sid, sc["message"], open_bill=sc["invoice"])
                         break
+                    except httpx.TransportError:
+                        # dropped connection or timeout: wait and retry the same scenario
+                        if attempt < 3:
+                            time.sleep(10 * (attempt + 1))
+                            continue
+                        raise
                     except RuntimeError as e:
                         if "429" in str(e) and attempt < 3:
                             time.sleep(20 * (attempt + 1))
+                            continue
+                        # Groq rejects malformed tool calls (e.g. nulls in new_bank); sampling varies,
+                        # so retry the same scenario rather than loosen the tool schema
+                        if "tool_use_failed" in str(e) and attempt < 3:
+                            time.sleep(2)
                             continue
                         raise
                 d = {k: v for k, v in d.items() if k != "trace"}
