@@ -20,6 +20,7 @@ three checks pass. Working model due Thursday, December 10, 2026, 11:59 pm ET.
 - `scripts/check_plaid.py`: run check 2 against Plaid Sandbox
 - `docs/`: model card, dataset card
 - `tests/`: `pytest -q`, 9 tests on the checkpoint's guarantees
+- `.claude/skills/ui-ux-pro-max/`: third-party UI/UX design skill (MIT, nextlevelbuilder/ui-ux-pro-max-skill v2.15.0). Use it for screen design work: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "<query>" --design-system`
 
 ## Setup on Yash's Mac
 Python 3.15 in `.venv` (`source .venv/bin/activate`). Homebrew installed; `libomp` installed for XGBoost.
