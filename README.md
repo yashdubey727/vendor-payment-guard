@@ -79,7 +79,11 @@ Plaid's Sandbox to create a test bank account whose owner is the name given in t
 the supplier's legal name on file. This exercises Plaid's real API flow and its real name-matching,
 and returns Plaid's real score (genuine names 100, a personal mule account 0, a similar-sounding
 company 50). It does not show that any account exists or who really owns it: in Sandbox we choose
-the owner name. In production the owner name would come from the supplier's actual bank.
+the owner name. Plaid does not hold every account's details: in production the supplier would be
+sent a link (Plaid Link) to sign in to the bank that holds the new account, and Plaid would read the
+owner name from that bank with the supplier's consent. If the supplier does not link the account, the
+check cannot pass. Other options for this check: bank-run payee name checks (UK Confirmation of
+Payee, EU Verification of Payee) or US account-validation services.
 
 ## Run it locally
 Needs Python 3.11 or newer. On a Mac, XGBoost also needs OpenMP: `brew install libomp`.
