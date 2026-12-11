@@ -29,14 +29,14 @@ Python 3.15 in `.venv` (`source .venv/bin/activate`). Homebrew installed; `libom
 - Hacked suppliers: 100% flagged when the email states the new holder name, 19.4% when it does not
 - Full checkpoint, offline with simulated checks 2 and 3: 0 frauds released; 79% of genuine changes released automatically
 - BIPIA: 0% false alarms on clean emails; 100% of held-out payment injections caught; 0% of generic attacks (not targeted)
+- Real AI scorecard (`openai/gpt-oss-120b` on Groq, all 537): AI alone paid 122 of 274 frauds ($1,142,466.38); with the checkpoint 0 released (108 blocked, 14 held); 56 of 74 AI-approved genuine changes auto-released; AI flags 40% of genuine changes
+- Plaid Sandbox: 5 of 5 cases correct locally; hosted demo uses Plaid for check 2
 
 ## Next steps, in order
-1. Real AI scorecard: `GROQ_API_KEY` in `.env`, then `python agent/scorecard.py --split test --limit 10`, then the full run; commit `data/agent_runs/` (not the scripted files)
-2. Deploy on Render: New, then Blueprint, pick this repo (`render.yaml`, `Dockerfile`)
-3. Plaid: keys in `.env`, run `python scripts/check_plaid.py`
-4. Enron: download the corpus, run `python eval/enron_eval.py /path/to/maildir`
-5. Twilio Verify trial: keys plus `DEMO_PHONE` in `.env` and in Render
-6. Put final numbers in README, `docs/MODEL_CARD.md` and the PRD; record a 2-minute backup video
+Done: real AI scorecard, Render deploy (https://vendor-payment-guard.onrender.com/), Plaid Sandbox.
+1. Record a 2-minute backup video; put final numbers in the PRD
+2. Optional: rotate the Plaid Sandbox secret (it appeared in a chat); update `.env` and Render
+3. Not done, for later: Enron false-alarm test, Twilio Verify on the hosted demo
 
 ## Commit attribution
 End commit messages with:

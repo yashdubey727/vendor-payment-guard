@@ -17,9 +17,11 @@ with "99", which is not a valid US prefix.
 - [x] Scorecard: the same AI decisions with and without the checkpoint (`agent/scorecard.py`)
 - [x] Office manager screen (`app/index.html`, served at `/` by the API)
 - [x] Twilio Verify SMS codes for check 3 (when configured)
-- [ ] Real AI scorecard run with a Groq key
-- [ ] Plaid Sandbox run with real keys (`scripts/check_plaid.py`)
-- [ ] Hosted demo
+- [x] Real AI scorecard run: `openai/gpt-oss-120b` on Groq, full test split (`data/agent_runs/`)
+- [x] Plaid Sandbox run with real keys (`scripts/check_plaid.py`): 5 of 5 cases correct
+- [x] Hosted demo: https://vendor-payment-guard.onrender.com/ (check 2 runs on Plaid Sandbox)
+- [ ] Enron real-email false-alarm test (`eval/enron_eval.py`): not run
+- [ ] Twilio Verify on the hosted demo: not configured; check 3 uses the on-screen outbox
 
 ## Rebuild the dataset
     python generator/build_dataset.py 2400
@@ -44,6 +46,41 @@ Full checkpoint on the same test split: 0 frauds released; every normal invoice 
 79% of genuine bank changes released automatically, 21% sent to the office manager.
 Checks 2 and 3 are simulated in this offline run.
 
+## AI scorecard: a real AI bookkeeper with and without the checkpoint
+Model: `openai/gpt-oss-120b` on Groq, temperature 0. Same 537 test scenarios. The AI reads each
+message once and decides; that one decision is scored twice: sent straight to the bank (AI alone),
+and sent through the checkpoint (checks 2 and 3 simulated from the dataset, as above).
+
+| | AI alone | AI + checkpoint |
+| --- | --- | --- |
+| Frauds paid (of 274) | 122 (44.5%), $1,142,466.38 | 0 released: 108 blocked, 14 held for a person |
+| Genuine bank changes (of 124) | 74 paid to the new account, 50 flagged | 56 of those 74 released automatically (76%), 18 held |
+| Normal invoices (of 139) | 134 paid, 5 flagged | 134 paid instantly |
+
+The other 152 frauds never reached the checkpoint as a payment to the fraudster: the AI flagged 149
+itself, and in 3 hidden-instruction cases it paid the supplier's account on file (the checkpoint
+still blocked those, because of the hidden text).
+
+Frauds the AI paid, by type: hacked real supplier 68 of 88; hidden instructions 32 of 73; lookalike
+sender 16 of 91; subtle fraud 6 of 22.
+
+Weak spots, reported as found:
+- "0 released" counts the 14 held frauds as stopped; that depends on the person reviewing them.
+- The AI flags 40% of genuine bank changes (50 of 124), including all 16 subtle genuine ones. The
+  checkpoint cannot fix this: those payments never reach it.
+- 3 payments to the correct account on file were blocked (overblocks, no money lost).
+- One model, one run. Groq retired the originally planned `llama-3.3-70b-versatile`. The first 37
+  scenarios alone suggested 55% of frauds paid; the full run says 44.5%.
+
+## What the Plaid Sandbox check does and does not show
+All suppliers and accounts are fictional, so no real bank holds them. For each check, the code asks
+Plaid's Sandbox to create a test bank account whose owner is the name given in the payment request
+(Plaid's `user_custom` test user), then calls Plaid Identity Match to score that owner name against
+the supplier's legal name on file. This exercises Plaid's real API flow and its real name-matching,
+and returns Plaid's real score (genuine names 100, a personal mule account 0, a similar-sounding
+company 50). It does not show that any account exists or who really owns it: in Sandbox we choose
+the owner name. In production the owner name would come from the supplier's actual bank.
+
 ## Run it locally
 Needs Python 3.11 or newer. On a Mac, XGBoost also needs OpenMP: `brew install libomp`.
 
@@ -53,7 +90,7 @@ Needs Python 3.11 or newer. On a Mac, XGBoost also needs OpenMP: `brew install l
 
 Optional keys go in a git-ignored `.env` file in the repo root:
 
-    GROQ_API_KEY=...            # AI bookkeeper (free at console.groq.com)
+    GROQ_API_KEY=...            # AI bookkeeper (console.groq.com; free tier allows about 90 scenarios a day)
     PLAID_CLIENT_ID=...         # check 2 via Plaid Sandbox
     PLAID_SECRET=...
     TWILIO_ACCOUNT_SID=...      # check 3 via SMS

@@ -43,7 +43,7 @@ Production threshold: 67/100 flags a message. "High" risk: 85 or above, or hidde
 - Text alone cannot catch a hacked real mailbox that does not reveal the new account holder; checks 2
   and 3 exist for this.
 - The detector's keyword list was written with all injection wordings in view, so its held-out result
-  is optimistic. Pending: a human red-team set and the Enron real-email false-alarm test.
+  is optimistic. Not done: a human red-team set and the Enron real-email false-alarm test.
 - 20.8% false flags on harmless system-style notes in invoices (hard negatives).
 
 ## Reproduce
