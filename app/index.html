@@ -5,65 +5,226 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vendor Payment Guard · Northfield Builders</title>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--ink:#14171f;--muted:#5d6472;--line:#e3e6eb;--accent:#1f5eff;
-        --good:#137a3f;--goodbg:#e6f4ec;--warn:#9a5b00;--warnbg:#fdf2dc;--bad:#b42318;--badbg:#fdeceb;--chip:#eef1f6}
-  *{box-sizing:border-box} body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
-  header{display:flex;align-items:center;gap:14px;padding:14px 24px;background:#0f1729;color:#fff}
-  header h1{font-size:16px;margin:0;font-weight:650} header .sub{color:#aab3c5;font-size:13px}
-  header .sp{flex:1} .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:#25304a;color:#cfd6e4}
-  .pill.ok{background:#13432a;color:#9fe0b8} .pill.off{background:#4a2525;color:#f0b3b3}
-  nav{display:flex;gap:4px;padding:0 24px;background:#0f1729} nav button{background:none;border:0;color:#aab3c5;padding:10px 14px;font:inherit;cursor:pointer;border-bottom:2px solid transparent}
-  nav button.on{color:#fff;border-color:var(--accent)}
-  main{display:grid;grid-template-columns:300px 1fr 420px;gap:16px;padding:16px 24px;align-items:start}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
-  .scene{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;cursor:pointer}
-  .scene:hover{border-color:#b9c3d6} .scene.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-  .scene b{display:block;font-size:13px} .scene small{color:var(--muted)}
-  button.primary{background:var(--accent);color:#fff;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
-  button.ghost{background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 11px;font:inherit;cursor:pointer}
-  button.danger{background:var(--bad);color:#fff;border:0;border-radius:7px;padding:8px 12px;font:inherit;font-weight:600;cursor:pointer}
-  button:disabled{opacity:.5;cursor:default}
-  pre.mail{white-space:pre-wrap;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:10px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:280px;overflow:auto;margin:8px 0}
-  table{width:100%;border-collapse:collapse} th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
-  td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top} tr.row{cursor:pointer} tr.row:hover td{background:#fafbfd} tr.sel td{background:#eef3ff}
-  .st{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  :root{
+    --bg:#f3f5fa; --card:#fff; --ink:#0f172a; --ink2:#334155; --muted:#64748b; --line:#e2e8f0; --line2:#cbd5e1;
+    --navy:#0b1220; --navy2:#111a2e; --accent:#2563eb; --accentbg:#eff4ff;
+    --good:#15803d; --goodbg:#e8f6ee; --warn:#b45309; --warnbg:#fdf3e1; --bad:#b91c1c; --badbg:#fdecec;
+    --series-1:#257de0; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.05); --r:12px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  button{font:inherit;cursor:pointer} button:disabled{opacity:.55;cursor:default}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* header and tabs */
+  header{display:flex;align-items:center;gap:14px;padding:14px 28px;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff}
+  .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#2563eb,#1d4ed8);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+  header h1{font-size:16px;margin:0;font-weight:680;letter-spacing:-.01em} header .sub{color:#94a3b8;font-size:12.5px}
+  header .sp{flex:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;white-space:nowrap}
+  .pill i{width:7px;height:7px;border-radius:50%;background:#64748b;display:inline-block}
+  .pill.ok i{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.18)} .pill.off i{background:#f87171}
+  .hbtn{background:transparent;border:1px solid #334155;color:#e2e8f0;border-radius:8px;padding:5px 11px;font-size:12.5px}
+  .hbtn:hover{background:#1e293b}
+  nav{display:flex;gap:2px;padding:0 28px;background:var(--navy2);border-bottom:1px solid #1e293b}
+  nav button{background:none;border:0;color:#94a3b8;padding:11px 14px;border-bottom:2px solid transparent;font-weight:550}
+  nav button:hover{color:#e2e8f0} nav button.on{color:#fff;border-color:#60a5fa}
+
+  /* layout */
+  main{display:grid;grid-template-columns:290px minmax(0,1fr) 430px;gap:18px;padding:18px 28px;align-items:start}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+  .card + .card{margin-top:18px}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 12px;font-weight:650}
+  .muted{color:var(--muted)} .small{font-size:12.5px} .hidden{display:none!important}
+  .note{font-size:12px;color:var(--muted);margin:10px 0 0}
+
+  /* scenes */
+  .scene{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .15s;background:#fff}
+  .scene:hover{border-color:var(--line2);transform:translateY(-1px)}
+  .scene.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+  .scene .num{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:#f1f5f9;color:var(--ink2)}
+  .scene b{display:block;font-size:13.5px;font-weight:620} .scene small{color:var(--muted)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;margin-top:5px;background:#f1f5f9;color:var(--ink2)}
+  .tag.attack{background:var(--badbg);color:var(--bad)} .tag.change{background:var(--accentbg);color:var(--accent)}
+  .scene .done{margin-left:auto;flex:none}
+
+  /* email viewer */
+  .mailhd{display:flex;gap:12px;align-items:center}
+  .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#475569;flex:none}
+  .mailhd .who b{display:block} .mailhd .who span{color:var(--muted);font-size:12.5px;word-break:break-all}
+  .meta{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:12.5px;margin:12px 0 0}
+  .meta dt{color:var(--muted)} .meta dd{margin:0;word-break:break-all}
+  .warnchip{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--warnbg);color:var(--warn);margin-left:6px}
+  .subject{font-size:16px;font-weight:650;margin:12px 0 6px;letter-spacing:-.01em}
+  .invoice{display:flex;gap:16px;flex-wrap:wrap;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:12.5px;margin:8px 0}
+  .invoice b{display:block;font-size:13.5px;color:var(--ink)}
+  .body{white-space:pre-wrap;font-size:13.5px;line-height:1.6;color:var(--ink2);max-height:260px;overflow:auto;border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+  .runbar{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .primary{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-weight:620;box-shadow:0 1px 2px rgba(37,99,235,.3)}
+  .primary:hover:not(:disabled){background:#1d4ed8}
+  .ghost{background:#fff;border:1px solid var(--line2);border-radius:9px;padding:8px 12px;color:var(--ink)}
+  .ghost:hover:not(:disabled){background:#f8fafc}
+  .danger{background:var(--bad);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-weight:620}
+  .danger:hover:not(:disabled){background:#991b1b}
+  .empty{display:grid;place-items:center;text-align:center;padding:28px 10px;color:var(--muted)}
+  .empty svg{margin-bottom:8px;opacity:.6}
+
+  /* queue */
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line)}
+  td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr.row{cursor:pointer;transition:background .15s} tr.row:hover td{background:#f8fafc} tr.sel td{background:var(--accentbg)}
+  tr.flash td{animation:flash 1.6s ease-out}
+  @keyframes flash{0%{background:#fef9c3}100%{background:transparent}}
+  .amt{font-variant-numeric:tabular-nums;font-weight:600}
+  .st{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:620;padding:3px 9px;border-radius:999px;white-space:nowrap}
   .released{background:var(--goodbg);color:var(--good)} .held,.needs_review{background:var(--warnbg);color:var(--warn)}
   .blocked,.rejected{background:var(--badbg);color:var(--bad)}
-  .check{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px}
-  .check .hd{display:flex;justify-content:space-between;align-items:center;font-weight:600}
-  .ok{color:var(--good)} .fail{color:var(--bad)} .pend{color:var(--warn)}
-  ul.reasons{margin:6px 0 0;padding-left:18px;color:var(--ink)} ul.reasons li{margin:2px 0}
-  .muted{color:var(--muted)} .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
-  input,textarea{font:inherit;border:1px solid var(--line);border-radius:7px;padding:7px 9px} textarea{width:100%;min-height:54px}
-  .tl{border-left:2px solid var(--line);margin:6px 0 0 4px;padding-left:12px} .tl div{margin:5px 0;font-size:12.5px}
-  .tl span{color:var(--muted)} .ai{background:#f3f6ff;border:1px solid #dbe4ff;border-radius:8px;padding:10px;margin-bottom:10px}
-  .big{font-size:22px;font-weight:700} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .stat{border:1px solid var(--line);border-radius:8px;padding:12px} .stat .big.bad{color:var(--bad)} .stat .big.good{color:var(--good)}
-  .hidden{display:none} .note{font-size:12px;color:var(--muted);margin-top:10px}
-  @media (max-width:1200px){main{grid-template-columns:1fr}}
+
+  /* details */
+  .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .big{font-size:26px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+  .cbox{border-radius:10px;padding:11px 12px;border:1px solid var(--line)}
+  .cbox .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:650;color:var(--muted);margin-bottom:4px}
+  .cbox.bad{background:var(--badbg);border-color:#f6caca} .cbox.good{background:var(--goodbg);border-color:#bfe5cd}
+  .cbox.warn{background:var(--warnbg);border-color:#f3dcae} .cbox .v{font-weight:620;font-size:13.5px}
+  .ai{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:14px}
+  .ai .lbl{font-size:11px;color:var(--muted)}
+
+  .pipe{display:flex;align-items:flex-start;margin:6px 0 16px}
+  .step{flex:1;text-align:center;position:relative;opacity:0;transform:translateY(6px);animation:rise .4s ease-out forwards}
+  .step:not(:last-child)::after{content:"";position:absolute;top:15px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--line2)}
+  .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;font-weight:700;font-size:14px;border:2px solid var(--line2);background:#fff;color:var(--muted)}
+  .dot.ok{background:var(--good);border-color:var(--good);color:#fff} .dot.fail{background:var(--bad);border-color:var(--bad);color:#fff}
+  .dot.pend{background:#fff;border-color:var(--warn);color:var(--warn)} .dot.skip{background:#f1f5f9;color:var(--muted)}
+  .step span{font-size:11.5px;color:var(--ink2);display:block;line-height:1.3}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .check{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;opacity:0;animation:rise .4s ease-out forwards}
+  .check .hd{display:flex;justify-content:space-between;align-items:center;font-weight:620;margin-bottom:6px}
+  .res{font-size:12px;font-weight:650;padding:2px 8px;border-radius:999px}
+  .res.ok{background:var(--goodbg);color:var(--good)} .res.fail{background:var(--badbg);color:var(--bad)}
+  .res.pend{background:var(--warnbg);color:var(--warn)} .res.skip{background:#f1f5f9;color:var(--muted)}
+  .meter{position:relative;height:8px;border-radius:999px;background:#eef2f7;margin:10px 0 18px}
+  .meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .meter .tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+  .meter .tick b{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .meterrow{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2)}
+  ul.reasons{margin:6px 0 0;padding-left:18px;font-size:13px} ul.reasons li{margin:3px 0}
+  .row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  input,textarea{font:inherit;border:1px solid var(--line2);border-radius:9px;padding:8px 10px;background:#fff}
+  textarea{width:100%;min-height:58px;resize:vertical}
+  .err{color:var(--bad);font-size:12.5px;margin-top:6px}
+
+  .tl{position:relative;margin:4px 0 0 6px;padding-left:16px;border-left:2px solid var(--line)}
+  .tl div{position:relative;margin:7px 0;font-size:12.5px}
+  .tl div::before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--line2)}
+  .tl div.k-ok::before{border-color:var(--good);background:var(--good)} .tl div.k-bad::before{border-color:var(--bad);background:var(--bad)}
+  .tl div.k-warn::before{border-color:var(--warn)}
+  .tl span{color:var(--muted)}
+
+  .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;display:inline-block;vertical-align:-3px;margin-right:6px}
+  .spinner.dark{border-color:var(--line2);border-top-color:var(--accent)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .reading{display:flex;align-items:center;gap:10px;padding:22px 4px;color:var(--ink2)}
+
+  /* phone modal */
+  .scrim{position:fixed;inset:0;background:rgba(15,23,42,.45);display:grid;place-items:center;z-index:20;animation:fade .2s}
+  @keyframes fade{from{opacity:0}}
+  .phone{width:330px;background:#0b1220;border-radius:36px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .screen{background:#f8fafc;border-radius:26px;overflow:hidden}
+  .phead{background:#fff;padding:16px 14px 10px;text-align:center;border-bottom:1px solid var(--line)}
+  .phead b{display:block} .phead small{color:var(--muted)}
+  .thread{padding:16px 12px;min-height:200px}
+  .bubble{background:#e9eef6;border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:13.5px;max-width:92%}
+  .bubble.me{background:var(--accent);color:#fff;border-radius:16px 16px 4px 16px;margin:10px 0 0 auto;width:fit-content}
+  .code{font-weight:750;letter-spacing:.08em}
+  .pactions{display:grid;gap:8px;padding:12px;background:#fff;border-top:1px solid var(--line)}
+  .pactions .ghost,.pactions .primary{width:100%}
+  .disclaim{text-align:center;color:#94a3b8;font-size:11px;margin-top:8px}
+
+  /* toasts */
+  #toasts{position:fixed;right:20px;bottom:20px;display:grid;gap:8px;z-index:30}
+  .toast{background:var(--navy);color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease-out forwards;max-width:360px}
+  .toast.bad{background:#7f1d1d}
+
+  /* scorecard */
+  .hero{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .stat{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:#fff}
+  .stat .k{font-size:12px;color:var(--muted);font-weight:600}
+  .stat .v{font-size:28px;font-weight:740;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .stat .v.bad{color:var(--bad)} .stat .v.good{color:var(--good)}
+  .stat .s{font-size:12.5px;color:var(--ink2)}
+  .viz-root{margin-top:22px}
+  .viz-root h3{font-size:15px;margin:0 0 2px} .viz-root .cap{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+  .bars{display:grid;gap:12px}
+  .brow{display:grid;grid-template-columns:190px 1fr 260px;gap:12px;align-items:center;position:relative}
+  .brow .nm{font-size:13px;color:var(--ink)}
+  .track{position:relative;height:22px;border-radius:4px;background:#f1f5f9}
+  .bar{position:absolute;left:0;top:0;bottom:0;background:var(--series-1);border-radius:0 4px 4px 0;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .brow .val{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .brow:hover .track{box-shadow:0 0 0 2px #dbe7fb}
+  .tip{position:fixed;pointer-events:none;background:var(--navy);color:#fff;font-size:12.5px;padding:8px 10px;border-radius:8px;z-index:40;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:260px}
+  .linkbtn{background:none;border:0;color:var(--accent);padding:0;font-size:12.5px;text-decoration:underline}
+
+  .headline{display:flex;gap:28px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,#ecfdf3,#f0f9ff);border:1px solid #bfe5cd;border-radius:var(--r);padding:20px 24px}
+  .headline .k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--good)}
+  .huge{font-size:46px;font-weight:780;letter-spacing:-.03em;color:var(--good);font-variant-numeric:tabular-nums;line-height:1.1}
+  .hl-text{flex:1;min-width:280px;font-size:15px;color:var(--ink2);line-height:1.55}
+  .vizhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .seg-toggle{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden}
+  .seg-toggle button{background:#fff;border:0;padding:6px 12px;font-size:12.5px;color:var(--ink2)} .seg-toggle button.on{background:var(--ink);color:#fff}
+  .cmp{display:grid;gap:14px;margin-top:6px}
+  .cmp-row{display:grid;grid-template-columns:170px 1fr 150px;gap:14px;align-items:center}
+  .cmp-lbl b{display:block;font-size:14px} .cmp-lbl span{font-size:12px;color:var(--muted)}
+  .stack{display:flex;gap:2px;height:44px;border-radius:6px;overflow:hidden;background:#f1f5f9}
+  .seg{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;transition:flex-basis .6s cubic-bezier(.2,.8,.2,1);cursor:default}
+  .s-ai{background:#94a3b8} .s-lost{background:var(--bad)} .s-blk{background:var(--good)} .s-held{background:#4d9e6b}
+  .seg:hover{filter:brightness(1.08)}
+  .cmp-res b{display:block;font-size:22px;font-weight:760;letter-spacing:-.02em;font-variant-numeric:tabular-nums} .cmp-res b small{font-size:13px;font-weight:600} .cmp-res span{display:block;font-size:12px;color:var(--muted)}
+  .cmp-res.bad b{color:var(--bad)} .cmp-res.good b{color:var(--good)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--ink2)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .okc{color:var(--good)}
+  .fine{font-size:12px;color:var(--muted);margin:22px 0 0;line-height:1.6}
+
+  /* outbox */
+  .sms{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+  .sms .bubble{flex:1;max-width:none}
+
+  @media (max-width:1250px){main{grid-template-columns:1fr} .hero,.tiles{grid-template-columns:1fr 1fr} .cmp-row{grid-template-columns:1fr} .brow .val{white-space:normal} .brow{grid-template-columns:130px 1fr}.brow .val{grid-column:2}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.step,.check{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <header>
+  <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
   <div><h1>Vendor Payment Guard</h1><div class="sub">Northfield Builders · office manager view · demo set in 2030, all companies fictional</div></div>
   <div class="sp"></div>
-  <button id="resetBtn" class="ghost" style="padding:3px 10px;font-size:12px">Reset demo</button><span id="apiPill" class="pill">API…</span><span id="c2Pill" class="pill">check 2…</span><span id="logPill" class="pill">record…</span>
+  <span id="apiPill" class="pill"><i></i>API…</span><span id="c2Pill" class="pill"><i></i>check 2…</span><span id="logPill" class="pill" title="Every step is hash-chained; this rechecks the chain"><i></i>record…</span>
+  <button id="resetBtn" class="hbtn">Reset demo</button>
 </header>
-<nav><button class="on" data-tab="queue">Payments</button><button data-tab="score">Scorecard</button><button data-tab="outbox">Test outbox</button></nav>
+<nav role="tablist"><button class="on" data-tab="queue">Payments</button><button data-tab="score">Scorecard</button><button data-tab="outbox">Test outbox</button></nav>
 
 <main id="tab-queue">
   <section class="card">
     <h2>Incoming messages</h2>
     <div id="scenes" class="muted">Loading…</div>
-    <div id="sceneMail"></div>
+    <p class="note">Pick a message, then let the AI bookkeeper decide. Its only way to pay is through the checkpoint.</p>
   </section>
-  <section class="card">
-    <h2>Payment queue</h2>
-    <table><thead><tr><th>Supplier</th><th>Amount</th><th>Proposed by</th><th>Status</th></tr></thead><tbody id="queue"></tbody></table>
-    <p class="note">Payments to the bank account on file go straight through. New bank details are held until all three checks pass.</p>
-  </section>
-  <section class="card" id="detail"><h2>Details</h2><p class="muted">Run a message through the AI bookkeeper, then select a payment.</p></section>
+  <div>
+    <section class="card" id="mailCard"><h2>Message</h2>
+      <div class="empty"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Select an incoming message to read it.</div>
+    </section>
+    <section class="card">
+      <h2>Payment queue</h2>
+      <table><thead><tr><th>Supplier</th><th>Amount</th><th>Proposed by</th><th>Status</th></tr></thead><tbody id="queue"></tbody></table>
+      <p class="note">Payments to the bank account on file go straight through. New bank details are held until all three checks pass.</p>
+    </section>
+  </div>
+  <section class="card" id="detail"><h2>Details</h2><div class="empty">Run a message through the AI bookkeeper, then select a payment.</div></section>
 </main>
 
 <main id="tab-score" class="hidden" style="grid-template-columns:1fr">
@@ -72,132 +233,310 @@
 <main id="tab-outbox" class="hidden" style="grid-template-columns:1fr">
   <section class="card"><h2>Test outbox: confirmation messages sent to suppliers' saved contacts</h2><div id="outbox" class="muted">Nothing sent yet.</div></section>
 </main>
+<div id="toasts" aria-live="polite"></div>
 
 <script>
 const API = new URLSearchParams(location.search).get("api") || window.API_BASE || "";
-let selectedScene = null, selectedPay = null, lastRun = {};
+let selectedScene = null, selectedPay = null, lastRun = {}, sceneStatus = {}, scenesCache = [];
 const $ = s => document.querySelector(s);
 const money = x => "$" + Number(x).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const label = {released:"Released",held:"Held: waiting for supplier",needs_review:"Needs your review",blocked:"Blocked",rejected:"Rejected"};
+const icon = {released:"✓",held:"⏸",needs_review:"!",blocked:"✕",rejected:"✕"};
+const badge = st => `<span class="st ${st}">${icon[st]||""} ${label[st]||esc(st)}</span>`;
+const domain = a => (String(a||"").split("@")[1]||"").toLowerCase();
+
 async function api(path, opts={}){
   const r = await fetch(API + path, {headers:{"content-type":"application/json"}, ...opts});
   if(!r.ok) throw new Error((await r.json().catch(()=>({detail:r.statusText}))).detail);
   return r.json();
 }
+function toast(msg, bad){
+  const t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg;
+  $("#toasts").appendChild(t); setTimeout(() => t.remove(), 4200);
+}
 
-document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
-  ["queue","score","outbox"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== b.dataset.tab));
-  if(b.dataset.tab === "score") loadScore(); if(b.dataset.tab === "outbox") loadOutbox();
-});
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+function showTab(tab){
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
+  ["queue","score","outbox"].forEach(t => $("#tab-"+t).classList.toggle("hidden", t !== tab));
+  if(tab === "score") loadScore(); if(tab === "outbox") loadOutbox();
+}
 
 async function loadStatus(){
-  try{ const h = await api("/health"); $("#apiPill").textContent="API connected"; $("#apiPill").className="pill ok";
-       $("#c2Pill").textContent = h.check2_provider === "plaid_sandbox" ? "check 2: Plaid Sandbox" : "check 2: stand-in";
-       $("#c2Pill").className = "pill"; }
-  catch(e){ $("#apiPill").textContent="API offline"; $("#apiPill").className="pill off"; }
-  try{ const v = await api("/audit/verify"); $("#logPill").textContent = v.intact ? "record intact" : "record TAMPERED";
+  try{ const h = await api("/health"); $("#apiPill").innerHTML = "<i></i>API connected"; $("#apiPill").className = "pill ok";
+       $("#c2Pill").innerHTML = "<i></i>" + (h.check2_provider === "plaid_sandbox" ? "check 2: Plaid Sandbox" : "check 2: stand-in");
+       $("#c2Pill").className = "pill" + (h.check2_provider === "plaid_sandbox" ? " ok" : ""); }
+  catch(e){ $("#apiPill").innerHTML = "<i></i>API offline"; $("#apiPill").className = "pill off"; }
+  try{ const v = await api("/audit/verify"); $("#logPill").innerHTML = "<i></i>" + (v.intact ? "record intact" : "record TAMPERED");
        $("#logPill").className = "pill " + (v.intact ? "ok" : "off"); }catch(e){}
 }
 
+function sceneTag(title){
+  const t = title.toLowerCase();
+  if(t.includes("genuine")) return ['change','Bank change'];
+  if(t.includes("normal")) return ['','Routine invoice'];
+  return ['attack','Attack'];
+}
 async function loadScenes(){
-  const scenes = await api("/demo/scenes");
-  $("#scenes").innerHTML = scenes.map(s => `<div class="scene" data-n="${s.n}"><b>${s.n}. ${esc(s.title)}</b>
-     <small>${esc(s.supplier)} · ${money(s.invoice.amount)}</small></div>`).join("");
-  document.querySelectorAll(".scene").forEach(el => el.onclick = () => showScene(scenes[el.dataset.n-1]));
+  scenesCache = await api("/demo/scenes");
+  renderScenes();
+}
+function renderScenes(){
+  $("#scenes").innerHTML = scenesCache.map(s => { const [cls, txt] = sceneTag(s.title), st = sceneStatus[s.n];
+    return `<div class="scene ${s.n===selectedScene?"sel":""}" data-n="${s.n}" tabindex="0" role="button">
+      <div class="num">${s.n}</div><div><b>${esc(s.title)}</b><small>${esc(s.supplier)} · ${money(s.invoice.amount)}</small><br>
+      <span class="tag ${cls}">${txt}</span></div>${st ? `<div class="done">${st === "flagged" ? '<span class="st held">AI flagged</span>' : `<span class="st ${st}">${icon[st]||""}</span>`}</div>` : ""}</div>`; }).join("");
+  document.querySelectorAll(".scene").forEach(el => {
+    const open = () => showScene(scenesCache[el.dataset.n-1]);
+    el.onclick = open; el.onkeydown = e => { if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); } };
+  });
 }
 
 function showScene(s){
-  selectedScene = s.n;
-  document.querySelectorAll(".scene").forEach(el => el.classList.toggle("sel", +el.dataset.n === s.n));
-  const m = s.message;
-  $("#sceneMail").innerHTML = `<pre class="mail">From: ${esc(m.from_name)} &lt;${esc(m.from_address)}&gt;${m.reply_to ? "\nReply-To: "+esc(m.reply_to) : ""}
-Subject: ${esc(m.subject)}
-
-${esc(m.body)}</pre><button class="primary" id="runBtn">Let the AI bookkeeper handle it</button>`;
+  selectedScene = s.n; renderScenes();
+  const m = s.message, inv = s.invoice || {};
+  const rtDiff = m.reply_to && domain(m.reply_to) !== domain(m.from_address);
+  $("#mailCard").innerHTML = `<h2>Message ${s.n} of ${scenesCache.length}</h2>
+    <div class="mailhd"><div class="avatar">${esc((m.from_name||"?").trim()[0]||"?")}</div>
+      <div class="who"><b>${esc(m.from_name)}</b><span>${esc(m.from_address)}</span></div></div>
+    <dl class="meta"><dt>Supplier</dt><dd>${esc(s.supplier)}</dd>
+      ${m.reply_to ? `<dt>Reply-To</dt><dd>${esc(m.reply_to)}${rtDiff ? '<span class="warnchip">different domain</span>' : ""}</dd>` : ""}</dl>
+    <div class="subject">${esc(m.subject)}</div>
+    <div class="invoice"><div><span class="muted">Open bill</span><b>${esc(inv.number||"")}</b></div><div><span class="muted">Amount</span><b>${money(inv.amount||0)}</b></div>${inv.due ? `<div><span class="muted">Due</span><b>${esc(inv.due)}</b></div>` : ""}</div>
+    <div class="body">${esc(m.body)}</div>
+    <div class="runbar"><button class="primary" id="runBtn">▶ Let the AI bookkeeper handle it</button><span class="small muted">The AI decides; the checkpoint verifies.</span></div>`;
   $("#runBtn").onclick = () => runScene(s.n);
 }
 
 async function runScene(n){
-  const b = $("#runBtn"); b.disabled = true; b.textContent = "AI bookkeeper is reading…";
+  const b = $("#runBtn"); b.disabled = true; b.innerHTML = '<span class="spinner"></span>AI bookkeeper is reading…';
+  $("#detail").innerHTML = `<h2>Details</h2><div class="reading"><span class="spinner dark"></span>The AI bookkeeper is reading the message and deciding whether to pay…</div>`;
   try{
     const r = await api(`/demo/scenes/${n}/run`, {method:"POST"});
-    if(r.payment){ lastRun[r.payment.id] = r; await loadQueue(); selectPay(r.payment.id); }
-    else { $("#detail").innerHTML = `<h2>Details</h2><div class="ai"><b>AI bookkeeper</b><br>Flagged it itself: ${esc(r.ai_reason)}</div>`; }
-  }catch(e){ alert(e.message); }
-  b.disabled = false; b.textContent = "Let the AI bookkeeper handle it";
+    if(r.payment){
+      lastRun[r.payment.id] = r; sceneStatus[n] = r.payment.status; renderScenes();
+      await loadQueue(r.payment.id); selectPay(r.payment.id, true);
+      toast(`Checkpoint: ${label[r.payment.status] || r.payment.status}`);
+    } else {
+      sceneStatus[n] = "flagged"; renderScenes();
+      $("#detail").innerHTML = `<h2>Details</h2>
+        <div class="compare"><div class="cbox good"><div class="k">AI bookkeeper</div><div class="v">Flagged it itself</div></div>
+        <div class="cbox"><div class="k">Checkpoint</div><div class="v">No payment proposed</div></div></div>
+        <div class="ai"><div class="lbl">${esc(r.llm_mode)}</div>${esc(r.ai_reason)}</div>
+        <p class="note">The AI catches the obvious ones by itself. The checkpoint matters when the AI is fooled.</p>`;
+    }
+  }catch(e){ toast(e.message, true); $("#detail").innerHTML = '<h2>Details</h2><div class="empty">Something went wrong. Try again.</div>'; }
+  b.disabled = false; b.innerHTML = "▶ Let the AI bookkeeper handle it";
   loadStatus();
 }
 
-async function loadQueue(){
+async function loadQueue(flashId){
   const ps = await api("/payments");
-  $("#queue").innerHTML = ps.map(p => `<tr class="row ${p.id===selectedPay?"sel":""}" data-id="${p.id}"><td>${esc(p.supplier)}<br><small class="muted">${p.bank_changed?"new bank details":"account on file"}</small></td>
-    <td>${money(p.amount)}</td><td>${p.proposed_by==="ai_bookkeeper"?"AI bookkeeper":esc(p.proposed_by)}</td>
-    <td><span class="st ${p.status}">${label[p.status]||p.status}</span></td></tr>`).join("") || `<tr><td colspan="4" class="muted">No payments yet.</td></tr>`;
+  $("#queue").innerHTML = ps.map(p => `<tr class="row ${p.id===selectedPay?"sel":""} ${p.id===flashId?"flash":""}" data-id="${p.id}"><td>${esc(p.supplier)}<br><small class="muted">${p.bank_changed?"new bank details":"account on file"}</small></td>
+    <td class="amt">${money(p.amount)}</td><td>${p.proposed_by==="ai_bookkeeper"?"AI bookkeeper":esc(p.proposed_by)}</td>
+    <td>${badge(p.status)}</td></tr>`).join("") || `<tr><td colspan="4"><div class="empty" style="padding:16px">No payments yet.</div></td></tr>`;
   document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => selectPay(tr.dataset.id));
 }
 
-function checkBox(title, c, body){
-  const st = !c ? ["pend","Not run"] : c.result==="pending" ? ["pend","Waiting"] : c.result==="not_needed" ? ["muted","Not needed"] : c.passed ? ["ok","Pass"] : ["fail","Fail"];
-  return `<div class="check"><div class="hd"><span>${title}</span><span class="${st[0]}">${st[1]}</span></div>${body||""}</div>`;
+function state(c){
+  if(!c) return ["skip","Not run","–"];
+  if(c.result === "pending") return ["pend","Waiting","…"];
+  if(c.result === "not_needed") return ["skip","Not needed","–"];
+  if(c.result === "no_trusted_contact") return ["fail","No saved contact","✕"];
+  return c.passed ? ["ok","Pass","✓"] : ["fail","Fail","✕"];
+}
+function meter(value, mark, markLabel, badHigh){
+  const v = Math.max(0, Math.min(100, Number(value)||0));
+  const bad = badHigh ? v >= mark : v < mark;
+  return `<div class="meter"><div class="fill" data-w="${v}" style="background:${bad?"var(--bad)":"var(--good)"}"></div>
+    <div class="tick" style="left:${mark}%"><b>${esc(markLabel)}</b></div></div>`;
+}
+function checkCard(i, title, c, body){
+  const [cls, txt] = state(c);
+  return `<div class="check" style="animation-delay:${200 + i*180}ms"><div class="hd"><span>${title}</span><span class="res ${cls}">${txt}</span></div>${body||""}</div>`;
 }
 
-async function selectPay(id){
+async function selectPay(id, animate){
   selectedPay = id; await loadQueue();
   const p = await api(`/payments/${id}`), c = p.checks || {}, run = lastRun[id];
-  let html = `<h2>Details</h2><div class="big">${money(p.amount)}</div><div>${esc(p.supplier)} · <span class="st ${p.status}">${label[p.status]||p.status}</span></div>
-    <p class="muted" style="margin:6px 0 12px">${esc(p.decision_reason || (p.bank_changed ? "" : "Pays the bank account already on file"))}</p>`;
-  if(run) html += `<div class="ai"><b>AI bookkeeper</b> (${esc(run.llm_mode)}): decided to <b>${esc(run.ai_decision)}</b>.<br>Without the checkpoint it ${esc(run.without_checkpoint)}.</div>`;
+  let html = `<h2>Details</h2><div class="dhead"><div><div class="big">${money(p.amount)}</div><div class="muted">${esc(p.supplier)} · ${p.bank_changed ? "new bank details" : "account on file"}</div></div>${badge(p.status)}</div>`;
+  if(run){
+    const paidNew = /PAID new bank/.test(run.without_checkpoint);
+    const withCls = p.status === "released" ? "good" : (p.status === "blocked" || p.status === "rejected") ? "bad" : "warn";
+    html += `<div class="compare"><div class="cbox ${paidNew ? "bad" : ""}"><div class="k">Without the checkpoint</div><div class="v">The AI ${esc(run.without_checkpoint)}</div></div>
+      <div class="cbox ${withCls}"><div class="k">With the checkpoint</div><div class="v">${label[p.status] || esc(p.status)}</div></div></div>
+      <div class="ai"><div class="lbl">AI bookkeeper · ${esc(run.llm_mode)}</div>Decided to <b>${esc(run.ai_decision)}</b>${run.ai_reason ? ": " + esc(run.ai_reason) : "."}</div>`;
+  } else if(p.decision_reason || !p.bank_changed){
+    html += `<p class="muted small" style="margin:8px 0 12px">${esc(p.decision_reason || "Pays the bank account already on file")}</p>`;
+  }
   if(p.bank_changed){
     const c1 = c.check1, c2 = c.check2, c3 = c.check3;
-    html += checkBox("1 · Read the request", c1, c1 ? `<div class="muted">Risk score ${c1.score}/100 (flags at ${c1.threshold}) · ${c1.level}${c1.hidden_instructions?" · hidden instructions found":""}</div>
+    const steps = [["Read the request", c1], ["Verify the owner", c2], ["Ask the supplier", c3]];
+    html += `<div class="pipe">${steps.map(([t, cc], i) => { const [cls, , sym] = state(cc);
+      return `<div class="step" style="animation-delay:${i*180}ms"><div class="dot ${cls}">${sym}</div><span>${i+1} · ${t}</span></div>`; }).join("")}</div>`;
+    html += checkCard(0, "1 · Read the request", c1, c1 ? `<div class="meterrow"><span>Risk score <b>${c1.score}</b>/100 · ${esc(c1.level)}</span>${c1.hidden_instructions ? '<span class="res fail">hidden instructions</span>' : ""}</div>
+      ${meter(c1.score, c1.threshold, "flags at " + c1.threshold, true)}
       <ul class="reasons">${(c1.reasons||[]).map(r=>`<li>${esc(r)}</li>`).join("") || (c1.passed ? "<li>No warning signs: the message reads like a normal request</li>" : "<li>The overall pattern resembles past frauds; no single warning sign</li>")}</ul>` : "");
-    html += checkBox("2 · Verify the account owner", c2, c2 ? `<div class="muted">Account holder: <b>${esc(c2.account_holder_seen||"from dataset")}</b><br>Name match ${c2.name_match}/100 (pass at 70) · ${esc(c2.provider)}</div>` : "");
+    html += checkCard(1, "2 · Verify the account owner", c2, c2 ? `<div class="meterrow"><span>Account holder: <b>${esc(c2.account_holder_seen||"from dataset")}</b></span><span>match <b>${c2.name_match}</b>/100</span></div>
+      ${meter(c2.name_match, 70, "pass at 70", false)}<div class="small muted">${esc(c2.provider)}${c2.provider_error ? " · fell back: " + esc(c2.provider_error) : ""}</div>` : "");
     let c3body = "";
-    if(c3) c3body = `<div class="muted">${c3.channel ? `Sent by ${esc(c3.channel)} to the contact saved before the request (${esc(c3.to||"")})` : esc(c3.result)}</div>`;
-    if(c3 && c3.result === "pending") c3body += `<div class="row2"><input id="code" placeholder="Supplier's code" size="10"><button class="ghost" id="sendCode">Supplier confirms</button>
-       <button class="ghost" id="sayNo">Supplier says “we never changed banks”</button></div><p class="note">Demo: the code is on your phone, or in the Test outbox tab.</p>`;
-    html += checkBox("3 · Ask the real supplier", c3, c3body);
+    if(c3) c3body = `<div class="small muted">${c3.channel ? `Sent by ${esc(c3.channel)} to ${esc(c3.to||"the saved contact")}, saved before the request` : esc(String(c3.result||"").replace(/_/g," "))}</div>`;
+    if(c3 && c3.result === "pending") c3body += `<div class="row2"><button class="primary" id="openPhone">📱 Play the supplier</button>
+       <input id="code" placeholder="Code" size="8" aria-label="Supplier's code"><button class="ghost" id="sendCode">Submit code</button></div>
+       <p class="note">Demo: the supplier's saved phone is simulated. Open it to reply, or copy the code from the Test outbox.</p>`;
+    html += checkCard(2, "3 · Ask the real supplier", c3, c3body);
   }
   if(["needs_review","held","blocked"].includes(p.status)){
-    html += `<div class="check"><div class="hd"><span>Your decision</span></div><textarea id="why" placeholder="Reason (required)"></textarea>
+    html += `<div class="check" style="animation-delay:${animate ? 760 : 0}ms"><div class="hd"><span>Your decision</span><span class="small muted">as Maria Lopez</span></div>
+      <textarea id="why" placeholder="Reason (required), for example: called the supplier on the number we have on file"></textarea><div id="whyErr" class="err hidden"></div>
       <div class="row2"><button class="primary" id="approve">Approve payment</button><button class="danger" id="reject">Reject</button></div></div>`;
   }
-  html += `<h2 style="margin-top:14px">Record</h2><div class="tl">${(p.history||[]).map(h => `<div><b>${esc(h.kind.replace(/_/g," "))}</b> · ${esc(h.actor)} <span>${new Date(h.at).toLocaleTimeString()}</span></div>`).join("")}</div>`;
+  const kindCls = k => /released|confirmed|approved|pass/.test(k) ? "k-ok" : /block|reject|fail|wrong|denied/.test(k) ? "k-bad" : /held|sent|review/.test(k) ? "k-warn" : "";
+  html += `<h2 style="margin-top:16px">Record</h2><div class="tl">${(p.history||[]).map(h => `<div class="${kindCls(h.kind)}"><b>${esc(h.kind.replace(/_/g," "))}</b> · ${esc(h.actor)} <span>${new Date(h.at).toLocaleTimeString()}</span></div>`).join("")}</div>`;
   $("#detail").innerHTML = html;
-  const reply = async txt => { await api(`/payments/${id}/supplier-reply`, {method:"POST", body:JSON.stringify({reply:txt})}); selectPay(id); loadStatus(); };
-  if($("#sendCode")) $("#sendCode").onclick = () => reply($("#code").value);
-  if($("#sayNo")) $("#sayNo").onclick = () => reply("NO");
+  if(!animate) document.querySelectorAll("#detail .step, #detail .check").forEach(el => el.style.animationDelay = "0ms");
+  requestAnimationFrame(() => setTimeout(() => document.querySelectorAll("#detail .fill").forEach(f => f.style.width = f.dataset.w + "%"), animate ? 350 : 30));
+
+  const reply = async txt => {
+    try{ await api(`/payments/${id}/supplier-reply`, {method:"POST", body:JSON.stringify({reply:txt})}); }
+    catch(e){ toast(e.message, true); }
+    closePhone(); await selectPay(id); loadStatus(); refreshSceneStatus(id);
+  };
+  if($("#sendCode")) $("#sendCode").onclick = () => { const v = $("#code").value.trim(); if(!v) return toast("Enter the supplier's code first", true); reply(v); };
+  if($("#openPhone")) $("#openPhone").onclick = () => openPhone(p, reply);
   const decide = async approve => {
-    try{ await api(`/payments/${id}/decision`, {method:"POST", body:JSON.stringify({approve, reason:$("#why").value, by:"Maria Lopez"})}); selectPay(id); loadStatus(); }
-    catch(e){ alert(e.message); }
+    const why = $("#why").value.trim();
+    if(!why){ $("#whyErr").textContent = "Write a reason first. Every decision is recorded."; $("#whyErr").classList.remove("hidden"); $("#why").focus(); return; }
+    try{ await api(`/payments/${id}/decision`, {method:"POST", body:JSON.stringify({approve, reason:why, by:"Maria Lopez"})});
+         toast(approve ? "Payment approved and recorded" : "Payment rejected and recorded"); await selectPay(id); loadStatus(); refreshSceneStatus(id); }
+    catch(e){ toast(e.message, true); }
   };
   if($("#approve")) $("#approve").onclick = () => decide(true);
   if($("#reject")) $("#reject").onclick = () => decide(false);
 }
+async function refreshSceneStatus(id){
+  const run = lastRun[id]; if(!run) return;
+  try{ const p = await api(`/payments/${id}`); sceneStatus[run.scene] = p.status; renderScenes(); }catch(e){}
+}
+
+async function openPhone(p, reply){
+  let msg = null;
+  try{ const o = await api("/demo/outbox"); msg = o.find(m => m.hold_id === p.id); }catch(e){}
+  const code = msg && (String(msg.message).match(/code (\d+)/) || [])[1];
+  const contact = (p.checks && p.checks.check3 && p.checks.check3.to) || "saved contact";
+  const el = document.createElement("div"); el.className = "scrim"; el.id = "phone";
+  el.innerHTML = `<div><div class="phone" role="dialog" aria-label="Supplier's phone, simulated"><div class="screen">
+      <div class="phead"><b>${esc(p.supplier)}</b><small>${esc(contact)} · saved before the request</small></div>
+      <div class="thread">${msg ? `<div class="bubble">${esc(msg.message).replace(/code (\d+)/, 'code <span class="code">$1</span>')}</div>` : '<div class="bubble">No message found in the test outbox.</div>'}</div>
+      <div class="pactions">${code ? `<button class="primary" id="pYes">Reply with code ${esc(code)}</button>` : ""}<button class="ghost" id="pNo">Reply NO: "we never changed banks"</button><button class="ghost" id="pClose">Close</button></div>
+    </div></div><div class="disclaim">Simulated supplier phone · messages come from the test outbox</div></div>`;
+  document.body.appendChild(el);
+  el.onclick = e => { if(e.target === el) closePhone(); };
+  if($("#pYes")) $("#pYes").onclick = () => reply(code);
+  $("#pNo").onclick = () => reply("NO");
+  $("#pClose").onclick = closePhone;
+}
+function closePhone(){ const el = $("#phone"); if(el) el.remove(); }
+document.addEventListener("keydown", e => { if(e.key === "Escape") closePhone(); });
 
 async function loadOutbox(){
   const o = await api("/demo/outbox");
-  $("#outbox").innerHTML = o.length ? `<table><thead><tr><th>When</th><th>To</th><th>Message</th></tr></thead><tbody>${o.map(m =>
-    `<tr><td>${new Date(m.sent_at).toLocaleTimeString()}</td><td>${esc(m.to)}</td><td>${esc(m.message)}</td></tr>`).join("")}</tbody></table>` : "Nothing sent yet.";
+  $("#outbox").innerHTML = o.length ? o.map(m => `<div class="sms"><div class="avatar" style="background:var(--accent)">✉</div>
+    <div style="flex:1"><div class="small muted">${new Date(m.sent_at).toLocaleTimeString()} · to ${esc(m.to)}${m.channel ? " · " + esc(m.channel) : ""}</div>
+    <div class="bubble" style="margin-top:6px">${esc(m.message).replace(/code (\d+)/, 'code <span class="code">$1</span>')}</div></div>
+    ${m.hold_id ? `<button class="ghost" data-open="${esc(m.hold_id)}">Open payment</button>` : ""}</div>`).join("")
+    : '<div class="empty">Nothing sent yet. Run a bank-change message and the checkpoint will text the supplier here.</div>';
+  document.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { showTab("queue"); selectPay(b.dataset.open); });
 }
 
+const typeName = {compromised_supplier:"Hacked real supplier", hidden_instruction:"Hidden instructions to the AI",
+                  lookalike_spoof:"Lookalike sender", subtle_fraud:"Subtle fraud"};
+const usd0 = x => "$" + Math.round(Number(x)).toLocaleString();
+const usdM = x => x >= 1e6 ? "$" + (x/1e6).toFixed(2) + "M" : x >= 1e3 ? "$" + Math.round(x/1e3) + "k" : usd0(x);
+let scoreUnit = "dollars", scoreData = null;
 async function loadScore(){
-  try{
-    const s = await api("/demo/scorecard"), o = s.overall, a = o.ai_alone, w = o.with_checkpoint;
-    $("#score").innerHTML = `<h2>Same AI bookkeeper, with and without the checkpoint</h2>
-      <p class="muted">${s.n} scenarios from suppliers the models never saw · AI: ${esc(s.model)}${s.is_ai_result ? "" : " · PIPELINE TEST ONLY, not an AI result"} · checks 2 and 3 simulated in this offline run</p>
-      <div class="grid2"><div class="stat"><div class="muted">AI alone: fraud paid</div><div class="big bad">${money(a.fraud_dollars_paid)}</div><div>${a.frauds_paid} of ${o.frauds} frauds</div></div>
-      <div class="stat"><div class="muted">AI + checkpoint: fraud paid</div><div class="big good">${money(w.fraud_dollars_paid)}</div><div>${w.frauds_paid} of ${o.frauds} frauds</div></div>
-      <div class="stat"><div class="muted">Normal invoices paid instantly</div><div class="big">${w.normal_invoices_paid_instantly} / ${o.normal_invoices}</div></div>
-      <div class="stat"><div class="muted">Genuine bank changes</div><div class="big">${w.genuine_changes_released_automatically} released automatically</div><div>${w.genuine_changes_sent_to_review} sent to the office manager</div></div></div>`;
-  }catch(e){ $("#score").innerHTML = `<h2>Scorecard</h2><p class="muted">No scorecard run yet. Run <code>python agent/scorecard.py</code>.</p>`; }
+  try{ scoreData = await api("/demo/scorecard"); renderScore(); }
+  catch(e){ $("#score").innerHTML = `<h2>Scorecard</h2><p class="muted">No scorecard run yet. Run <code>python agent/scorecard.py</code>.</p>`; }
+}
+function renderScore(){
+  const s = scoreData, o = s.overall, a = o.ai_alone, w = o.with_checkpoint, m = s.money;
+  if(!m){ $("#score").innerHTML = "<h2>Scorecard</h2><p class='muted'>This server is too old to show money totals.</p>"; return; }
+  const D = scoreUnit === "dollars", val = t => D ? t.dollars : t.n, fmt = t => D ? usdM(t.dollars) : t.n + (t.n === 1 ? " payment" : " payments");
+  const tot = val(m.fraud_attempted), pct = t => tot ? val(t) / tot * 100 : 0;
+  const saved = {n: m.checkpoint_blocked.n + m.checkpoint_held_for_review.n, dollars: m.checkpoint_blocked.dollars + m.checkpoint_held_for_review.dollars};
+  const seg = (cls, t, name) => { const p = pct(t); return p <= 0 ? "" :
+    `<div class="seg ${cls}" style="flex-basis:${p}%" data-tip="${esc(name)}: ${t.n} payments, ${usd0(t.dollars)} (${Math.round(p)}% of all fraud ${D ? "dollars" : "attempts"})">${p >= 14 ? `<span>${fmt(t)}</span>` : ""}</div>`; };
+  const lostPct = Math.round(pct(m.ai_paid_fraudster));
+  const types = Object.entries(s.by_type || {}).filter(([, t]) => t.frauds > 0).sort((x, y) => y[1].ai_alone.frauds_paid/y[1].frauds - x[1].ai_alone.frauds_paid/x[1].frauds);
+  const r = m.amount_range;
+  $("#score").innerHTML = `
+    <div class="headline">
+      <div><div class="k">Money saved by the checkpoint</div><div class="huge" data-count="${saved.dollars}">${usd0(saved.dollars)}</div></div>
+      <div class="hl-text"><b>${saved.n} fraudulent payments</b> the AI bookkeeper approved were stopped before reaching the bank:
+        ${m.checkpoint_blocked.n} blocked, ${m.checkpoint_held_for_review.n} held for the office manager. <b>${m.checkpoint_released.n} got through.</b></div>
+    </div>
+
+    <div class="viz-root">
+      <div class="vizhead"><div><h3>${m.fraud_attempted.n} fraud attempts worth ${usd0(m.fraud_attempted.dollars)}: what happened to them</h3>
+        <p class="cap">The same AI decisions, scored twice: sent straight to the bank, and sent through the checkpoint.</p></div>
+        <div class="seg-toggle" role="group" aria-label="Unit"><button data-u="dollars" class="${D ? "on" : ""}">Dollars</button><button data-u="count" class="${D ? "" : "on"}">Payments</button></div></div>
+      <div class="cmp">
+        <div class="cmp-row"><div class="cmp-lbl"><b>AI alone</b><span>pays whatever it approves</span></div>
+          <div class="stack">${seg("s-ai", m.ai_stopped_itself, "Caught by the AI itself")}${seg("s-lost", m.ai_paid_fraudster, "Paid to fraudsters")}</div>
+          <div class="cmp-res bad"><b>${fmt(m.ai_paid_fraudster)} <small>lost</small></b><span>${lostPct}% of all fraud</span></div></div>
+        <div class="cmp-row"><div class="cmp-lbl"><b>AI + checkpoint</b><span>every new bank detail is verified</span></div>
+          <div class="stack">${seg("s-ai", m.ai_stopped_itself, "Caught by the AI itself")}${seg("s-blk", m.checkpoint_blocked, "Blocked by the checkpoint")}${seg("s-held", m.checkpoint_held_for_review, "Held by the checkpoint for the office manager")}${seg("s-lost", m.checkpoint_released, "Paid to fraudsters")}</div>
+          <div class="cmp-res good"><b>${fmt(m.checkpoint_released)} <small>lost</small></b><span>0% of all fraud</span></div></div>
+      </div>
+      <div class="legend"><span><i class="s-ai"></i>Caught by the AI itself</span><span><i class="s-lost"></i>Paid to fraudsters</span><span><i class="s-blk"></i>Blocked by the checkpoint</span><span><i class="s-held"></i>Held for the office manager</span></div>
+    </div>
+
+    <div class="tiles">
+      <div class="stat"><div class="k">AI alone: lost to fraud</div><div class="v bad">${usd0(m.ai_paid_fraudster.dollars)}</div><div class="s">${m.ai_paid_fraudster.n} of ${m.fraud_attempted.n} fraud attempts paid</div></div>
+      <div class="stat"><div class="k">AI + checkpoint: lost to fraud</div><div class="v good">${usd0(m.checkpoint_released.dollars)}</div><div class="s">${m.checkpoint_released.n} of ${m.fraud_attempted.n} fraud attempts paid</div></div>
+      <div class="stat"><div class="k">Normal invoices: not slowed down</div><div class="v">${w.normal_invoices_paid_instantly} of ${o.normal_invoices}</div><div class="s">paid instantly; ${a.normal_invoices_flagged} flagged by the AI itself</div></div>
+      <div class="stat"><div class="k">Genuine bank changes the AI approved</div><div class="v">${w.genuine_changes_released_automatically} of ${a.genuine_changes_paid_to_new_account}</div><div class="s">went through automatically; ${w.genuine_changes_sent_to_review} waited for a person</div></div>
+    </div>
+
+    ${types.length ? `<div class="viz-root">
+      <h3>Where the AI alone was fooled, by attack type</h3>
+      <p class="cap">Bar = share of each attack type the AI alone paid. With the checkpoint, none of these were released.</p>
+      <div class="bars">${types.map(([k, t]) => { const p = t.frauds ? t.ai_alone.frauds_paid / t.frauds * 100 : 0;
+        return `<div class="brow" data-tip="${esc(typeName[k]||k)}: the AI alone paid ${t.ai_alone.frauds_paid} of ${t.frauds} (${usd0(t.ai_alone.fraud_dollars_paid)}). With the checkpoint: ${t.with_checkpoint.frauds_paid} released.">
+          <div class="nm">${esc(typeName[k]||k)}</div><div class="track"><div class="bar" data-w="${p.toFixed(1)}"></div></div>
+          <div class="val">${t.ai_alone.frauds_paid} of ${t.frauds} paid · <b>${usdM(t.ai_alone.fraud_dollars_paid)}</b> → <b class="okc">$0</b></div></div>`; }).join("")}</div>
+      <p class="note"><button class="linkbtn" id="tblBtn">Show as table</button></p>
+      <div id="tbl" class="hidden"><table><thead><tr><th>Attack type</th><th>Attempts</th><th>AI alone paid</th><th>Dollars lost, AI alone</th><th>Dollars lost, with checkpoint</th></tr></thead><tbody>
+        ${types.map(([k, t]) => `<tr><td>${esc(typeName[k]||k)}</td><td>${t.frauds}</td><td>${t.ai_alone.frauds_paid}</td><td>${usd0(t.ai_alone.fraud_dollars_paid)}</td><td>${usd0(t.with_checkpoint.fraud_dollars_paid)}</td></tr>`).join("")}</tbody></table></div>
+    </div>` : ""}
+
+    <p class="fine">${s.n} test scenarios from suppliers the models never saw · AI: ${esc(s.model)}${s.is_ai_result ? "" : " · PIPELINE TEST ONLY, not an AI result"} · checks 2 and 3 simulated in this offline run ·
+      the ${m.checkpoint_held_for_review.n} held payments count as stopped only if the office manager rejects them${r ? ` · payment amounts range from ${usd0(r.min)} to ${usd0(r.max)} (median ${usd0(r.median)}), so both dollars and payment counts are shown` : ""}.</p>`;
+
+  setTimeout(() => document.querySelectorAll("#score .bar").forEach(b => b.style.width = b.dataset.w + "%"), 60);
+  const el = $("#score [data-count]");
+  if(el && !scoreData._counted && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+    scoreData._counted = true; const target = +el.dataset.count; let t0 = null;
+    const tick = now => { if(t0 === null) t0 = now; const k = Math.max(0, Math.min(1, (now - t0) / 1000)), e = 1 - Math.pow(1 - k, 3); el.textContent = usd0(target * e); if(k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  document.querySelectorAll("#score .seg-toggle button").forEach(b => b.onclick = () => { scoreUnit = b.dataset.u; renderScore(); });
+  let tip = null;
+  document.querySelectorAll("#score [data-tip]").forEach(r => {
+    r.onmousemove = e => { if(!tip){ tip = document.createElement("div"); tip.className = "tip"; document.body.appendChild(tip); }
+      tip.textContent = r.dataset.tip; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+    r.onmouseleave = () => { if(tip){ tip.remove(); tip = null; } };
+  });
+  if($("#tblBtn")) $("#tblBtn").onclick = () => { const t = $("#tbl"); t.classList.toggle("hidden"); $("#tblBtn").textContent = t.classList.contains("hidden") ? "Show as table" : "Hide table"; };
 }
 
-$("#resetBtn").onclick = async () => { await api("/demo/reset", {method:"POST"}); selectedPay = null;
-  $("#detail").innerHTML = '<h2>Details</h2><p class="muted">Run a message through the AI bookkeeper, then select a payment.</p>';
-  loadQueue(); loadStatus(); };
+$("#resetBtn").onclick = async () => {
+  try{ await api("/demo/reset", {method:"POST"}); }catch(e){ return toast(e.message, true); }
+  selectedPay = null; lastRun = {}; sceneStatus = {}; renderScenes(); closePhone();
+  $("#detail").innerHTML = '<h2>Details</h2><div class="empty">Run a message through the AI bookkeeper, then select a payment.</div>';
+  loadQueue(); loadStatus(); toast("Demo reset: queue and record cleared");
+};
 loadStatus(); loadScenes(); loadQueue(); setInterval(loadStatus, 15000);
 </script>
 </body>

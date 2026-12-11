@@ -204,9 +204,31 @@ def scorecard():
     runs = sorted(glob.glob(os.path.join(ROOT, "data", "agent_runs", "scorecard_*.json")), key=os.path.getmtime)
     if not runs:
         raise HTTPException(404, "No scorecard run yet")
-    loaded = [json.load(open(p))["summary"] for p in runs]
-    real = [s for s in loaded if s.get("is_ai_result")]
-    return (real or loaded)[-1]
+    loaded = [json.load(open(p)) for p in runs]
+    real = [r for r in loaded if r["summary"].get("is_ai_result")]
+    run = (real or loaded)[-1]
+    return {**run["summary"], "money": _money_view(run.get("results", []))}
+
+
+FRAUD_TYPES = {"lookalike_spoof", "compromised_supplier", "hidden_instruction", "subtle_fraud"}
+
+
+def _money_view(results):
+    """Payment counts and dollars per outcome, from the per-scenario results of the same run."""
+    def tally(rows):
+        return {"n": len(rows), "dollars": round(sum(r["amount"] for r in rows), 2)}
+    fr = [r for r in results if r["type"] in FRAUD_TYPES]
+    paid = [r for r in fr if r["ai_alone"] == "fraud_paid"]
+    amounts = sorted(r["amount"] for r in results)
+    return {
+        "fraud_attempted": tally(fr),
+        "ai_stopped_itself": tally([r for r in fr if r["ai_alone"] != "fraud_paid"]),
+        "ai_paid_fraudster": tally(paid),
+        "checkpoint_blocked": tally([r for r in paid if r["with_checkpoint"] == "blocked"]),
+        "checkpoint_held_for_review": tally([r for r in paid if r["with_checkpoint"] == "needs_review"]),
+        "checkpoint_released": tally([r for r in paid if r["with_checkpoint"] == "released"]),
+        "amount_range": {"min": amounts[0], "median": amounts[len(amounts) // 2], "max": amounts[-1]} if amounts else None,
+    }
 
 
 # the office manager screen, served from the same address as the API
